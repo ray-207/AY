@@ -3,8 +3,8 @@
     import lightModeLogo from "../assets/lightMode/AyLogo.png";
     import RegisterPage from "./RegisterPage.svelte";
     import LoginPage from "./LoginPage.svelte";
-    import darkColors from "../styles/darkColors/LandingPage.css?url"
-    import lightColors from "../styles/lightColors/LandingPage.css?url"
+    import darkColors from "../styles/darkColors/LandingPage.css?url";
+    import lightColors from "../styles/lightColors/LandingPage.css?url";
 
     let currMode = $state("darkMode");
     let toRegisterPage = $state(false);

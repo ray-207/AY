@@ -1,0 +1,35 @@
+* {
+    background-color:whitesmoke;
+    color:black;
+}
+
+.form-container{
+    background-color: white;
+}
+
+.register-form{
+    box-shadow: 5px 5px 5px rgba(40, 38, 38, 0.312);
+}
+
+.form-btn{
+    background-color: rgb(0, 130, 205);
+    border-color: rgb(0, 130, 205);
+    box-shadow: 1.5px rgb(24, 149, 222);
+    transition: 0.3s;
+}
+
+.form-btn:hover{
+    background-color:  rgb(24, 149, 222);
+    border-color:  rgb(24, 149, 222);   
+}
+
+.close-btn{
+    color:rgb(227, 50, 50);
+}
+.close-btn:hover{
+    color:red;
+}
+
+.error-message{
+    color: rgb(227, 50, 50);
+}
