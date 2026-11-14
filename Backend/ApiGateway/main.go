@@ -9,7 +9,6 @@ import (
 	"net/url"
 	"os"
 	"os/signal"
-	"string"
 	"strings"
 	"sync"
 	"time"
@@ -67,10 +66,11 @@ func rateLimit(next http.Handler) http.Handler{
 		lim, ok := limiters[ip]
 		if !ok {
 			lim = rate.NewLimiter(10, 20)
+			limiters[ip] = lim
 		}
 		mu.Unlock()
 		if !lim.Allow(){
-			http.Error(w, "Too many request!", http.StatusTooManyRequests)
+			http.Error(w, "Too many requests!", http.StatusTooManyRequests)
 			return
 		}
 		next.ServeHTTP(w, r)
@@ -78,12 +78,9 @@ func rateLimit(next http.Handler) http.Handler{
 }
 
 func isPublic(r *http.Request) bool {
-	if(r.URL.Path == "./health"){
+	switch r.URL.Path {
+	case "/health", "/api/users/register", "/api/users/login":
 		return true
-	}else if(r.URL.Path == "./users/register"){
-		return true
-	}else if(r.URL.Path == "./users/login"){
-		return true 
 	}
 	return false
 }
@@ -97,7 +94,7 @@ func auth(next http.Handler) http.Handler{
 			return
 		}
 
-		tokenStr, found := strings.CutPrefix(r.Header.Get("Autorization"), "Bearer")
+		tokenStr, found := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
 		if(!found || tokenStr == ""){
 			http.Error(w, "missing token", http.StatusUnauthorized)
 			return
@@ -123,6 +120,29 @@ func auth(next http.Handler) http.Handler{
 	})
 }
 
+var allowedOrigins = map[string]bool{
+	"http://localhost:5173": true,
+}
+
+func cors(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		origin := r.Header.Get("Origin")
+		if allowedOrigins[origin] {
+			w.Header().Set("Access-Control-Allow-Origin", origin)
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+			w.Header().Set("Access-Control-Max-Age", "600")
+		}
+		w.Header().Add("Vary", "Origin")
+
+		if r.Method == http.MethodOptions && r.Header.Get("Access-Control-Request-Method") != "" {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
 func chain(h http.Handler, mws ...func(http.Handler) http.Handler) http.Handler{
 	for i := len(mws)-1 ; i >= 0 ; i--{
 		h = mws[i](h)
@@ -131,5 +151,36 @@ func chain(h http.Handler, mws ...func(http.Handler) http.Handler) http.Handler{
 }
 
 func main(){
-	mux := http.NewServeMux() 
+	mux := http.NewServeMux()
+	
+	for prefix, target := range routes{
+		mux.Handle("/api"+prefix, http.StripPrefix("/api", newProxy(target)))
+	}
+	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte("ok"))
+	})
+	handler := chain(mux, cors, logging, rateLimit, auth)
+
+	srv := &http.Server{
+		Addr: ":8000",
+		Handler: handler,
+		ReadHeaderTimeout: 5 * time.Second,
+		WriteTimeout: 30 * time.Second,
+		IdleTimeout: 120 * time.Second,
+	}
+
+	go func ()  {
+		log.Println("listening on :8000")
+		if err := srv.ListenAndServe(); err != http.ErrServerClosed{
+			log.Fatal(err)
+		}
+	}()
+
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, os.Interrupt)
+	<- stop
+
+	ctx, cancel := context.WithTimeout(context.Background(), 10 * time.Second)
+	defer cancel()
+	srv.Shutdown(ctx)
 }

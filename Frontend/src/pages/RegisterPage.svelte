@@ -7,7 +7,41 @@
 
     let currMode = $state("darkMode");
     let currentRegistrationState = $state(0);
-    let toLandingPage = $state(false);
+    let toLandingPage = $state(false);   
+
+    let currFirstName = $state("");
+    let currLastName = $state("");
+    let currUsername = $state("");
+
+    async function registerUser(){
+        try{
+            const response = await fetch(
+                "http://localhost:8000/api/users/register",
+                {
+                    method : "POST",
+                    headers : {
+                        "Content-Type" : "application/json"
+                    },
+                    body : JSON.stringify({
+                        username : currUsername
+                    })
+                }
+            );
+
+            if(!response.ok){
+                const errorText = (await response.text()).trim();
+                console.error(errorText || "Something Went Wrong");
+                return false
+            }
+
+            currUsername = "";
+        }catch(e){
+            console.error(e)
+            return false
+        }
+
+        return true
+    }
 
     function handleSubmit(event: SubmitEvent){
         event.preventDefault();
@@ -29,12 +63,14 @@
             throw new Error("Username must not be empty!");
         }
 
+        currUsername = usernameInput.value
+
         //validate the username must be unique
 
         currentRegistrationState = 1;
     } 
 
-    function handleSubmit2(event: SubmitEvent){
+    async function handleSubmit2(event: SubmitEvent){
         event.preventDefault();
 
         let errorMessage = document.getElementById("errorMessage") as HTMLElement;
@@ -104,6 +140,12 @@
         if(personalSecurityAnswer.value.trim() === ""){
             errorMessage.textContent = "Please Answer Personal Security Question!";
             throw new Error("Personal security question has not been answered.");
+        }
+
+        let result = await registerUser()
+        if(!result){
+            errorMessage.textContent = "Registration Failed"
+            throw new Error("Failed To Register")
         }
     }
     
