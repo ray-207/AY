@@ -12,6 +12,11 @@
     let currFirstName = $state("");
     let currLastName = $state("");
     let currUsername = $state("");
+    let currEmail = $state("");
+    let currPassword = $state("");
+    let currDOB = $state("");
+    let currPersonalSecurityInput = $state("");
+    let currPersonalSecurityType = $state(0);
 
     async function registerUser(){
         try{
@@ -23,18 +28,25 @@
                         "Content-Type" : "application/json"
                     },
                     body : JSON.stringify({
-                        username : currUsername
+                        first_name : currFirstName,
+                        last_name : currLastName,
+                        username : currUsername,
+                        password : currPassword,
+                        email : currEmail,
+                        date_of_birth : currDOB,
+                        personal_security_answer : currPersonalSecurityInput,
+                        personal_security_answer_type : currPersonalSecurityType 
                     })
                 }
             );
 
             if(!response.ok){
                 const errorText = (await response.text()).trim();
+                let errorMessage = document.getElementById("errorMessage") as HTMLElement;
+                errorMessage.textContent = (errorText || "Something Went Wrong");
                 console.error(errorText || "Something Went Wrong");
                 return false
             }
-
-            currUsername = "";
         }catch(e){
             console.error(e)
             return false
@@ -52,20 +64,34 @@
         let firstNameInput = document.getElementById("firstNameInput") as HTMLInputElement;
         if(firstNameInput.value.trim() === ""){
             errorMessage.textContent = "First name must not be empty!";
-            currentRegistrationState = 0;
             throw new Error("First name must not be empty!");
         }
+        if(firstNameInput.value.trim().length > 50){
+            errorMessage.textContent = "First name input too long!";
+            throw new Error("First name input length too long!");
+        }
+        currFirstName = firstNameInput.value.trim();
+
         let lastNameInput = document.getElementById("lastNameInput") as HTMLInputElement;
+        if(lastNameInput.value.trim().length > 50){
+            errorMessage.textContent = "Last name input too long!";
+            console.error("Last name input length too long!");
+            return;
+        }
+        currLastName = lastNameInput.value.trim();
+
         let usernameInput = document.getElementById("usernameInput") as HTMLInputElement;
         if(usernameInput.value.trim() === ""){
             errorMessage.textContent = "username must not be empty!";
-            currentRegistrationState = 0;
-            throw new Error("Username must not be empty!");
+            console.error("Username must not be empty!");
+            return
         }
-
-        currUsername = usernameInput.value
-
-        //validate the username must be unique
+        if(usernameInput.value.trim().length > 100){
+            errorMessage.textContent = "username input too long!";
+            console.error("Username input too long!");
+            return;
+        }
+        currUsername = usernameInput.value;
 
         currentRegistrationState = 1;
     } 
@@ -75,26 +101,37 @@
 
         let errorMessage = document.getElementById("errorMessage") as HTMLElement;
         errorMessage.textContent = "";
+        errorMessage.style.color = "rgb(227, 50, 50)";
 
         let emailInput = document.getElementById("emailInput") as HTMLInputElement;
         let emailValue = emailInput.value.trim();
 
         if(emailValue === ""){
             errorMessage.textContent = "Please Enter Your Email Address!";
-            throw new Error("Email Input is Empty!");
+            console.error("Email Input is Empty!");
+            return;
         }
         if(!emailValue.includes("@")){
             errorMessage.textContent = "Invalid Email Input!";
-            throw new Error("Invalid Email Input");
+            console.error("Invalid Email Input");
+            return;
         }
         if(!emailValue.endsWith(".com")){
             errorMessage.textContent = "Invalid Email Input!";
-            throw new Error("Invalid Email Input");            
+            console.error("Invalid Email Input");
+            return;            
         }
         if(emailValue.indexOf("@") === 0 || emailValue.indexOf(".com")-emailValue.indexOf("@") === 1){
             errorMessage.textContent = "Invalid Email Input!";
-            throw new Error("Invalid Email Input");
+            console.error("Invalid Email Input");
+            return;
         }
+        if(emailValue.length > 100){
+            errorMessage.textContent = "Email input too long!";
+            console.error("Email input too long!");
+            return;
+        }
+        currEmail = emailValue;
 
         let dateOfBirth = document.getElementById("dateOfBirth") as HTMLInputElement;
 
@@ -102,51 +139,73 @@
         const birthYear = new Date(dateOfBirth.value).getFullYear();
         if(thisYear-birthYear < 13){
             errorMessage.textContent = "You must be at least 13 Years old!";
-            throw new Error("You must be at least 13 years old!");
+            console.error("You must be at least 13 years old!");
+            return;
         }
+        if(thisYear-birthYear > 120){
+            errorMessage.textContent = "Date of birth not valid!";
+            console.error("Date of birth not valid!");
+            return;
+        }
+        currDOB = dateOfBirth.value;
 
         let passwordInput = document.getElementById("passwordInput") as HTMLInputElement;
         const passwordInputValue = passwordInput.value.trim();
         if(passwordInputValue === ""){
             errorMessage.textContent = "Please Enter Password!";
-            throw new Error("Password was not filled.");
+            console.error("Password was not filled.");
+            return;
         }
         
         //i dont read anything forbid me to use REGEX
         if(!/[A-Z]/.test(passwordInputValue)){
             errorMessage.textContent = "Password Must Contain Uppercase Letter!";
-            throw new Error("Invalid password input!");
+            console.error("Invalid password input!");
+            return;
         }
         if(!/[a-z]/.test(passwordInputValue)){
             errorMessage.textContent = "Password Must Contain Lowercase Letter!";
-            throw new Error("Invalid password input!");
+            console.error("Invalid password input!");
+            return;
         }
         if(!/[0-9]/.test(passwordInputValue)){
             errorMessage.textContent = "Password Must Contain Numbers!";
-            throw new Error("Invalid password input!");
+            console.error("Invalid password input!");
+            return;
         }
         if(!/[^A-Za-z0-9]/.test(passwordInputValue)){
             errorMessage.textContent = "Password Must Contain Symbol!";
-            throw new Error("Invalid password input!");
+            console.error("Invalid password input!");
+            return;
         }
 
         let confirmPasswordInput = document.getElementById("confirmPasswordInput") as HTMLInputElement;
         if(passwordInputValue !== confirmPasswordInput.value.trim()){
             errorMessage.textContent = "Password and Confirm Password Does not Match!";
-            throw new Error("Password and Confirm Password does not Match!");
+            console.error("Password and Confirm Password does not Match!");
+            return;
         }
+        currPassword = passwordInputValue;
 
         let personalSecurityAnswer = document.getElementById("personalSecurityAnswer") as HTMLInputElement;
         if(personalSecurityAnswer.value.trim() === ""){
             errorMessage.textContent = "Please Answer Personal Security Question!";
-            throw new Error("Personal security question has not been answered.");
+            console.error("Personal security question has not been answered.");
+            return;
         }
+        currPersonalSecurityInput = personalSecurityAnswer.value.trim();
 
         let result = await registerUser()
         if(!result){
-            errorMessage.textContent = "Registration Failed"
-            throw new Error("Failed To Register")
+            // registerUser already put the server's message (e.g. "username already exists") in errorMessage
+            if(errorMessage.textContent === ""){
+                errorMessage.textContent = "Registration Failed";
+            }
+            console.error("Failed To Register")
+            return;
         }
+        errorMessage.style.color = "green";
+        errorMessage.textContent = "Registration successful!";
     }
     
     function showPersonalSecurityAnswerInput(text:number){
@@ -172,6 +231,7 @@
         }else if(text === 6){
             personalSecurityAnswerLabel.textContent = "What was your childhood nickname?";
         }
+        currPersonalSecurityType = text;
     }
 </script>
 

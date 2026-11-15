@@ -3,7 +3,6 @@ package main
 import (
 	"log"
 	"net/http"
-
 	"AyBackend/Services/UserService/handlers"
 )
 

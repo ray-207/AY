@@ -35,9 +35,10 @@ func (h *UserHandler) Register(w http.ResponseWriter, r *http.Request) {
 	err := h.DB.QueryRowContext(
 		r.Context(),
 		`INSERT INTO Users (first_name, last_name, username, password_hash, email, date_of_birth, personal_security_answer_hash, personal_security_answer_type)
-		VALUES ($1)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 		RETURNING user_id, username`,
-		req.Username,
+		req.First_name, req.Last_name, req.Username,
+		req.Password, req.Email, req.Date_of_birth, req.Personal_security_answer, req.Personal_security_answer_type,
 	).Scan(
 		&user.ID,
 		&user.Username,
