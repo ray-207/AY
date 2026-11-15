@@ -6,8 +6,8 @@ import(
 	"errors"
 	"log"
 	"net/http"
-	"strings"
 	"AyBackend/Services/UserService/models"
+	"AyBackend/Services/UserService/lib"
 	"github.com/jackc/pgx/v5/pgconn"
 )
 
@@ -18,18 +18,23 @@ type UserHandler struct {
 func (h *UserHandler) Register(w http.ResponseWriter, r *http.Request) {
 	var req models.RegisterRequest
 
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+	Error := json.NewDecoder(r.Body).Decode(&req)
+	if Error != nil {
 		http.Error(w, "invalid json", http.StatusBadRequest)
 		return
 	}
-
-	req.Username = strings.TrimSpace(req.Username)
-
-	if req.Username == "" || len(req.Username) > 100 {
-		http.Error(w, "invalid username", http.StatusBadRequest)
+	
+	HashedPassword, hashPwErr := lib.HashPassword(req.Password)
+	if hashPwErr != nil{
+		http.Error(w, "internal server error!", http.StatusInternalServerError)
 		return
 	}
-	
+	HashedPersonalAnswer, HashPaErr := lib.HashPassword(req.Personal_security_answer)
+	if HashPaErr != nil{
+		http.Error(w, "internal server error!", http.StatusInternalServerError)
+		return
+	}	
+
 	var user models.UserResponse
 
 	err := h.DB.QueryRowContext(
@@ -38,7 +43,7 @@ func (h *UserHandler) Register(w http.ResponseWriter, r *http.Request) {
 		VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 		RETURNING user_id, username`,
 		req.First_name, req.Last_name, req.Username,
-		req.Password, req.Email, req.Date_of_birth, req.Personal_security_answer, req.Personal_security_answer_type,
+		HashedPassword, req.Email, req.Date_of_birth, HashedPersonalAnswer, req.Personal_security_answer_type,
 	).Scan(
 		&user.ID,
 		&user.Username,

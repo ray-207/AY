@@ -1,5 +1,6 @@
 <script lang="ts">
     import LandingPage from "./LandingPage.svelte";
+    import LoginPage from "./LoginPage.svelte";
     import darkModeLogo from "../assets/darkMode/AyLogo.png";
     import lightModeLogo from "../assets/lightMode/AyLogo.png";
     import darkColors from "../styles/darkColors/RegisterPage.css?url";
@@ -8,6 +9,7 @@
     let currMode = $state("darkMode");
     let currentRegistrationState = $state(0);
     let toLandingPage = $state(false);   
+    let toLoginPage = $state(false);
 
     let currFirstName = $state("");
     let currLastName = $state("");
@@ -156,6 +158,13 @@
             console.error("Password was not filled.");
             return;
         }
+
+        //i am going to use bycript for hashing, and it has 72 byte limit
+        if(passwordInputValue.length > 72){
+            errorMessage.textContent = "password too long!"
+            console.error("password too long")
+            return;
+        }
         
         //i dont read anything forbid me to use REGEX
         if(!/[A-Z]/.test(passwordInputValue)){
@@ -193,11 +202,17 @@
             console.error("Personal security question has not been answered.");
             return;
         }
+
+        //same reason as password
+        if(personalSecurityAnswer.value.trim().length > 72){
+            errorMessage.textContent = "answer too long";
+            console.error("password too long");
+            return;
+        }
         currPersonalSecurityInput = personalSecurityAnswer.value.trim();
 
         let result = await registerUser()
         if(!result){
-            // registerUser already put the server's message (e.g. "username already exists") in errorMessage
             if(errorMessage.textContent === ""){
                 errorMessage.textContent = "Registration Failed";
             }
@@ -206,6 +221,7 @@
         }
         errorMessage.style.color = "green";
         errorMessage.textContent = "Registration successful!";
+        toLoginPage = true;
     }
     
     function showPersonalSecurityAnswerInput(text:number){
@@ -242,6 +258,8 @@
 
 {#if toLandingPage}
     <LandingPage/>
+{:else if toLoginPage}
+    <LoginPage/>
 {:else if currentRegistrationState === 0}
     <section class = "form-container">
         <div class = "register-form">
