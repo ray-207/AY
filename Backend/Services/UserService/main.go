@@ -18,8 +18,12 @@ func main() {
 	userHandler := &handlers.UserHandler{
 		DB: db,
 	}
+	LoginHandler := &handlers.LoginHandler{
+		DB: db,
+	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /users/register", userHandler.Register)
+	mux.HandleFunc("GET /users/login", LoginHandler.Login)
 	log.Println("service running on :8081")
 
 	log.Fatal(http.ListenAndServe(":8081", mux))

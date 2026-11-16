@@ -9,7 +9,10 @@ func HashPassword(passwordInput string)(string, error){
 	return string(bytes), err
 }
 
-func verifyPassword(passwordInput string, hashString string) bool {
+func VerifyPassword(passwordInput string, hashString string) bool{
 	err := bcrypt.CompareHashAndPassword([]byte(hashString), []byte(passwordInput))
-	return err == nil
+	if err == nil{
+		return true
+	}
+	return false
 }

@@ -9,17 +9,75 @@
     let currentLoginState = $state(0);
     let toLandingPage = $state(false);
 
+    let currUsername = $state("");
+    let currPassword = $state("");
+
+    async function validateUsernamePassword(){
+        let errorMesange = document.getElementById("errorMessage") as HTMLElement;
+        errorMesange.textContent = "";
+
+        try{
+            const response = await fetch(
+                "http://localhost:8000/api/users/login",
+                {
+                    method: "GET",
+                    headers: {
+                        "content-type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        username: currUsername,
+                        password: currPassword
+                    })
+                }
+            )    
+            if(!response.ok){
+                const errrorText = (await response.text()).trim();
+                errorMesange.textContent = errrorText;
+                console.error(errrorText);
+                return false;
+            }    
+        }catch(err){
+            errorMesange.textContent = String(err);
+            console.error(err);
+        }
+        return true;
+    }
+
     function validateFirstStageLogin(event:Event){
         event.preventDefault();
 
-        //todo: validate if username exist
+        let username = document.getElementById("usernameInput") as HTMLInputElement;
+        let errorMessage = document.getElementById("errorMessage") as HTMLElement;
+        errorMessage.textContent = "";
+        
+        if(username.value.trim() === ""){
+            errorMessage.textContent = "Enter username!";
+            console.error("empty username input");
+            return;
+        }
+
+        currUsername = username.value.trim();
         currentLoginState = 1;
     }
 
-    function validateSecondStageLogin(event:Event){
+    async function validateSecondStageLogin(event:Event){
+        event.preventDefault();
 
-        //validate password
-        //recapcha
+        let errorMessage = document.getElementById("errorMessage") as HTMLElement;
+        errorMessage.textContent = "";
+        let password = document.getElementById("passwordInput") as HTMLInputElement;
+
+        if(password.value.trim() === ""){
+            errorMessage.textContent = "Enter Password!";
+            console.error("password not filled!");
+            return;
+        }
+
+        currPassword = password.value.trim();
+        let loginResponse = await validateUsernamePassword();
+        if(loginResponse){
+            //go to main page
+        }
     }
 </script>
 
@@ -39,8 +97,8 @@
                 alt="AyLogo" class = "AyLogo">
             </div>
             <form class = "input-form" id = "firstLoginForm" onsubmit={validateFirstStageLogin}>
-                <label for="usernameOrEmailInput" class = "input-label">Username</label>
-                <input type="text" placeholder="Enter Username or Email" id = "usernameOrEmailInput" class="input-text">
+                <label for="usernameInput" class = "input-label">Username</label>
+                <input type="text" placeholder="Enter Username" id = "usernameInput" class="input-text">
 
                 <button type="submit" class = "form-btn">Next</button>
                 <span class = "error-message" id = "errorMessage"></span>
@@ -55,7 +113,7 @@
                 <img src={currMode === "darkMode" ? darkModeLogo : lightModeLogo}
                 alt="AyLogo" class = "AyLogo">
             </div>
-            <form class = "input-form" id = "firstLoginForm" onsubmit={validateFirstStageLogin}>
+            <form class = "input-form" id = "secondLoginForm" onsubmit={validateSecondStageLogin}>
                 <label for="passwordInput" class = "input-label">Password</label>
                 <input type="text" placeholder="Enter Password" id = "passwordInput" class="input-text">
 
