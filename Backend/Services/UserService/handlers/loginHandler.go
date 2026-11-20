@@ -1,56 +1,49 @@
 package handlers
 
-import(
+import (
+	"context"
 	"database/sql"
-	"encoding/json"
 	"errors"
-	"net/http"
-	"AyBackend/Services/UserService/models"
+	"log"
+	"time"
+
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
+	userv1 "AyBackend/gen/user/v1"
 	"AyBackend/Services/UserService/lib"
 )
 
-type LoginHandler struct{
-	DB *sql.DB
-}
+func (s *UserHandler) Login(ctx context.Context, req *userv1.LoginRequest) (*userv1.LoginResponse, error) {
+	var (
+		userID         int64
+		hashedPassword string
+		lastName       sql.NullString
+		dob            time.Time      
+	)
+	res := &userv1.LoginResponse{}
 
-func(h *LoginHandler) Login(w http.ResponseWriter, r *http.Request){
-	var req models.LoginRequest
+	err := s.DB.QueryRowContext(ctx,
+		`SELECT user_id, password_hash, first_name, last_name, username, date_of_birth
+		 FROM Users WHERE username = $1`,
+		req.Username,
+	).Scan(&userID, &hashedPassword, &res.FirstName, &lastName, &res.Username, &dob)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, status.Error(codes.Unauthenticated, "invalid username or password!")
+	}
+	if err != nil {
+		log.Println("Error:", err)
+		return nil, status.Error(codes.Internal, "internal server error!")
+	}
 
-	Error := json.NewDecoder(r.Body).Decode(&req)
-	if Error != nil{
-		http.Error(w, "invalid json", http.StatusBadRequest)
-		return
+	if !lib.VerifyPassword(req.Password, hashedPassword) {
+		return nil, status.Error(codes.Unauthenticated, "invalid username or password!")
 	}
-	var hashedPassword string
 
-	err := h.DB.QueryRowContext(r.Context(),
-	`SELECT password_hash FROM Users WHERE username = $1`,
-	req.Username).Scan(&hashedPassword)
-	if errors.Is(err, sql.ErrNoRows){
-		http.Error(w, "Username does not exists!", http.StatusBadRequest)
-		return
-	}
-	if err != nil{
-		http.Error(w, "something wrong", http.StatusInternalServerError)
-	}
-	
-	var currUser models.LoginResponse
-	passwordIsValid := lib.VerifyPassword(req.Password, hashedPassword)
+	res.LastName = lastName.String
+	res.DateOfBirth = dob.Format("2006-01-02")
 
-	if(!passwordIsValid){
-		http.Error(w, "Wrong password", http.StatusBadRequest)
-		return
-	}
-	
-	getDataError := h.DB.QueryRowContext(r.Context(),
-	`SELECT first_name, last_name, username, date_of_birth FROM Users WHERE username = $1`,
-	req.Username).Scan(&currUser.First_name, &currUser.Last_name, &currUser.Username, &currUser.Date_of_birth, currUser.Last_name)
-	if getDataError != nil{
-		http.Error(w, "something wrong", http.StatusInternalServerError)
-		return
-	}
-	
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusCreated)
-	json.NewEncoder(w).Encode(currUser)
+	// todo: sign a JWT with Subject = userID and set res.Token
+
+	return res, nil
 }
