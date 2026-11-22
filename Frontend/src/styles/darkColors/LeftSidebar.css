@@ -1,0 +1,33 @@
+* {
+    color:whitesmoke;
+    background-color: black;
+}
+.leftSidebarBtn{
+    color: whitesmoke;
+    transition: 0.2s;
+}
+.leftSidebarBtn:hover{
+    color:  rgb(24, 149, 222);
+    transition: 0.2s;
+}
+.leftSidebarPostBtn{
+    background-color: whitesmoke;
+    color: black;
+    transition: 0.2s;
+}
+.leftSidebarPostBtn:hover{
+    background-color: rgb(24, 149, 222);
+    color: white;
+    transition: 0.2s;
+}
+.emailDisplay{
+  color: rgb(158, 157, 157);  
+}
+.userInfo{
+    color: whitesmoke;
+    transition: 0.2s;
+}
+.userInfo:hover{
+    color: rgb(24, 149, 222);
+    transition: 0.2s;
+}

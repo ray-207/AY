@@ -1,5 +1,7 @@
 <script lang="ts">
+    import { storeCookie } from "../lib/Cookie";
     import LandingPage from "./LandingPage.svelte";
+    import HomePage from "./HomePage.svelte";
     import darkModeLogo from "../assets/darkMode/AyLogo.png";
     import lightModeLogo from "../assets/lightMode/AyLogo.png";
     import darkColors from "../styles/darkColors/LoginPage.css?url";
@@ -8,9 +10,21 @@
     let currMode = $state("darkMode");
     let currentLoginState = $state(0);
     let toLandingPage = $state(false);
+    let toHomePage = $state(false);
 
     let currUsername = $state("");
     let currPassword = $state("");
+
+    interface loginResponse{
+        username: string;
+        first_name: string;
+        last_name: string;
+        date_of_birth: string;
+        email: string;
+        token: string;
+        expires_in: number;
+    }
+    let currUser = $state<loginResponse | null>(null);
 
     async function validateUsernamePassword(){
         let errorMesange = document.getElementById("errorMessage") as HTMLElement;
@@ -34,13 +48,16 @@
                 const errrorText = (await response.text()).trim();
                 errorMesange.textContent = errrorText;
                 console.error(errrorText);
-                return false;
+                return null;
             }    
+
+            const data: loginResponse = await response.json();
+            return data;
         }catch(err){
             errorMesange.textContent = String(err);
             console.error(err);
         }
-        return true;
+        return null;
     }
 
     function validateFirstStageLogin(event:Event){
@@ -77,9 +94,19 @@
         currPassword = password.value.trim();
         let loginResponse = await validateUsernamePassword();
         if(loginResponse){
+            currUser = loginResponse;
+
+            storeCookie("userData", {
+                username: loginResponse.username,
+                first_name: loginResponse.first_name,
+                last_name: loginResponse.last_name,
+                email: loginResponse.email,
+                date_of_birth: loginResponse.date_of_birth
+            });
+
             errorMessage.style.color = "green";
             errorMessage.textContent = "Welcome " + currUsername + "!";
-            //go to main page
+            toHomePage = true;
         }
     }
 </script>
@@ -91,6 +118,8 @@
 
 {#if toLandingPage}
     <LandingPage/>
+{:else if toHomePage}
+    <HomePage/>
 {:else if currentLoginState === 0}
         <section class = "form-container">
         <div class = "login-form">

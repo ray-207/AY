@@ -1,5 +1,5 @@
 black, rgba(40, 38, 38, 0.312);
-white, whitesmoke
+white, whitesmoke, rgb(158, 157, 157);
 blue
 rgb(0, 130, 205);  rgb(24, 149, 222);
 rgb(255, 255, 0);

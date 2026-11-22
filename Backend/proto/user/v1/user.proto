@@ -48,8 +48,9 @@ message LoginResponse {
     string last_name = 3;
     string username = 4;
     string date_of_birth = 5;
-    string refresh_token = 6;
-    int64 expires_in = 7;
+    string email = 6;
+    string refresh_token = 7;
+    int64 expires_in = 8;
 }
 
 message RefreshRequest {}

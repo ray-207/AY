@@ -24,10 +24,10 @@ func (s *UserHandler) Login(ctx context.Context, req *userv1.LoginRequest) (*use
 	res := &userv1.LoginResponse{}
 
 	err := s.DB.QueryRowContext(ctx,
-		`SELECT user_id, password_hash, first_name, last_name, username, date_of_birth
+		`SELECT user_id, password_hash, first_name, last_name, username, date_of_birth, email
 		 FROM Users WHERE username = $1`,
 		req.Username,
-	).Scan(&userID, &hashedPassword, &res.FirstName, &lastName, &res.Username, &dob)
+	).Scan(&userID, &hashedPassword, &res.FirstName, &lastName, &res.Username, &dob, &res.Email)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, status.Error(codes.Unauthenticated, "invalid username or password!")
 	}
