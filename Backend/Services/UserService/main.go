@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 	"net"
+	"os"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 	userv1 "AyBackend/gen/user/v1"
@@ -23,8 +24,16 @@ func main() {
 		log.Fatal(err)
 	}
 
+	secret := []byte(os.Getenv("JWT_SECRET"))
+	if len(secret) < 32 {
+		log.Fatal("JWT_SECRET missing or too short!")
+	}
+
 	s := grpc.NewServer()
-	userv1.RegisterUserServiceServer(s, &handlers.UserHandler{DB: db})
+	userv1.RegisterUserServiceServer(s, &handlers.UserHandler{
+		DB: db,
+		JwtSecret: secret,
+	})
 	reflection.Register(s)
 
 	log.Println("UserService running on localhost:9081")

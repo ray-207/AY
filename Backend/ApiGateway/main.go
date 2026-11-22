@@ -19,11 +19,13 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/grpc/metadata"
+	"google.golang.org/protobuf/proto"
 
 	userv1 "AyBackend/gen/user/v1"
 )
 
-var JwtSecret = []byte(os.Getenv("JWT_SECRET"))
+var JwtSecret []byte
 
 func logging(next http.Handler) http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -58,7 +60,7 @@ func rateLimit(next http.Handler) http.Handler{
 
 func isPublic(r *http.Request) bool {
 	switch r.URL.Path {
-	case "/health", "/api/users/register", "/api/users/login":
+	case "/health", "/api/users/register", "/api/users/login", "/api/users/refresh", "/api/users/logout":
 		return true
 	}
 	return false
@@ -85,6 +87,8 @@ func auth(next http.Handler) http.Handler{
 			return JwtSecret, nil
 		},
 		
+		jwt.WithIssuer("ay-user-service"),
+		jwt.WithLeeway(30 * time.Second),
 		jwt.WithValidMethods([]string{"HS256"}),
 		jwt.WithExpirationRequired(),
 			)
@@ -107,6 +111,7 @@ func cors(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := r.Header.Get("Origin")
 		if allowedOrigins[origin] {
+			w.Header().Set("Access-Control-Allow-Credentials", "true")
 			w.Header().Set("Access-Control-Allow-Origin", origin)
 			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
@@ -146,6 +151,33 @@ func newGatewayMux(ctx context.Context)(*runtime.ServeMux, []*grpc.ClientConn){
 				st := status.Convert(err)
 				http.Error(w, st.Message(), runtime.HTTPStatusFromCode(st.Code()))
 			}),
+		runtime.WithForwardResponseOption(func(ctx context.Context, w http.ResponseWriter, m proto.Message) error {
+			var refresh string
+			switch r := m.(type) {
+				case *userv1.LoginResponse:
+					refresh, r.RefreshToken = r.RefreshToken, ""
+				case *userv1.RefreshResponse:
+					refresh, r.RefreshToken = r.RefreshToken, ""
+				case *userv1.LogoutResponse:
+					http.SetCookie(w, &http.Cookie{Name: "refresh_token", Value: "", Path: "/api/users",
+				MaxAge: -1, HttpOnly: true, Secure: true, SameSite: http.SameSiteStrictMode})
+				return nil
+			}
+			if refresh != "" {
+				http.SetCookie(w, &http.Cookie{
+				Name: "refresh_token", Value: refresh, Path: "/api/users",
+				MaxAge: int((10 * 24 * time.Hour).Seconds()), 
+				HttpOnly: true, Secure: true, SameSite: http.SameSiteStrictMode,
+			})
+			}
+			return nil
+		}),
+		runtime.WithMetadata(func(ctx context.Context, r *http.Request) metadata.MD {
+			if c, err := r.Cookie("refresh_token"); err == nil {
+				return metadata.Pairs("refresh-token", c.Value)
+			}
+			return nil
+		}),
 	)
 	userConn, err := grpc.NewClient("localhost:9081",
 	grpc.WithTransportCredentials(insecure.NewCredentials()))
@@ -161,6 +193,12 @@ func newGatewayMux(ctx context.Context)(*runtime.ServeMux, []*grpc.ClientConn){
 }
 
 func main(){
+	JwtSecret = []byte(os.Getenv("JWT_SECRET"))
+
+	if len(JwtSecret) < 32 {
+		log.Fatal("JWT_SECRET missing or too short!")
+	}
+
 	gw, conns := newGatewayMux(context.Background())
 	defer func(){
 		for _, c := range conns {

@@ -1,3 +1,3 @@
 \c ayuser;
 
-SELECT * FROM Users;
+SELECT * FROM refresh_tokens;

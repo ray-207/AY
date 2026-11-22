@@ -43,7 +43,27 @@ func (s *UserHandler) Login(ctx context.Context, req *userv1.LoginRequest) (*use
 	res.LastName = lastName.String
 	res.DateOfBirth = dob.Format("2006-01-02")
 
-	// todo: sign a JWT with Subject = userID and set res.Token
+	access, err := lib.NewAccessToken(userID, s.JwtSecret)
+	if err != nil{
+		return nil, status.Error(codes.Internal, "internal server error!")
+	}
+	raw, hash, err := lib.NewRefreshToken()
+	if err != nil {
+		return nil, status.Error(codes.Internal, "internal server error!")
+	}
+
+	_, err = s.DB.ExecContext(ctx,
+		`INSERT INTO refresh_tokens (user_id, token_hash, expire_time) VALUES ($1, $2, $3)`,
+		userID, hash, time.Now().Add(lib.RefreshTokenTTL),
+	)
+	
+	if err != nil {
+		log.Println(err)
+		return nil, status.Error(codes.Internal, "internal server error!")
+	}
+	res.Token = access
+	res.RefreshToken = raw
+	res.ExpiresIn = int64(lib.AccessTokenTTL.Seconds())
 
 	return res, nil
 }

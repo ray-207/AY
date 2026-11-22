@@ -6,15 +6,17 @@ import (
 	"errors"
 	"log"
 
+	"AyBackend/Services/UserService/lib"
+	userv1 "AyBackend/gen/user/v1"
+
 	"github.com/jackc/pgx/v5/pgconn"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-	userv1 "AyBackend/gen/user/v1"
-	"AyBackend/Services/UserService/lib"
 )
 type UserHandler struct {
 	userv1.UnimplementedUserServiceServer
 	DB *sql.DB
+	JwtSecret []byte
 }
 
 func (s *UserHandler) Register(ctx context.Context, req *userv1.RegisterRequest) (*userv1.RegisterResponse, error) {
@@ -26,7 +28,6 @@ func (s *UserHandler) Register(ctx context.Context, req *userv1.RegisterRequest)
 	if HashPaErr != nil {
 		return nil, status.Error(codes.Internal, "internal server error!")
 	}
-
 	res := &userv1.RegisterResponse{}
 
 	err := s.DB.QueryRowContext(

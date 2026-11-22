@@ -13,6 +13,12 @@ service UserService{
     rpc Login(LoginRequest) returns (LoginResponse){
         option (google.api.http) = { post: "/users/login" body: "*" };
     }
+    rpc Refresh(RefreshRequest) returns (RefreshResponse){
+        option (google.api.http) = { post: "/users/refresh" body: "*" };
+    }
+    rpc Logout (LogoutRequest) returns (LogoutResponse){
+        option (google.api.http) = { post: "/users/logout" body: "*" };
+    }
 }
 
 message RegisterRequest {
@@ -42,4 +48,16 @@ message LoginResponse {
     string last_name = 3;
     string username = 4;
     string date_of_birth = 5;
+    string refresh_token = 6;
+    int64 expires_in = 7;
 }
+
+message RefreshRequest {}
+message RefreshResponse{
+    string token = 1;
+    string refresh_token = 2;
+    int64 expires_in = 3;
+}
+
+message LogoutRequest{}
+message LogoutResponse{}
