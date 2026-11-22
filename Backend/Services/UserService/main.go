@@ -2,7 +2,10 @@ package main
 
 import (
 	"log"
-	"net/http"
+	"net"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/reflection"
+	userv1 "AyBackend/gen/user/v1"
 	"AyBackend/Services/UserService/handlers"
 )
 
@@ -15,16 +18,15 @@ func main() {
 	defer db.Close()
 	log.Println("Connected to PostgreSQL")
 
-	userHandler := &handlers.UserHandler{
-		DB: db,
+	lis, err := net.Listen("tcp", "localhost:9081")
+	if err != nil{
+		log.Fatal(err)
 	}
-	LoginHandler := &handlers.LoginHandler{
-		DB: db,
-	}
-	mux := http.NewServeMux()
-	mux.HandleFunc("POST /users/register", userHandler.Register)
-	mux.HandleFunc("GET /users/login", LoginHandler.Login)
-	log.Println("service running on :8081")
 
-	log.Fatal(http.ListenAndServe(":8081", mux))
+	s := grpc.NewServer()
+	userv1.RegisterUserServiceServer(s, &handlers.UserHandler{DB: db})
+	reflection.Register(s)
+
+	log.Println("UserService running on localhost:9081")
+	log.Fatal(s.Serve(lis))
 }

@@ -5,8 +5,6 @@ import (
 	"log"
 	"net"
 	"net/http"
-	"net/http/httputil"
-	"net/url"
 	"os"
 	"os/signal"
 	"strings"
@@ -15,36 +13,17 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/time/rate"
+
+	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/encoding/protojson"
+
+	userv1 "AyBackend/gen/user/v1"
 )
 
-var routes = map[string]string{
-	"/users/": "http://localhost:8081",
-	"/payment/": "http://localhost:8082",
-}
-
 var JwtSecret = []byte(os.Getenv("JWT_SECRET"))
-
-func newProxy(target string) *httputil.ReverseProxy{
-	u, err := url.Parse(target)
-	if err != nil{
-		log.Fatal(err)
-	}
-	return &httputil.ReverseProxy{
-		Rewrite: func(r *httputil.ProxyRequest){
-			r.SetURL(u)
-			r.SetXForwarded()
-		},
-		Transport: &http.Transport{
-			DialContext: (&net.Dialer{Timeout: 3 * time.Second}).DialContext,
-			MaxIdleConnsPerHost: 150,
-			IdleConnTimeout: 90 * time.Second,
-		},
-		ErrorHandler: func(w http.ResponseWriter, r *http.Request, err error) {
-			http.Error(w, "service not available",
-		http.StatusBadGateway)
-		},
-	}
-}
 
 func logging(next http.Handler) http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -150,12 +129,48 @@ func chain(h http.Handler, mws ...func(http.Handler) http.Handler) http.Handler{
 	return h
 }
 
-func main(){
-	mux := http.NewServeMux()
-	
-	for prefix, target := range routes{
-		mux.Handle("/api"+prefix, http.StripPrefix("/api", newProxy(target)))
+func newGatewayMux(ctx context.Context)(*runtime.ServeMux, []*grpc.ClientConn){
+	gw := runtime.NewServeMux(
+		runtime.WithMarshalerOption(runtime.MIMEWildcard, &runtime.JSONPb{
+			MarshalOptions: protojson.MarshalOptions{UseProtoNames: true, EmitUnpopulated: true},
+			UnmarshalOptions: protojson.UnmarshalOptions{DiscardUnknown: true},
+		}),
+		runtime.WithIncomingHeaderMatcher(func(k string) (string, bool){
+			if strings.EqualFold(k, "X-User-ID"){
+				return "x-user-id", true 
+			}
+			return runtime.DefaultHeaderMatcher(k)
+		}),
+		runtime.WithErrorHandler(func(ctx context.Context, _ *runtime.ServeMux, _ runtime.Marshaler,
+			w http.ResponseWriter, _ *http.Request, err error){
+				st := status.Convert(err)
+				http.Error(w, st.Message(), runtime.HTTPStatusFromCode(st.Code()))
+			}),
+	)
+	userConn, err := grpc.NewClient("localhost:9081",
+	grpc.WithTransportCredentials(insecure.NewCredentials()))
+
+	if err != nil {
+		log.Fatal(err)
 	}
+	if err := userv1.RegisterUserServiceHandler(ctx, gw, userConn); err != nil {
+		log.Fatal(err)
+	}
+
+	return gw, []*grpc.ClientConn{userConn}
+}
+
+func main(){
+	gw, conns := newGatewayMux(context.Background())
+	defer func(){
+		for _, c := range conns {
+			c.Close()
+		}
+	}()
+	
+	mux := http.NewServeMux()
+	mux.Handle("/api/", http.StripPrefix("/api", gw))
+
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("ok"))
 	})

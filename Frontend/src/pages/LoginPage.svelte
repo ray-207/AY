@@ -20,7 +20,7 @@
             const response = await fetch(
                 "http://localhost:8000/api/users/login",
                 {
-                    method: "GET",
+                    method: "POST",
                     headers: {
                         "content-type": "application/json"
                     },
@@ -64,6 +64,7 @@
         event.preventDefault();
 
         let errorMessage = document.getElementById("errorMessage") as HTMLElement;
+        errorMessage.style.color = "rgb(227, 50, 50)";
         errorMessage.textContent = "";
         let password = document.getElementById("passwordInput") as HTMLInputElement;
 
@@ -76,6 +77,8 @@
         currPassword = password.value.trim();
         let loginResponse = await validateUsernamePassword();
         if(loginResponse){
+            errorMessage.style.color = "green";
+            errorMessage.textContent = "Welcome " + currUsername + "!";
             //go to main page
         }
     }
@@ -115,7 +118,7 @@
             </div>
             <form class = "input-form" id = "secondLoginForm" onsubmit={validateSecondStageLogin}>
                 <label for="passwordInput" class = "input-label">Password</label>
-                <input type="text" placeholder="Enter Password" id = "passwordInput" class="input-text">
+                <input type="password" placeholder="Enter Password" id = "passwordInput" class="input-text">
 
                 <button type="submit" class = "form-btn">Next</button>
                 <span class = "error-message" id = "errorMessage"></span>
