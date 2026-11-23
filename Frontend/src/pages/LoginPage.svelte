@@ -6,6 +6,7 @@
     import lightModeLogo from "../assets/lightMode/AyLogo.png";
     import darkColors from "../styles/darkColors/LoginPage.css?url";
     import lightColors from "../styles/lightColors/LoginPage.css?url";
+    import { apiFetch } from "../api/apiFetch";
 
     let currMode = $state("darkMode");
     let currentLoginState = $state(0);
@@ -31,19 +32,20 @@
         errorMesange.textContent = "";
 
         try{
-            const response = await fetch(
-                "http://localhost:8000/api/users/login",
+            const response = await apiFetch(
+                "/api/users/login",
                 {
                     method: "POST",
                     headers: {
-                        "content-type": "application/json"
+                        "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
                         username: currUsername,
                         password: currPassword
                     })
                 }
-            )    
+            )
+            
             if(!response.ok){
                 const errrorText = (await response.text()).trim();
                 errorMesange.textContent = errrorText;

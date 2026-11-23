@@ -5,6 +5,7 @@
     import lightModeLogo from "../assets/lightMode/AyLogo.png";
     import darkColors from "../styles/darkColors/RegisterPage.css?url";
     import lightColors from "../styles/lightColors/RegisterPage.css?url";
+    import { apiFetch } from "../api/apiFetch";
 
     let currMode = $state("darkMode");
     let currentRegistrationState = $state(0);
@@ -22,7 +23,7 @@
 
     async function registerUser(){
         try{
-            const response = await fetch(
+            const response = await apiFetch(
                 "http://localhost:8000/api/users/register",
                 {
                     method : "POST",
