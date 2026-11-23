@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package otheruser.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "AyBackend/gen/otheruser/v1;otheruserv1";
+
+service OtherUserService {
+    rpc Follow(FollowRequest) returns (FollowResponse) {
+        option (google.api.http) = {
+            post: "/otherusers/follow"
+            body: "*"
+        };
+    }
+    rpc Unfollow(UnfollowRequest) returns (UnfollowResponse){
+        option (google.api.http) = {
+            post: "/otherusers/unfollow"
+            body: "*"
+        };
+    }
+    rpc DisplayPopularUser(DisplayPopularUserRequest) returns (DisplayPopularUserResponse){
+        option (google.api.http) = {
+            post: "/otherusers/displaypopularuser"
+            body: "*"
+        };
+    }
+}
+
+message FollowRequest {
+    string followed_user_id = 1;
+}
+
+message FollowResponse {
+    bool success = 1;
+}
+
+message UnfollowRequest{
+    string unfollowed_user_id = 1;
+}
+
+message UnfollowResponse {
+    bool success = 1;
+}
+
+message DisplayPopularUserRequest {}
+
+message DisplayPopularUserResponse {
+    repeated PopularUser users = 1;
+}
+
+message PopularUser {
+    string user_id = 1;
+    string username = 2;
+    int64 follower_count = 3;
+}

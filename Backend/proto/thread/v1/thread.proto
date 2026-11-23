@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package thread.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "AyBackend/gen/thread/v1;threadv1";
+
+service OtherUserService {
+    rpc SeeThread(SeeThreadRequest) returns (SeeThreadResponse) {
+        option (google.api.http) = {
+            post: "/thread/seethread"
+            body: "*"
+        };
+    }
+    rpc CreateThread(CreateThreadRequest) returns (CreateThreadResponse) {
+        option  (google.api.http) = {
+            post: "/thread/createthread"
+            body: "*"
+        };
+    }
+}
+
+message SeeThreadRequest {}
+
+message SeeThreadResponse {
+    string threadMessageContent = 1;
+    string threadType = 2;
+    string threadUserID = 3;
+    string threadDataLink = 4;
+}
+
+message CreateThreadRequest{}
+message CreateThreadResponse{}
