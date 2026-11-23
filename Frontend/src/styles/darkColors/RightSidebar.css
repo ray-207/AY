@@ -1,0 +1,53 @@
+* {
+    color:whitesmoke;
+    background-color: black;
+}
+
+.RightSidebar, .searchInput, .subsscribeContainer, .trendingTopicContainer, .whoToFollowContainer{
+    border-color: rgb(158, 157, 157);
+}
+
+.subscribeButton{
+    background-color: rgb(0, 130, 205);
+    color: whitesmoke;
+    transition: 0.2s;
+}
+
+.subscribeButton:hover{
+    background-color: rgb(24, 149, 222);
+    color: white;
+    transition: 0.2s;
+}
+
+.showMoreBtn{
+    color: rgb(0, 130, 205);
+    transition: 0.2s;
+}
+
+.showMoreBtn:hover{
+    color: rgb(24, 149, 222);
+    transition: 0.2s;
+}
+
+.exploreButton{
+    color: whitesmoke;
+    transition: 0.2s;
+}
+
+.exploreButton:hover{
+    color: rgb(24, 149, 222);
+    transition: 0.2s;
+}
+
+.followBtn{
+    background-color: whitesmoke;
+    border-color: whitesmoke;
+    color: black;
+    transition: 0.2s;
+}
+.followBtn:hover{
+    background-color: rgb(24, 149, 222);
+    border-color: rgb(24, 149, 222);
+    color: whitesmoke;
+    transition: 0.2s;
+}

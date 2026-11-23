@@ -1,6 +1,7 @@
 <script lang="ts">
     import "../styles/homePage.css"
     import LeftSidebar from "../lib/LeftSidebar.svelte";
+    import RightSidebar from "../lib/RightSidebar.svelte";
     import LightColors from "../styles/lightColors/HomePage.css?url"
     import DarkColors from "../styles/darkColors/HomePage.css?url"
 
@@ -14,5 +15,14 @@
 </svelte:head>
 
 {#if test}
-    <LeftSidebar currMode = {currMode}/>
+    <section class = "mainHomePage">
+        <LeftSidebar currMode = {currMode}/>
+        <section class = "mainPage">
+            <span class = "loading">Loading...</span>
+        </section>
+        <RightSidebar currMode = {currMode}/>
+
+    </section>
+
+    
 {/if}

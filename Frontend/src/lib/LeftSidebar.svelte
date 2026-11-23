@@ -1,10 +1,10 @@
 <script lang="ts">
     import "../styles/leftSidebar.css"
-    import LightColors from "../styles/lightColors/LeftSidebar.css?url"
-    import DarkColors from "../styles/darkColors/LeftSidebar.css?url"
+    import LightColors from "../styles/lightColors/LeftSidebar.css?url";
+    import DarkColors from "../styles/darkColors/LeftSidebar.css?url";
     import darkModeLogo from "../assets/darkMode/AyLogo.png";
     import lightModeLogo from "../assets/lightMode/AyLogo.png";
-    import defaultProfile from "../assets/defaultUserProfile.png"
+    import defaultProfile from "../assets/defaultUserProfile.png";
 
     import { onMount } from "svelte";
     import { getCookie } from "./Cookie";
