@@ -11,11 +11,22 @@ CREATE TABLE thread(
     thread_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id BIGINT NOT NULL,
     thread_message VARCHAR(1000),
-    thread_data_type INT NOT NULL,
-    thread_data_link TEXT,
 
     FOREIGN KEY (user_id)
     REFERENCES ayuser(user_id)
+    ON DELETE CASCADE
+);
+
+CREATE TABLE medialink(
+    medialink_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    thread_data_type INT NOT NULL,
+    thread_data_link TEXT NOT NULL,
+    thread_id BIGINT NOT NULL,
+    display_order INT NOT NULL DEFAULT 0,
+    medialink_message VARCHAR(300),
+
+    FOREIGN KEY (thread_id)
+    REFERENCES thread(thread_id)
     ON DELETE CASCADE
 );
 

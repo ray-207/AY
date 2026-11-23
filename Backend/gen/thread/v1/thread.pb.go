@@ -59,13 +59,10 @@ func (*SeeThreadRequest) Descriptor() ([]byte, []int) {
 }
 
 type SeeThreadResponse struct {
-	state                protoimpl.MessageState `protogen:"open.v1"`
-	ThreadMessageContent string                 `protobuf:"bytes,1,opt,name=threadMessageContent,proto3" json:"threadMessageContent,omitempty"`
-	ThreadType           string                 `protobuf:"bytes,2,opt,name=threadType,proto3" json:"threadType,omitempty"`
-	ThreadUserID         string                 `protobuf:"bytes,3,opt,name=threadUserID,proto3" json:"threadUserID,omitempty"`
-	ThreadDataLink       string                 `protobuf:"bytes,4,opt,name=threadDataLink,proto3" json:"threadDataLink,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Feeds         []*ThreadMedia         `protobuf:"bytes,1,rep,name=feeds,proto3" json:"feeds,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SeeThreadResponse) Reset() {
@@ -98,43 +95,152 @@ func (*SeeThreadResponse) Descriptor() ([]byte, []int) {
 	return file_thread_v1_thread_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *SeeThreadResponse) GetThreadMessageContent() string {
+func (x *SeeThreadResponse) GetFeeds() []*ThreadMedia {
+	if x != nil {
+		return x.Feeds
+	}
+	return nil
+}
+
+type ThreadMedia struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	ThreadMessageContent string                 `protobuf:"bytes,1,opt,name=threadMessageContent,proto3" json:"threadMessageContent,omitempty"`
+	ThreadUserID         string                 `protobuf:"bytes,2,opt,name=threadUserID,proto3" json:"threadUserID,omitempty"`
+	MediaLinks           []*MediaLink           `protobuf:"bytes,3,rep,name=mediaLinks,proto3" json:"mediaLinks,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *ThreadMedia) Reset() {
+	*x = ThreadMedia{}
+	mi := &file_thread_v1_thread_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ThreadMedia) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ThreadMedia) ProtoMessage() {}
+
+func (x *ThreadMedia) ProtoReflect() protoreflect.Message {
+	mi := &file_thread_v1_thread_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ThreadMedia.ProtoReflect.Descriptor instead.
+func (*ThreadMedia) Descriptor() ([]byte, []int) {
+	return file_thread_v1_thread_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ThreadMedia) GetThreadMessageContent() string {
 	if x != nil {
 		return x.ThreadMessageContent
 	}
 	return ""
 }
 
-func (x *SeeThreadResponse) GetThreadType() string {
-	if x != nil {
-		return x.ThreadType
-	}
-	return ""
-}
-
-func (x *SeeThreadResponse) GetThreadUserID() string {
+func (x *ThreadMedia) GetThreadUserID() string {
 	if x != nil {
 		return x.ThreadUserID
 	}
 	return ""
 }
 
-func (x *SeeThreadResponse) GetThreadDataLink() string {
+func (x *ThreadMedia) GetMediaLinks() []*MediaLink {
+	if x != nil {
+		return x.MediaLinks
+	}
+	return nil
+}
+
+type MediaLink struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ThreadDataLink   string                 `protobuf:"bytes,1,opt,name=threadDataLink,proto3" json:"threadDataLink,omitempty"`
+	ThreadTyppe      int32                  `protobuf:"varint,2,opt,name=threadTyppe,proto3" json:"threadTyppe,omitempty"`
+	DisplayOrder     int32                  `protobuf:"varint,3,opt,name=displayOrder,proto3" json:"displayOrder,omitempty"`
+	MedialinkMessage string                 `protobuf:"bytes,4,opt,name=medialinkMessage,proto3" json:"medialinkMessage,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *MediaLink) Reset() {
+	*x = MediaLink{}
+	mi := &file_thread_v1_thread_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MediaLink) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MediaLink) ProtoMessage() {}
+
+func (x *MediaLink) ProtoReflect() protoreflect.Message {
+	mi := &file_thread_v1_thread_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MediaLink.ProtoReflect.Descriptor instead.
+func (*MediaLink) Descriptor() ([]byte, []int) {
+	return file_thread_v1_thread_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *MediaLink) GetThreadDataLink() string {
 	if x != nil {
 		return x.ThreadDataLink
 	}
 	return ""
 }
 
+func (x *MediaLink) GetThreadTyppe() int32 {
+	if x != nil {
+		return x.ThreadTyppe
+	}
+	return 0
+}
+
+func (x *MediaLink) GetDisplayOrder() int32 {
+	if x != nil {
+		return x.DisplayOrder
+	}
+	return 0
+}
+
+func (x *MediaLink) GetMedialinkMessage() string {
+	if x != nil {
+		return x.MedialinkMessage
+	}
+	return ""
+}
+
 type CreateThreadRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	ThreadMessage string                 `protobuf:"bytes,1,opt,name=threadMessage,proto3" json:"threadMessage,omitempty"`
+	MediaLinks    []*MediaLink           `protobuf:"bytes,2,rep,name=mediaLinks,proto3" json:"mediaLinks,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateThreadRequest) Reset() {
 	*x = CreateThreadRequest{}
-	mi := &file_thread_v1_thread_proto_msgTypes[2]
+	mi := &file_thread_v1_thread_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -146,7 +252,7 @@ func (x *CreateThreadRequest) String() string {
 func (*CreateThreadRequest) ProtoMessage() {}
 
 func (x *CreateThreadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_thread_v1_thread_proto_msgTypes[2]
+	mi := &file_thread_v1_thread_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -159,18 +265,33 @@ func (x *CreateThreadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateThreadRequest.ProtoReflect.Descriptor instead.
 func (*CreateThreadRequest) Descriptor() ([]byte, []int) {
-	return file_thread_v1_thread_proto_rawDescGZIP(), []int{2}
+	return file_thread_v1_thread_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *CreateThreadRequest) GetThreadMessage() string {
+	if x != nil {
+		return x.ThreadMessage
+	}
+	return ""
+}
+
+func (x *CreateThreadRequest) GetMediaLinks() []*MediaLink {
+	if x != nil {
+		return x.MediaLinks
+	}
+	return nil
 }
 
 type CreateThreadResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        bool                   `protobuf:"varint,1,opt,name=status,proto3" json:"status,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateThreadResponse) Reset() {
 	*x = CreateThreadResponse{}
-	mi := &file_thread_v1_thread_proto_msgTypes[3]
+	mi := &file_thread_v1_thread_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -182,7 +303,7 @@ func (x *CreateThreadResponse) String() string {
 func (*CreateThreadResponse) ProtoMessage() {}
 
 func (x *CreateThreadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_thread_v1_thread_proto_msgTypes[3]
+	mi := &file_thread_v1_thread_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -195,7 +316,118 @@ func (x *CreateThreadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateThreadResponse.ProtoReflect.Descriptor instead.
 func (*CreateThreadResponse) Descriptor() ([]byte, []int) {
-	return file_thread_v1_thread_proto_rawDescGZIP(), []int{3}
+	return file_thread_v1_thread_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *CreateThreadResponse) GetStatus() bool {
+	if x != nil {
+		return x.Status
+	}
+	return false
+}
+
+type CreateMediaUploadUrlRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MimeType      string                 `protobuf:"bytes,1,opt,name=mime_type,json=mimeType,proto3" json:"mime_type,omitempty"`
+	FileExtention string                 `protobuf:"bytes,2,opt,name=file_extention,json=fileExtention,proto3" json:"file_extention,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateMediaUploadUrlRequest) Reset() {
+	*x = CreateMediaUploadUrlRequest{}
+	mi := &file_thread_v1_thread_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateMediaUploadUrlRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateMediaUploadUrlRequest) ProtoMessage() {}
+
+func (x *CreateMediaUploadUrlRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_thread_v1_thread_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateMediaUploadUrlRequest.ProtoReflect.Descriptor instead.
+func (*CreateMediaUploadUrlRequest) Descriptor() ([]byte, []int) {
+	return file_thread_v1_thread_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *CreateMediaUploadUrlRequest) GetMimeType() string {
+	if x != nil {
+		return x.MimeType
+	}
+	return ""
+}
+
+func (x *CreateMediaUploadUrlRequest) GetFileExtention() string {
+	if x != nil {
+		return x.FileExtention
+	}
+	return ""
+}
+
+type CreateMediaUploadUrlResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UploadUrl     string                 `protobuf:"bytes,1,opt,name=upload_url,json=uploadUrl,proto3" json:"upload_url,omitempty"`
+	StoragePath   string                 `protobuf:"bytes,2,opt,name=storage_path,json=storagePath,proto3" json:"storage_path,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateMediaUploadUrlResponse) Reset() {
+	*x = CreateMediaUploadUrlResponse{}
+	mi := &file_thread_v1_thread_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateMediaUploadUrlResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateMediaUploadUrlResponse) ProtoMessage() {}
+
+func (x *CreateMediaUploadUrlResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_thread_v1_thread_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateMediaUploadUrlResponse.ProtoReflect.Descriptor instead.
+func (*CreateMediaUploadUrlResponse) Descriptor() ([]byte, []int) {
+	return file_thread_v1_thread_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *CreateMediaUploadUrlResponse) GetUploadUrl() string {
+	if x != nil {
+		return x.UploadUrl
+	}
+	return ""
+}
+
+func (x *CreateMediaUploadUrlResponse) GetStoragePath() string {
+	if x != nil {
+		return x.StoragePath
+	}
+	return ""
 }
 
 var File_thread_v1_thread_proto protoreflect.FileDescriptor
@@ -203,19 +435,38 @@ var File_thread_v1_thread_proto protoreflect.FileDescriptor
 const file_thread_v1_thread_proto_rawDesc = "" +
 	"\n" +
 	"\x16thread/v1/thread.proto\x12\tthread.v1\x1a\x1cgoogle/api/annotations.proto\"\x12\n" +
-	"\x10SeeThreadRequest\"\xb3\x01\n" +
-	"\x11SeeThreadResponse\x122\n" +
-	"\x14threadMessageContent\x18\x01 \x01(\tR\x14threadMessageContent\x12\x1e\n" +
+	"\x10SeeThreadRequest\"A\n" +
+	"\x11SeeThreadResponse\x12,\n" +
+	"\x05feeds\x18\x01 \x03(\v2\x16.thread.v1.ThreadMediaR\x05feeds\"\x9b\x01\n" +
+	"\vThreadMedia\x122\n" +
+	"\x14threadMessageContent\x18\x01 \x01(\tR\x14threadMessageContent\x12\"\n" +
+	"\fthreadUserID\x18\x02 \x01(\tR\fthreadUserID\x124\n" +
 	"\n" +
-	"threadType\x18\x02 \x01(\tR\n" +
-	"threadType\x12\"\n" +
-	"\fthreadUserID\x18\x03 \x01(\tR\fthreadUserID\x12&\n" +
-	"\x0ethreadDataLink\x18\x04 \x01(\tR\x0ethreadDataLink\"\x15\n" +
-	"\x13CreateThreadRequest\"\x16\n" +
-	"\x14CreateThreadResponse2\xea\x01\n" +
-	"\x10OtherUserService\x12d\n" +
+	"mediaLinks\x18\x03 \x03(\v2\x14.thread.v1.mediaLinkR\n" +
+	"mediaLinks\"\xa5\x01\n" +
+	"\tmediaLink\x12&\n" +
+	"\x0ethreadDataLink\x18\x01 \x01(\tR\x0ethreadDataLink\x12 \n" +
+	"\vthreadTyppe\x18\x02 \x01(\x05R\vthreadTyppe\x12\"\n" +
+	"\fdisplayOrder\x18\x03 \x01(\x05R\fdisplayOrder\x12*\n" +
+	"\x10medialinkMessage\x18\x04 \x01(\tR\x10medialinkMessage\"q\n" +
+	"\x13CreateThreadRequest\x12$\n" +
+	"\rthreadMessage\x18\x01 \x01(\tR\rthreadMessage\x124\n" +
+	"\n" +
+	"mediaLinks\x18\x02 \x03(\v2\x14.thread.v1.mediaLinkR\n" +
+	"mediaLinks\".\n" +
+	"\x14CreateThreadResponse\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\bR\x06status\"a\n" +
+	"\x1bCreateMediaUploadUrlRequest\x12\x1b\n" +
+	"\tmime_type\x18\x01 \x01(\tR\bmimeType\x12%\n" +
+	"\x0efile_extention\x18\x02 \x01(\tR\rfileExtention\"`\n" +
+	"\x1cCreateMediaUploadUrlResponse\x12\x1d\n" +
+	"\n" +
+	"upload_url\x18\x01 \x01(\tR\tuploadUrl\x12!\n" +
+	"\fstorage_path\x18\x02 \x01(\tR\vstoragePath2\xf6\x02\n" +
+	"\rThreadService\x12d\n" +
 	"\tSeeThread\x12\x1b.thread.v1.SeeThreadRequest\x1a\x1c.thread.v1.SeeThreadResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*\"\x11/thread/seethread\x12p\n" +
-	"\fCreateThread\x12\x1e.thread.v1.CreateThreadRequest\x1a\x1f.thread.v1.CreateThreadResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/thread/createthreadB\"Z AyBackend/gen/thread/v1;threadv1b\x06proto3"
+	"\fCreateThread\x12\x1e.thread.v1.CreateThreadRequest\x1a\x1f.thread.v1.CreateThreadResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/thread/createthread\x12\x8c\x01\n" +
+	"\x14CreateMediaUploadUrl\x12&.thread.v1.CreateMediaUploadUrlRequest\x1a'.thread.v1.CreateMediaUploadUrlResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/thread/media/upload-urlB\"Z AyBackend/gen/thread/v1;threadv1b\x06proto3"
 
 var (
 	file_thread_v1_thread_proto_rawDescOnce sync.Once
@@ -229,23 +480,32 @@ func file_thread_v1_thread_proto_rawDescGZIP() []byte {
 	return file_thread_v1_thread_proto_rawDescData
 }
 
-var file_thread_v1_thread_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_thread_v1_thread_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_thread_v1_thread_proto_goTypes = []any{
-	(*SeeThreadRequest)(nil),     // 0: thread.v1.SeeThreadRequest
-	(*SeeThreadResponse)(nil),    // 1: thread.v1.SeeThreadResponse
-	(*CreateThreadRequest)(nil),  // 2: thread.v1.CreateThreadRequest
-	(*CreateThreadResponse)(nil), // 3: thread.v1.CreateThreadResponse
+	(*SeeThreadRequest)(nil),             // 0: thread.v1.SeeThreadRequest
+	(*SeeThreadResponse)(nil),            // 1: thread.v1.SeeThreadResponse
+	(*ThreadMedia)(nil),                  // 2: thread.v1.ThreadMedia
+	(*MediaLink)(nil),                    // 3: thread.v1.mediaLink
+	(*CreateThreadRequest)(nil),          // 4: thread.v1.CreateThreadRequest
+	(*CreateThreadResponse)(nil),         // 5: thread.v1.CreateThreadResponse
+	(*CreateMediaUploadUrlRequest)(nil),  // 6: thread.v1.CreateMediaUploadUrlRequest
+	(*CreateMediaUploadUrlResponse)(nil), // 7: thread.v1.CreateMediaUploadUrlResponse
 }
 var file_thread_v1_thread_proto_depIdxs = []int32{
-	0, // 0: thread.v1.OtherUserService.SeeThread:input_type -> thread.v1.SeeThreadRequest
-	2, // 1: thread.v1.OtherUserService.CreateThread:input_type -> thread.v1.CreateThreadRequest
-	1, // 2: thread.v1.OtherUserService.SeeThread:output_type -> thread.v1.SeeThreadResponse
-	3, // 3: thread.v1.OtherUserService.CreateThread:output_type -> thread.v1.CreateThreadResponse
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	2, // 0: thread.v1.SeeThreadResponse.feeds:type_name -> thread.v1.ThreadMedia
+	3, // 1: thread.v1.ThreadMedia.mediaLinks:type_name -> thread.v1.mediaLink
+	3, // 2: thread.v1.CreateThreadRequest.mediaLinks:type_name -> thread.v1.mediaLink
+	0, // 3: thread.v1.ThreadService.SeeThread:input_type -> thread.v1.SeeThreadRequest
+	4, // 4: thread.v1.ThreadService.CreateThread:input_type -> thread.v1.CreateThreadRequest
+	6, // 5: thread.v1.ThreadService.CreateMediaUploadUrl:input_type -> thread.v1.CreateMediaUploadUrlRequest
+	1, // 6: thread.v1.ThreadService.SeeThread:output_type -> thread.v1.SeeThreadResponse
+	5, // 7: thread.v1.ThreadService.CreateThread:output_type -> thread.v1.CreateThreadResponse
+	7, // 8: thread.v1.ThreadService.CreateMediaUploadUrl:output_type -> thread.v1.CreateMediaUploadUrlResponse
+	6, // [6:9] is the sub-list for method output_type
+	3, // [3:6] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_thread_v1_thread_proto_init() }
@@ -259,7 +519,7 @@ func file_thread_v1_thread_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_thread_v1_thread_proto_rawDesc), len(file_thread_v1_thread_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

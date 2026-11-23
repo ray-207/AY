@@ -19,139 +19,177 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	OtherUserService_SeeThread_FullMethodName    = "/thread.v1.OtherUserService/SeeThread"
-	OtherUserService_CreateThread_FullMethodName = "/thread.v1.OtherUserService/CreateThread"
+	ThreadService_SeeThread_FullMethodName            = "/thread.v1.ThreadService/SeeThread"
+	ThreadService_CreateThread_FullMethodName         = "/thread.v1.ThreadService/CreateThread"
+	ThreadService_CreateMediaUploadUrl_FullMethodName = "/thread.v1.ThreadService/CreateMediaUploadUrl"
 )
 
-// OtherUserServiceClient is the client API for OtherUserService service.
+// ThreadServiceClient is the client API for ThreadService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type OtherUserServiceClient interface {
+type ThreadServiceClient interface {
 	SeeThread(ctx context.Context, in *SeeThreadRequest, opts ...grpc.CallOption) (*SeeThreadResponse, error)
 	CreateThread(ctx context.Context, in *CreateThreadRequest, opts ...grpc.CallOption) (*CreateThreadResponse, error)
+	CreateMediaUploadUrl(ctx context.Context, in *CreateMediaUploadUrlRequest, opts ...grpc.CallOption) (*CreateMediaUploadUrlResponse, error)
 }
 
-type otherUserServiceClient struct {
+type threadServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewOtherUserServiceClient(cc grpc.ClientConnInterface) OtherUserServiceClient {
-	return &otherUserServiceClient{cc}
+func NewThreadServiceClient(cc grpc.ClientConnInterface) ThreadServiceClient {
+	return &threadServiceClient{cc}
 }
 
-func (c *otherUserServiceClient) SeeThread(ctx context.Context, in *SeeThreadRequest, opts ...grpc.CallOption) (*SeeThreadResponse, error) {
+func (c *threadServiceClient) SeeThread(ctx context.Context, in *SeeThreadRequest, opts ...grpc.CallOption) (*SeeThreadResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SeeThreadResponse)
-	err := c.cc.Invoke(ctx, OtherUserService_SeeThread_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, ThreadService_SeeThread_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *otherUserServiceClient) CreateThread(ctx context.Context, in *CreateThreadRequest, opts ...grpc.CallOption) (*CreateThreadResponse, error) {
+func (c *threadServiceClient) CreateThread(ctx context.Context, in *CreateThreadRequest, opts ...grpc.CallOption) (*CreateThreadResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreateThreadResponse)
-	err := c.cc.Invoke(ctx, OtherUserService_CreateThread_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, ThreadService_CreateThread_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// OtherUserServiceServer is the server API for OtherUserService service.
-// All implementations must embed UnimplementedOtherUserServiceServer
-// for forward compatibility.
-type OtherUserServiceServer interface {
-	SeeThread(context.Context, *SeeThreadRequest) (*SeeThreadResponse, error)
-	CreateThread(context.Context, *CreateThreadRequest) (*CreateThreadResponse, error)
-	mustEmbedUnimplementedOtherUserServiceServer()
+func (c *threadServiceClient) CreateMediaUploadUrl(ctx context.Context, in *CreateMediaUploadUrlRequest, opts ...grpc.CallOption) (*CreateMediaUploadUrlResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateMediaUploadUrlResponse)
+	err := c.cc.Invoke(ctx, ThreadService_CreateMediaUploadUrl_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
-// UnimplementedOtherUserServiceServer must be embedded to have
+// ThreadServiceServer is the server API for ThreadService service.
+// All implementations must embed UnimplementedThreadServiceServer
+// for forward compatibility.
+type ThreadServiceServer interface {
+	SeeThread(context.Context, *SeeThreadRequest) (*SeeThreadResponse, error)
+	CreateThread(context.Context, *CreateThreadRequest) (*CreateThreadResponse, error)
+	CreateMediaUploadUrl(context.Context, *CreateMediaUploadUrlRequest) (*CreateMediaUploadUrlResponse, error)
+	mustEmbedUnimplementedThreadServiceServer()
+}
+
+// UnimplementedThreadServiceServer must be embedded to have
 // forward compatible implementations.
 //
 // NOTE: this should be embedded by value instead of pointer to avoid a nil
 // pointer dereference when methods are called.
-type UnimplementedOtherUserServiceServer struct{}
+type UnimplementedThreadServiceServer struct{}
 
-func (UnimplementedOtherUserServiceServer) SeeThread(context.Context, *SeeThreadRequest) (*SeeThreadResponse, error) {
+func (UnimplementedThreadServiceServer) SeeThread(context.Context, *SeeThreadRequest) (*SeeThreadResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SeeThread not implemented")
 }
-func (UnimplementedOtherUserServiceServer) CreateThread(context.Context, *CreateThreadRequest) (*CreateThreadResponse, error) {
+func (UnimplementedThreadServiceServer) CreateThread(context.Context, *CreateThreadRequest) (*CreateThreadResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateThread not implemented")
 }
-func (UnimplementedOtherUserServiceServer) mustEmbedUnimplementedOtherUserServiceServer() {}
-func (UnimplementedOtherUserServiceServer) testEmbeddedByValue()                          {}
+func (UnimplementedThreadServiceServer) CreateMediaUploadUrl(context.Context, *CreateMediaUploadUrlRequest) (*CreateMediaUploadUrlResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateMediaUploadUrl not implemented")
+}
+func (UnimplementedThreadServiceServer) mustEmbedUnimplementedThreadServiceServer() {}
+func (UnimplementedThreadServiceServer) testEmbeddedByValue()                       {}
 
-// UnsafeOtherUserServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to OtherUserServiceServer will
+// UnsafeThreadServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to ThreadServiceServer will
 // result in compilation errors.
-type UnsafeOtherUserServiceServer interface {
-	mustEmbedUnimplementedOtherUserServiceServer()
+type UnsafeThreadServiceServer interface {
+	mustEmbedUnimplementedThreadServiceServer()
 }
 
-func RegisterOtherUserServiceServer(s grpc.ServiceRegistrar, srv OtherUserServiceServer) {
-	// If the following call panics, it indicates UnimplementedOtherUserServiceServer was
+func RegisterThreadServiceServer(s grpc.ServiceRegistrar, srv ThreadServiceServer) {
+	// If the following call panics, it indicates UnimplementedThreadServiceServer was
 	// embedded by pointer and is nil.  This will cause panics if an
 	// unimplemented method is ever invoked, so we test this at initialization
 	// time to prevent it from happening at runtime later due to I/O.
 	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
 		t.testEmbeddedByValue()
 	}
-	s.RegisterService(&OtherUserService_ServiceDesc, srv)
+	s.RegisterService(&ThreadService_ServiceDesc, srv)
 }
 
-func _OtherUserService_SeeThread_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ThreadService_SeeThread_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SeeThreadRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(OtherUserServiceServer).SeeThread(ctx, in)
+		return srv.(ThreadServiceServer).SeeThread(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: OtherUserService_SeeThread_FullMethodName,
+		FullMethod: ThreadService_SeeThread_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(OtherUserServiceServer).SeeThread(ctx, req.(*SeeThreadRequest))
+		return srv.(ThreadServiceServer).SeeThread(ctx, req.(*SeeThreadRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _OtherUserService_CreateThread_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ThreadService_CreateThread_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreateThreadRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(OtherUserServiceServer).CreateThread(ctx, in)
+		return srv.(ThreadServiceServer).CreateThread(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: OtherUserService_CreateThread_FullMethodName,
+		FullMethod: ThreadService_CreateThread_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(OtherUserServiceServer).CreateThread(ctx, req.(*CreateThreadRequest))
+		return srv.(ThreadServiceServer).CreateThread(ctx, req.(*CreateThreadRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-// OtherUserService_ServiceDesc is the grpc.ServiceDesc for OtherUserService service.
+func _ThreadService_CreateMediaUploadUrl_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateMediaUploadUrlRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ThreadServiceServer).CreateMediaUploadUrl(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ThreadService_CreateMediaUploadUrl_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ThreadServiceServer).CreateMediaUploadUrl(ctx, req.(*CreateMediaUploadUrlRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// ThreadService_ServiceDesc is the grpc.ServiceDesc for ThreadService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var OtherUserService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "thread.v1.OtherUserService",
-	HandlerType: (*OtherUserServiceServer)(nil),
+var ThreadService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "thread.v1.ThreadService",
+	HandlerType: (*ThreadServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
 			MethodName: "SeeThread",
-			Handler:    _OtherUserService_SeeThread_Handler,
+			Handler:    _ThreadService_SeeThread_Handler,
 		},
 		{
 			MethodName: "CreateThread",
-			Handler:    _OtherUserService_CreateThread_Handler,
+			Handler:    _ThreadService_CreateThread_Handler,
+		},
+		{
+			MethodName: "CreateMediaUploadUrl",
+			Handler:    _ThreadService_CreateMediaUploadUrl_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -6,7 +6,7 @@ import "google/api/annotations.proto";
 
 option go_package = "AyBackend/gen/thread/v1;threadv1";
 
-service OtherUserService {
+service ThreadService {
     rpc SeeThread(SeeThreadRequest) returns (SeeThreadResponse) {
         option (google.api.http) = {
             post: "/thread/seethread"
@@ -14,8 +14,14 @@ service OtherUserService {
         };
     }
     rpc CreateThread(CreateThreadRequest) returns (CreateThreadResponse) {
-        option  (google.api.http) = {
+        option (google.api.http) = {
             post: "/thread/createthread"
+            body: "*"
+        };
+    }
+    rpc CreateMediaUploadUrl(CreateMediaUploadUrlRequest) returns (CreateMediaUploadUrlResponse) {
+        option (google.api.http) = {
+            post: "/thread/media/upload-url"
             body: "*"
         };
     }
@@ -24,11 +30,37 @@ service OtherUserService {
 message SeeThreadRequest {}
 
 message SeeThreadResponse {
-    string threadMessageContent = 1;
-    string threadType = 2;
-    string threadUserID = 3;
-    string threadDataLink = 4;
+    repeated ThreadMedia feeds = 1;
 }
 
-message CreateThreadRequest{}
-message CreateThreadResponse{}
+message ThreadMedia {
+    string threadMessageContent = 1;
+    string threadUserID = 2;
+    repeated mediaLink mediaLinks = 3;
+}
+
+message mediaLink {
+    string threadDataLink = 1;
+    int32 threadTyppe = 2;
+    int32 displayOrder = 3;
+    string medialinkMessage = 4;
+}
+
+message CreateThreadRequest{
+    string threadMessage = 1;
+    repeated mediaLink mediaLinks= 2;
+}
+
+message CreateThreadResponse{
+    bool status = 1;
+}
+
+message CreateMediaUploadUrlRequest{
+    string mime_type = 1;
+    string file_extention = 2;
+}
+
+message CreateMediaUploadUrlResponse{
+    string upload_url = 1;
+    string storage_path = 2;
+}
