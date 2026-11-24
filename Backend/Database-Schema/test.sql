@@ -1,3 +1,3 @@
-\c ayuser;
+\c thread;
 
-SELECT * FROM refresh_tokens;
+SELECT * FROM thread

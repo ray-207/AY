@@ -24,6 +24,7 @@ const (
 
 type SeeThreadRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Offset        int64                  `protobuf:"varint,1,opt,name=offset,proto3" json:"offset,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -58,9 +59,18 @@ func (*SeeThreadRequest) Descriptor() ([]byte, []int) {
 	return file_thread_v1_thread_proto_rawDescGZIP(), []int{0}
 }
 
+func (x *SeeThreadRequest) GetOffset() int64 {
+	if x != nil {
+		return x.Offset
+	}
+	return 0
+}
+
 type SeeThreadResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Feeds         []*ThreadMedia         `protobuf:"bytes,1,rep,name=feeds,proto3" json:"feeds,omitempty"`
+	NextOffset    int64                  `protobuf:"varint,2,opt,name=next_offset,json=nextOffset,proto3" json:"next_offset,omitempty"`
+	TotalThreads  int64                  `protobuf:"varint,3,opt,name=total_threads,json=totalThreads,proto3" json:"total_threads,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -102,11 +112,26 @@ func (x *SeeThreadResponse) GetFeeds() []*ThreadMedia {
 	return nil
 }
 
+func (x *SeeThreadResponse) GetNextOffset() int64 {
+	if x != nil {
+		return x.NextOffset
+	}
+	return 0
+}
+
+func (x *SeeThreadResponse) GetTotalThreads() int64 {
+	if x != nil {
+		return x.TotalThreads
+	}
+	return 0
+}
+
 type ThreadMedia struct {
 	state                protoimpl.MessageState `protogen:"open.v1"`
-	ThreadMessageContent string                 `protobuf:"bytes,1,opt,name=threadMessageContent,proto3" json:"threadMessageContent,omitempty"`
-	ThreadUserID         string                 `protobuf:"bytes,2,opt,name=threadUserID,proto3" json:"threadUserID,omitempty"`
-	MediaLinks           []*MediaLink           `protobuf:"bytes,3,rep,name=mediaLinks,proto3" json:"mediaLinks,omitempty"`
+	ThreadId             int64                  `protobuf:"varint,1,opt,name=thread_id,json=threadId,proto3" json:"thread_id,omitempty"`
+	ThreadMessageContent string                 `protobuf:"bytes,2,opt,name=thread_message_content,json=threadMessageContent,proto3" json:"thread_message_content,omitempty"`
+	ThreadUserId         string                 `protobuf:"bytes,3,opt,name=thread_user_id,json=threadUserId,proto3" json:"thread_user_id,omitempty"`
+	MediaLinks           []*MediaLink           `protobuf:"bytes,4,rep,name=media_links,json=mediaLinks,proto3" json:"media_links,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
@@ -141,6 +166,13 @@ func (*ThreadMedia) Descriptor() ([]byte, []int) {
 	return file_thread_v1_thread_proto_rawDescGZIP(), []int{2}
 }
 
+func (x *ThreadMedia) GetThreadId() int64 {
+	if x != nil {
+		return x.ThreadId
+	}
+	return 0
+}
+
 func (x *ThreadMedia) GetThreadMessageContent() string {
 	if x != nil {
 		return x.ThreadMessageContent
@@ -148,9 +180,9 @@ func (x *ThreadMedia) GetThreadMessageContent() string {
 	return ""
 }
 
-func (x *ThreadMedia) GetThreadUserID() string {
+func (x *ThreadMedia) GetThreadUserId() string {
 	if x != nil {
-		return x.ThreadUserID
+		return x.ThreadUserId
 	}
 	return ""
 }
@@ -164,10 +196,10 @@ func (x *ThreadMedia) GetMediaLinks() []*MediaLink {
 
 type MediaLink struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
-	ThreadDataLink   string                 `protobuf:"bytes,1,opt,name=threadDataLink,proto3" json:"threadDataLink,omitempty"`
-	ThreadTyppe      int32                  `protobuf:"varint,2,opt,name=threadTyppe,proto3" json:"threadTyppe,omitempty"`
-	DisplayOrder     int32                  `protobuf:"varint,3,opt,name=displayOrder,proto3" json:"displayOrder,omitempty"`
-	MedialinkMessage string                 `protobuf:"bytes,4,opt,name=medialinkMessage,proto3" json:"medialinkMessage,omitempty"`
+	ThreadDataLink   string                 `protobuf:"bytes,1,opt,name=thread_data_link,json=threadDataLink,proto3" json:"thread_data_link,omitempty"`
+	ThreadType       int32                  `protobuf:"varint,2,opt,name=thread_type,json=threadType,proto3" json:"thread_type,omitempty"`
+	DisplayOrder     int32                  `protobuf:"varint,3,opt,name=display_order,json=displayOrder,proto3" json:"display_order,omitempty"`
+	MediaLinkMessage string                 `protobuf:"bytes,4,opt,name=media_link_message,json=mediaLinkMessage,proto3" json:"media_link_message,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -209,9 +241,9 @@ func (x *MediaLink) GetThreadDataLink() string {
 	return ""
 }
 
-func (x *MediaLink) GetThreadTyppe() int32 {
+func (x *MediaLink) GetThreadType() int32 {
 	if x != nil {
-		return x.ThreadTyppe
+		return x.ThreadType
 	}
 	return 0
 }
@@ -223,17 +255,17 @@ func (x *MediaLink) GetDisplayOrder() int32 {
 	return 0
 }
 
-func (x *MediaLink) GetMedialinkMessage() string {
+func (x *MediaLink) GetMediaLinkMessage() string {
 	if x != nil {
-		return x.MedialinkMessage
+		return x.MediaLinkMessage
 	}
 	return ""
 }
 
 type CreateThreadRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	ThreadMessage string                 `protobuf:"bytes,1,opt,name=threadMessage,proto3" json:"threadMessage,omitempty"`
-	MediaLinks    []*MediaLink           `protobuf:"bytes,2,rep,name=mediaLinks,proto3" json:"mediaLinks,omitempty"`
+	ThreadMessage string                 `protobuf:"bytes,1,opt,name=thread_message,json=threadMessage,proto3" json:"thread_message,omitempty"`
+	MediaLinks    []*MediaLink           `protobuf:"bytes,2,rep,name=media_links,json=mediaLinks,proto3" json:"media_links,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -434,25 +466,29 @@ var File_thread_v1_thread_proto protoreflect.FileDescriptor
 
 const file_thread_v1_thread_proto_rawDesc = "" +
 	"\n" +
-	"\x16thread/v1/thread.proto\x12\tthread.v1\x1a\x1cgoogle/api/annotations.proto\"\x12\n" +
-	"\x10SeeThreadRequest\"A\n" +
+	"\x16thread/v1/thread.proto\x12\tthread.v1\x1a\x1cgoogle/api/annotations.proto\"*\n" +
+	"\x10SeeThreadRequest\x12\x16\n" +
+	"\x06offset\x18\x01 \x01(\x03R\x06offset\"\x87\x01\n" +
 	"\x11SeeThreadResponse\x12,\n" +
-	"\x05feeds\x18\x01 \x03(\v2\x16.thread.v1.ThreadMediaR\x05feeds\"\x9b\x01\n" +
-	"\vThreadMedia\x122\n" +
-	"\x14threadMessageContent\x18\x01 \x01(\tR\x14threadMessageContent\x12\"\n" +
-	"\fthreadUserID\x18\x02 \x01(\tR\fthreadUserID\x124\n" +
-	"\n" +
-	"mediaLinks\x18\x03 \x03(\v2\x14.thread.v1.mediaLinkR\n" +
-	"mediaLinks\"\xa5\x01\n" +
-	"\tmediaLink\x12&\n" +
-	"\x0ethreadDataLink\x18\x01 \x01(\tR\x0ethreadDataLink\x12 \n" +
-	"\vthreadTyppe\x18\x02 \x01(\x05R\vthreadTyppe\x12\"\n" +
-	"\fdisplayOrder\x18\x03 \x01(\x05R\fdisplayOrder\x12*\n" +
-	"\x10medialinkMessage\x18\x04 \x01(\tR\x10medialinkMessage\"q\n" +
-	"\x13CreateThreadRequest\x12$\n" +
-	"\rthreadMessage\x18\x01 \x01(\tR\rthreadMessage\x124\n" +
-	"\n" +
-	"mediaLinks\x18\x02 \x03(\v2\x14.thread.v1.mediaLinkR\n" +
+	"\x05feeds\x18\x01 \x03(\v2\x16.thread.v1.ThreadMediaR\x05feeds\x12\x1f\n" +
+	"\vnext_offset\x18\x02 \x01(\x03R\n" +
+	"nextOffset\x12#\n" +
+	"\rtotal_threads\x18\x03 \x01(\x03R\ftotalThreads\"\xbd\x01\n" +
+	"\vThreadMedia\x12\x1b\n" +
+	"\tthread_id\x18\x01 \x01(\x03R\bthreadId\x124\n" +
+	"\x16thread_message_content\x18\x02 \x01(\tR\x14threadMessageContent\x12$\n" +
+	"\x0ethread_user_id\x18\x03 \x01(\tR\fthreadUserId\x125\n" +
+	"\vmedia_links\x18\x04 \x03(\v2\x14.thread.v1.MediaLinkR\n" +
+	"mediaLinks\"\xa9\x01\n" +
+	"\tMediaLink\x12(\n" +
+	"\x10thread_data_link\x18\x01 \x01(\tR\x0ethreadDataLink\x12\x1f\n" +
+	"\vthread_type\x18\x02 \x01(\x05R\n" +
+	"threadType\x12#\n" +
+	"\rdisplay_order\x18\x03 \x01(\x05R\fdisplayOrder\x12,\n" +
+	"\x12media_link_message\x18\x04 \x01(\tR\x10mediaLinkMessage\"s\n" +
+	"\x13CreateThreadRequest\x12%\n" +
+	"\x0ethread_message\x18\x01 \x01(\tR\rthreadMessage\x125\n" +
+	"\vmedia_links\x18\x02 \x03(\v2\x14.thread.v1.MediaLinkR\n" +
 	"mediaLinks\".\n" +
 	"\x14CreateThreadResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\bR\x06status\"a\n" +
@@ -485,7 +521,7 @@ var file_thread_v1_thread_proto_goTypes = []any{
 	(*SeeThreadRequest)(nil),             // 0: thread.v1.SeeThreadRequest
 	(*SeeThreadResponse)(nil),            // 1: thread.v1.SeeThreadResponse
 	(*ThreadMedia)(nil),                  // 2: thread.v1.ThreadMedia
-	(*MediaLink)(nil),                    // 3: thread.v1.mediaLink
+	(*MediaLink)(nil),                    // 3: thread.v1.MediaLink
 	(*CreateThreadRequest)(nil),          // 4: thread.v1.CreateThreadRequest
 	(*CreateThreadResponse)(nil),         // 5: thread.v1.CreateThreadResponse
 	(*CreateMediaUploadUrlRequest)(nil),  // 6: thread.v1.CreateMediaUploadUrlRequest
@@ -493,8 +529,8 @@ var file_thread_v1_thread_proto_goTypes = []any{
 }
 var file_thread_v1_thread_proto_depIdxs = []int32{
 	2, // 0: thread.v1.SeeThreadResponse.feeds:type_name -> thread.v1.ThreadMedia
-	3, // 1: thread.v1.ThreadMedia.mediaLinks:type_name -> thread.v1.mediaLink
-	3, // 2: thread.v1.CreateThreadRequest.mediaLinks:type_name -> thread.v1.mediaLink
+	3, // 1: thread.v1.ThreadMedia.media_links:type_name -> thread.v1.MediaLink
+	3, // 2: thread.v1.CreateThreadRequest.media_links:type_name -> thread.v1.MediaLink
 	0, // 3: thread.v1.ThreadService.SeeThread:input_type -> thread.v1.SeeThreadRequest
 	4, // 4: thread.v1.ThreadService.CreateThread:input_type -> thread.v1.CreateThreadRequest
 	6, // 5: thread.v1.ThreadService.CreateMediaUploadUrl:input_type -> thread.v1.CreateMediaUploadUrlRequest

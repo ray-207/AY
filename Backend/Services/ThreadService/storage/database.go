@@ -14,7 +14,7 @@ func ConnectToDB()(*sql.DB, error){
 	ConnectionString := os.Getenv("THREAD_DATABASE_URL")
 
 	if(ConnectionString == ""){
-		return nil, fmt.Errorf("USER_DATABASE_URL not configured")
+		return nil, fmt.Errorf("THREAD_DATABASE_URL not configured")
 	}
 
 	db, err := sql.Open("pgx", ConnectionString)

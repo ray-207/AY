@@ -23,6 +23,7 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	userv1 "AyBackend/gen/user/v1"
+	threadv1 "AyBackend/gen/thread/v1"
 )
 
 var JwtSecret []byte
@@ -189,7 +190,17 @@ func newGatewayMux(ctx context.Context)(*runtime.ServeMux, []*grpc.ClientConn){
 		log.Fatal(err)
 	}
 
-	return gw, []*grpc.ClientConn{userConn}
+	threadConn, err := grpc.NewClient("localhost:9082",
+	grpc.WithTransportCredentials(insecure.NewCredentials()))
+
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := threadv1.RegisterThreadServiceHandler(ctx, gw, threadConn); err != nil {
+		log.Fatal(err)
+	}
+
+	return gw, []*grpc.ClientConn{userConn, threadConn}
 }
 
 func main(){
