@@ -19,6 +19,9 @@ service UserService{
     rpc Logout (LogoutRequest) returns (LogoutResponse){
         option (google.api.http) = { post: "/users/logout" body: "*" };
     }
+    rpc GetUserInformation (GetUserInformationRequest) returns (GetUserInformationResponse){
+        option (google.api.http) = { post: "/users/getuserinformation" body: "*" };
+    }
 }
 
 message RegisterRequest {
@@ -62,3 +65,14 @@ message RefreshResponse{
 
 message LogoutRequest{}
 message LogoutResponse{}
+
+message GetUserInformationRequest{
+    int64 user_id = 1;
+}
+
+message GetUserInformationResponse{
+    string first_name = 1;
+    string last_name = 2;
+    string username = 3;
+    string email = 4;
+}

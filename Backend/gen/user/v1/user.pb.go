@@ -494,6 +494,118 @@ func (*LogoutResponse) Descriptor() ([]byte, []int) {
 	return file_user_v1_user_proto_rawDescGZIP(), []int{7}
 }
 
+type GetUserInformationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUserInformationRequest) Reset() {
+	*x = GetUserInformationRequest{}
+	mi := &file_user_v1_user_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUserInformationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUserInformationRequest) ProtoMessage() {}
+
+func (x *GetUserInformationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_user_v1_user_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUserInformationRequest.ProtoReflect.Descriptor instead.
+func (*GetUserInformationRequest) Descriptor() ([]byte, []int) {
+	return file_user_v1_user_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *GetUserInformationRequest) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+type GetUserInformationResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	FirstName     string                 `protobuf:"bytes,1,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
+	LastName      string                 `protobuf:"bytes,2,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
+	Username      string                 `protobuf:"bytes,3,opt,name=username,proto3" json:"username,omitempty"`
+	Email         string                 `protobuf:"bytes,4,opt,name=email,proto3" json:"email,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUserInformationResponse) Reset() {
+	*x = GetUserInformationResponse{}
+	mi := &file_user_v1_user_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUserInformationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUserInformationResponse) ProtoMessage() {}
+
+func (x *GetUserInformationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_user_v1_user_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUserInformationResponse.ProtoReflect.Descriptor instead.
+func (*GetUserInformationResponse) Descriptor() ([]byte, []int) {
+	return file_user_v1_user_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *GetUserInformationResponse) GetFirstName() string {
+	if x != nil {
+		return x.FirstName
+	}
+	return ""
+}
+
+func (x *GetUserInformationResponse) GetLastName() string {
+	if x != nil {
+		return x.LastName
+	}
+	return ""
+}
+
+func (x *GetUserInformationResponse) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *GetUserInformationResponse) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
 var File_user_v1_user_proto protoreflect.FileDescriptor
 
 const file_user_v1_user_proto_rawDesc = "" +
@@ -533,12 +645,21 @@ const file_user_v1_user_proto_rawDesc = "" +
 	"\n" +
 	"expires_in\x18\x03 \x01(\x03R\texpiresIn\"\x0f\n" +
 	"\rLogoutRequest\"\x10\n" +
-	"\x0eLogoutResponse2\xe9\x02\n" +
+	"\x0eLogoutResponse\"4\n" +
+	"\x19GetUserInformationRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\x03R\x06userId\"\x8a\x01\n" +
+	"\x1aGetUserInformationResponse\x12\x1d\n" +
+	"\n" +
+	"first_name\x18\x01 \x01(\tR\tfirstName\x12\x1b\n" +
+	"\tlast_name\x18\x02 \x01(\tR\blastName\x12\x1a\n" +
+	"\busername\x18\x03 \x01(\tR\busername\x12\x14\n" +
+	"\x05email\x18\x04 \x01(\tR\x05email2\xef\x03\n" +
 	"\vUserService\x12[\n" +
 	"\bRegister\x12\x18.user.v1.RegisterRequest\x1a\x19.user.v1.RegisterResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/users/register\x12O\n" +
 	"\x05Login\x12\x15.user.v1.LoginRequest\x1a\x16.user.v1.LoginResponse\"\x17\x82\xd3\xe4\x93\x02\x11:\x01*\"\f/users/login\x12W\n" +
 	"\aRefresh\x12\x17.user.v1.RefreshRequest\x1a\x18.user.v1.RefreshResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/users/refresh\x12S\n" +
-	"\x06Logout\x12\x16.user.v1.LogoutRequest\x1a\x17.user.v1.LogoutResponse\"\x18\x82\xd3\xe4\x93\x02\x12:\x01*\"\r/users/logoutB\x1eZ\x1cAyBackend/gen/user/v1;userv1b\x06proto3"
+	"\x06Logout\x12\x16.user.v1.LogoutRequest\x1a\x17.user.v1.LogoutResponse\"\x18\x82\xd3\xe4\x93\x02\x12:\x01*\"\r/users/logout\x12\x83\x01\n" +
+	"\x12GetUserInformation\x12\".user.v1.GetUserInformationRequest\x1a#.user.v1.GetUserInformationResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/users/getuserinformationB\x1eZ\x1cAyBackend/gen/user/v1;userv1b\x06proto3"
 
 var (
 	file_user_v1_user_proto_rawDescOnce sync.Once
@@ -552,28 +673,32 @@ func file_user_v1_user_proto_rawDescGZIP() []byte {
 	return file_user_v1_user_proto_rawDescData
 }
 
-var file_user_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_user_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_user_v1_user_proto_goTypes = []any{
-	(*RegisterRequest)(nil),  // 0: user.v1.RegisterRequest
-	(*RegisterResponse)(nil), // 1: user.v1.RegisterResponse
-	(*LoginRequest)(nil),     // 2: user.v1.LoginRequest
-	(*LoginResponse)(nil),    // 3: user.v1.LoginResponse
-	(*RefreshRequest)(nil),   // 4: user.v1.RefreshRequest
-	(*RefreshResponse)(nil),  // 5: user.v1.RefreshResponse
-	(*LogoutRequest)(nil),    // 6: user.v1.LogoutRequest
-	(*LogoutResponse)(nil),   // 7: user.v1.LogoutResponse
+	(*RegisterRequest)(nil),            // 0: user.v1.RegisterRequest
+	(*RegisterResponse)(nil),           // 1: user.v1.RegisterResponse
+	(*LoginRequest)(nil),               // 2: user.v1.LoginRequest
+	(*LoginResponse)(nil),              // 3: user.v1.LoginResponse
+	(*RefreshRequest)(nil),             // 4: user.v1.RefreshRequest
+	(*RefreshResponse)(nil),            // 5: user.v1.RefreshResponse
+	(*LogoutRequest)(nil),              // 6: user.v1.LogoutRequest
+	(*LogoutResponse)(nil),             // 7: user.v1.LogoutResponse
+	(*GetUserInformationRequest)(nil),  // 8: user.v1.GetUserInformationRequest
+	(*GetUserInformationResponse)(nil), // 9: user.v1.GetUserInformationResponse
 }
 var file_user_v1_user_proto_depIdxs = []int32{
 	0, // 0: user.v1.UserService.Register:input_type -> user.v1.RegisterRequest
 	2, // 1: user.v1.UserService.Login:input_type -> user.v1.LoginRequest
 	4, // 2: user.v1.UserService.Refresh:input_type -> user.v1.RefreshRequest
 	6, // 3: user.v1.UserService.Logout:input_type -> user.v1.LogoutRequest
-	1, // 4: user.v1.UserService.Register:output_type -> user.v1.RegisterResponse
-	3, // 5: user.v1.UserService.Login:output_type -> user.v1.LoginResponse
-	5, // 6: user.v1.UserService.Refresh:output_type -> user.v1.RefreshResponse
-	7, // 7: user.v1.UserService.Logout:output_type -> user.v1.LogoutResponse
-	4, // [4:8] is the sub-list for method output_type
-	0, // [0:4] is the sub-list for method input_type
+	8, // 4: user.v1.UserService.GetUserInformation:input_type -> user.v1.GetUserInformationRequest
+	1, // 5: user.v1.UserService.Register:output_type -> user.v1.RegisterResponse
+	3, // 6: user.v1.UserService.Login:output_type -> user.v1.LoginResponse
+	5, // 7: user.v1.UserService.Refresh:output_type -> user.v1.RefreshResponse
+	7, // 8: user.v1.UserService.Logout:output_type -> user.v1.LogoutResponse
+	9, // 9: user.v1.UserService.GetUserInformation:output_type -> user.v1.GetUserInformationResponse
+	5, // [5:10] is the sub-list for method output_type
+	0, // [0:5] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -590,7 +715,7 @@ func file_user_v1_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_user_v1_user_proto_rawDesc), len(file_user_v1_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

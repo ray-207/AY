@@ -52,6 +52,8 @@ html, body{
     width: 50%;
     font-size: 16px;
     height: 100%;
+    transition: 0.2s;
+    border-radius: 0px;
 }
 
 .postNewThread{
@@ -135,4 +137,22 @@ html, body{
     font-size: 16px;
     display: flex;
     justify-content: center;
+}
+
+.threadPoster{
+    height:50px;
+    display: flex;
+    padding: 4px;
+    padding-left: 0px;
+}
+
+.posterUsernameAndEmail{
+    display: flex;
+    flex-direction: column;
+}
+
+.posterProfile{
+    height: 40px;
+    margin-right: 10px;
+    border-radius: 100%;
 }

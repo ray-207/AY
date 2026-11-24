@@ -1,0 +1,24 @@
+*{
+    background-color: black;
+    color: whitesmoke;
+    border-color: rgb(158, 157, 157);
+}
+
+.forYouAndFollowingBtn:hover{
+    color: rgb(24, 149, 222);
+    transition: 0.2s;
+}
+
+.postNewThreadButton{
+    background-color: whitesmoke;
+    border-color: whitesmoke;
+    color: black;
+    transition: 0.2s;
+}
+
+.postNewThreadButton:hover{
+    background-color: rgb(24, 149, 222);
+    border-color: rgb(24, 149, 222);
+    color: whitesmoke;
+    transition: 0.2s;
+}
