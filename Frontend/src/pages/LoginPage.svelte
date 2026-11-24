@@ -6,7 +6,7 @@
     import lightModeLogo from "../assets/lightMode/AyLogo.png";
     import darkColors from "../styles/darkColors/LoginPage.css?url";
     import lightColors from "../styles/lightColors/LoginPage.css?url";
-    import { apiFetch } from "../api/apiFetch";
+    import { apiFetch, setAccessToken } from "../api/apiFetch";
 
     let currMode = $state("darkMode");
     let currentLoginState = $state(0);
@@ -97,6 +97,8 @@
         let loginResponse = await validateUsernamePassword();
         if(loginResponse){
             currUser = loginResponse;
+
+            setAccessToken(loginResponse.token);
 
             storeCookie("userData", {
                 username: loginResponse.username,

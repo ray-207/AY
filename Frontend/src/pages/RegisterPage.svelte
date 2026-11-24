@@ -24,7 +24,7 @@
     async function registerUser(){
         try{
             const response = await apiFetch(
-                "http://localhost:8000/api/users/register",
+                "/api/users/register",
                 {
                     method : "POST",
                     headers : {

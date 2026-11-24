@@ -4,18 +4,135 @@
     box-sizing: border-box;
 }
 
+html, body{
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
 .mainHomePage{
     display: flex;
+    overflow: hidden;
+    width: 100%;
+    height: 100vh;
 }
 
 .mainPage{
-    width: 50%;
+    width: 54%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
 .loading{
     font-size: 20px;
+}
+
+.postNewThread {
+    flex-shrink: 0;
+}
+
+.forYouAndFollowing{
+    border-bottom: 1px solid;
+    width: 100%;
+    display:flex;
+    flex-direction: row;
+    align-items: flex-start;
+    margin: 0px;
+    height: 45px;
+    flex-shrink: 0;
+}
+
+.forYouAndFollowingBtn{
+    border: none;
+    width: 50%;
+    font-size: 16px;
+    height: 100%;
+}
+
+.postNewThread{
+    display: flex;
+    width:100%;
+    flex-direction: column;
+    height: 130px;
+    border-bottom: 1px solid;
+}
+
+.inputAndProfile{
+    height: 75%;
+    display:flex;
+}
+.postUserProfile{
+    height:40px;
+    margin: 10px;
+    margin-top: 15px;
+    border-radius: 100%;
+}
+
+.postNewThreadInput {
+    flex: 1;
+    height: 80%;
+    margin-top: 18px;
+    margin-right: 10px;
+    padding: 0;
+    border: none;
+    resize: none;
+    font-size: 16px;
+}
+.postNewThreadButton{
+    height: 25%;
+    width: 15%;
+    margin: 5px;
+    margin-right: 10px;
+    margin-left: auto;
+    border-radius: 10px;
+}
+
+.threadPage{
+    flex: 1;
+    width:100%;
+    padding: 10px;
+    padding-bottom: 0px;
+    display: flex;
+    flex-direction: column;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto !important;
+    min-height: 0;
+}
+
+.thread{
+    width: 100%;
+    height: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid;
+}
+
+.threadMessage{
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.threadContent{
+    margin-bottom: 5px;
+    width: 100%;
+    border-radius: 10px;
+}
+
+.threadPage::-webkit-scrollbar {
+    display: none;
+}
+
+.loadingMoreThread{
+    width: 100%;
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
 }

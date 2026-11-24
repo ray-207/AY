@@ -3,6 +3,7 @@ package handlers
 import (
     "context"
     "strconv"
+    "log"
 
     threadv1 "AyBackend/gen/thread/v1"
 
@@ -14,6 +15,8 @@ func (h *ThreadHandler) SeeThread(
     ctx context.Context,
     req *threadv1.SeeThreadRequest,
 ) (*threadv1.SeeThreadResponse, error) {
+    log.Println("SeeThread handler called!")
+
     const pageSize int64 = 5
 
     offset := req.GetOffset()

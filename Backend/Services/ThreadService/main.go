@@ -3,6 +3,8 @@ package main
 import (
 	"log"
 	"net"
+	"context"
+	"time"
 	
 	threadv1 "AyBackend/gen/thread/v1"
 	"AyBackend/Services/ThreadService/handlers"
@@ -11,6 +13,30 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 )
+
+func loggingInterceptor(
+    ctx context.Context,
+    req any,
+    info *grpc.UnaryServerInfo,
+    handler grpc.UnaryHandler,
+) (any, error) {
+
+    start := time.Now()
+
+    log.Println("gRPC request received:", info.FullMethod)
+
+    resp, err := handler(ctx, req)
+
+    if err != nil {
+        log.Println("gRPC request failed:", err)
+    } else {
+        log.Println("gRPC request completed successfully")
+    }
+
+    log.Println("gRPC duration:", time.Since(start))
+
+    return resp, err
+}
 
 func main() {
 	db, err := storage.ConnectToDB()
@@ -34,7 +60,9 @@ func main() {
 		log.Fatal(err)
 	}
 
-	s := grpc.NewServer()
+	s := grpc.NewServer(
+    	grpc.UnaryInterceptor(loggingInterceptor),
+	)
 	threadv1.RegisterThreadServiceServer(s, &handlers.ThreadHandler{
 		DB: db,
 		Supabase: supabase,

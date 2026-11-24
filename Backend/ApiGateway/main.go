@@ -138,7 +138,7 @@ func chain(h http.Handler, mws ...func(http.Handler) http.Handler) http.Handler{
 func newGatewayMux(ctx context.Context)(*runtime.ServeMux, []*grpc.ClientConn){
 	gw := runtime.NewServeMux(
 		runtime.WithMarshalerOption(runtime.MIMEWildcard, &runtime.JSONPb{
-			MarshalOptions: protojson.MarshalOptions{UseProtoNames: true, EmitUnpopulated: true},
+			MarshalOptions: protojson.MarshalOptions{UseProtoNames: false, EmitUnpopulated: true},
 			UnmarshalOptions: protojson.UnmarshalOptions{DiscardUnknown: true},
 		}),
 		runtime.WithIncomingHeaderMatcher(func(k string) (string, bool){
