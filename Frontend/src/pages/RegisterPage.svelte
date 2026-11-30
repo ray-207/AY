@@ -294,7 +294,7 @@
             </div>
             <form onsubmit={handleSubmit2} class = "input-form" id = "secondRegisterForm">
                 <label for="emailInput" class = "input-label">Email</label>
-                <input type="email" placeholder = "someone@domain.com" id = "emailInput" class = "input-text">
+                <input type="email" placeholder = "someone@domain.com" id = "emailInput" class = "input-text" required>
 
                 <label for="dateOfBirth" class = "input-label">Date of Birth</label>
                 <input type="date" placeholder = "Date Of Birth" id = "dateOfBirth" class = "input-text">

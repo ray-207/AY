@@ -4,6 +4,7 @@ import (
     "context"
     "strconv"
     "log"
+    "time"
 
     threadv1 "AyBackend/gen/thread/v1"
 
@@ -36,8 +37,9 @@ func (h *ThreadHandler) SeeThread(
                 thread_id,
                 user_id,
                 COALESCE(thread_message, '') AS thread_message,
+                created_at,
                 ROW_NUMBER() OVER (
-                    ORDER BY thread_id DESC
+                    ORDER BY created_at DESC, thread_id DESC
                 ) AS position,
                 COUNT(*) OVER() AS total
             FROM thread
@@ -46,6 +48,7 @@ func (h *ThreadHandler) SeeThread(
             thread_id,
             user_id,
             thread_message,
+            created_at,
             total
         FROM ranked_threads
         ORDER BY
@@ -68,6 +71,7 @@ func (h *ThreadHandler) SeeThread(
         id      int64
         userID  int64
         message string
+        createdAt time.Time
     }
 
     var threads []threadRow
@@ -80,6 +84,7 @@ func (h *ThreadHandler) SeeThread(
             &t.id,
             &t.userID,
             &t.message,
+            &t.createdAt,
             &totalThreads,
         ); err != nil {
             return nil, status.Error(
@@ -111,6 +116,7 @@ func (h *ThreadHandler) SeeThread(
             ThreadId:             t.id,
             ThreadMessageContent: t.message,
             ThreadUserId:         strconv.FormatInt(t.userID, 10),
+            CreatedAtUnix:        t.createdAt.Unix(),
         }
 
         mediaRows, err := h.DB.QueryContext(
@@ -120,7 +126,7 @@ func (h *ThreadHandler) SeeThread(
                 thread_data_link,
                 thread_data_type,
                 display_order,
-                medialink_message
+                COALESCE(medialink_message, '') AS medialink_message
             FROM medialink
             WHERE thread_id = $1
             ORDER BY display_order ASC, medialink_id ASC

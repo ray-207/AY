@@ -25,6 +25,26 @@ service ThreadService {
             body: "*"
         };
     }
+        rpc LikeThread(LikeThreadRequest) returns (LikeThreadResponse) {
+        option (google.api.http) = { 
+            post: "/thread/like" body: "*" 
+        };
+    }
+    rpc UnlikeThread(LikeThreadRequest) returns (LikeThreadResponse) {
+        option (google.api.http) = { 
+            post: "/thread/unlike" body: "*" 
+        };
+    }
+    rpc CreateComment(CreateCommentRequest) returns (CreateCommentResponse) {
+        option (google.api.http) = {
+            post: "/thread/comment/create" body: "*"
+        };
+    }
+    rpc GetComments(GetCommentsRequest) returns (GetCommentsResponse) {
+        option (google.api.http) = { 
+            post: "/thread/comment/list" body: "*" 
+        };
+    }
 }
 
 message SeeThreadRequest {
@@ -42,6 +62,7 @@ message ThreadMedia {
     string thread_message_content = 2;
     string thread_user_id = 3;
     repeated MediaLink media_links = 4;
+    int64 created_at_unix = 5;
 }
 
 message MediaLink {
@@ -68,4 +89,40 @@ message CreateMediaUploadUrlRequest{
 message CreateMediaUploadUrlResponse{
     string upload_url = 1;
     string storage_path = 2;
+}
+
+message LikeThreadRequest {
+    int64 thread_id = 1;
+}
+
+message LikeThreadResponse {
+    bool liked = 1;
+    int64 like_count = 2;
+}
+
+message Comment {
+    int64 comment_id = 1;
+    string user_id = 2;          
+    string comment_message = 3;
+    int64 created_at_unix = 4;
+}
+
+message CreateCommentRequest {
+    int64 thread_id = 1;
+    string comment_message = 2;
+}
+
+message CreateCommentResponse {
+    Comment comment = 1;        
+}
+
+message GetCommentsRequest {
+    int64 thread_id = 1;
+    int64 after_comment_id = 2;  
+}
+
+message GetCommentsResponse {
+    repeated Comment comments = 1;
+    int64 next_after_comment_id = 2;  
+    int64 total_comments = 3;
 }

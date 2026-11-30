@@ -4,6 +4,10 @@
     border-color: rgb(158, 157, 157);
 }
 
+.threadUploadDate{
+    color: rgb(158, 157, 157);
+}
+
 .forYouAndFollowingBtn:hover{
     color: rgb(24, 149, 222);
     transition: 0.2s;

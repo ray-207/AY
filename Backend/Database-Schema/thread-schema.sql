@@ -11,6 +11,7 @@ CREATE TABLE thread(
     thread_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id BIGINT NOT NULL,
     thread_message VARCHAR(1000),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
 
     FOREIGN KEY (user_id)
     REFERENCES ayuser(user_id)
@@ -34,27 +35,19 @@ CREATE TABLE comment(
     comment_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id BIGINT NOT NULL,
     thread_id BIGINT NOT NULL,
-    comment_message VARCHAR(1000),
-
-    FOREIGN KEY(user_id)
-    REFERENCES ayuser(user_id)
-    ON DELETE CASCADE,
-
-    FOREIGN KEY(thread_id)
-    REFERENCES thread(thread_id)
-    ON DELETE CASCADE
+    comment_message VARCHAR(1000) NOT NULL,          
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),   
+    FOREIGN KEY(user_id) REFERENCES ayuser(user_id) ON DELETE CASCADE,
+    FOREIGN KEY(thread_id) REFERENCES thread(thread_id) ON DELETE CASCADE
 );
+CREATE INDEX comment_thread_idx ON comment(thread_id, comment_id);
 
 CREATE TABLE threadLike(
     like_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id BIGINT NOT NULL,
     thread_id BIGINT NOT NULL,
-
-    FOREIGN KEY(user_id)
-    REFERENCES ayuser(user_id)
-    ON DELETE CASCADE,
-
-    FOREIGN KEY(thread_id)
-    REFERENCES thread(thread_id)
-    ON DELETE CASCADE    
+    UNIQUE (user_id, thread_id),                     
+    FOREIGN KEY(user_id) REFERENCES ayuser(user_id) ON DELETE CASCADE,
+    FOREIGN KEY(thread_id) REFERENCES thread(thread_id) ON DELETE CASCADE
 );
+CREATE INDEX threadlike_thread_idx ON threadLike(thread_id);

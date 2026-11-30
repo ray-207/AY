@@ -10,6 +10,7 @@ export interface ThreadMedia {
     threadMessageContent: string;
     threadUserId: string;
     mediaLinks: MediaLink[];
+    createdAtUnix: string;
 }
 
 export interface SeeThreadResponse {

@@ -1,5 +1,6 @@
 <script lang="ts">
-    import "../styles/homePage.css"
+    import "../styles/homePage.css" 
+    import ExplorePage from "./ExplorePage.svelte";
     import LeftSidebar from "../lib/LeftSidebar.svelte";
     import RightSidebar from "../lib/RightSidebar.svelte";
     import LightColors from "../styles/lightColors/HomePage.css?url"
@@ -12,9 +13,11 @@
     import { getMediaUrl } from "../lib/getMediaUrl";
     import { getUserInformation } from "../lib/getUserInformation";
     import type { userInformation } from "../lib/getUserInformation";
+    import { uploadFile } from "../lib/uploadFile";
 
     let currMode = $state<"lightMode" | "darkMode">("darkMode");
     let forYouPage = $state(true);
+    let explorePage = $state(false);
 
     let threads = $state<ThreadMedia[]>([])
     let userMap = $state<Record<number, userInformation>>({});
@@ -93,6 +96,139 @@
         return () => observer.disconnect();
     });
 
+    function timeAgo(createdAtUnix: string){
+        const seconds = Math.max(0, Math.floor(Date.now() / 1000) - Number(createdAtUnix));
+        if(seconds < 60) return `${seconds}s`;
+        const minutes = Math.floor(seconds / 60);
+        if(minutes < 60) return `${minutes}m`;
+        const hours = Math.floor(minutes / 60);
+        if(hours < 24) return `${hours}h`;
+        const days = Math.floor(hours / 24);
+        if(days < 30) return `${days}d`;
+        const months = Math.floor(days / 30);
+        if(months < 12) return `${months}mo`;
+        return `${Math.floor(months / 12)}y`;
+    }
+
+    let messagePosted = $state("");
+    let selectedFiles = $state<File[]>([]);
+    let uploadError = $state("");
+    let postThread = $state(false);
+
+    const allowedTypes: Record<string, number> = {
+        "image/jpeg": 1,
+        "image/png": 1,
+        "image/webp": 1,
+        "image/gif": 1,
+        "video/mp4": 2,
+        "video/webm": 2,
+        "video/quicktime": 2
+    };
+    const MAX_UPLOAD_FILE_SIZE = 50 * 1024 * 1024;
+    const MAX_FILES = 5;
+
+    function handleFileSelection(event:Event){
+        const target = event.target as HTMLInputElement;
+
+        if(!target.files)return;
+        uploadError = "";
+
+        const files = Array.from(target.files);
+
+        if(files.length + selectedFiles.length > MAX_FILES){
+            uploadError = `you cannot upload more than ${MAX_FILES} files!`
+            target.value = "";
+            return;
+        }
+
+        for(const file of files){
+            if (!(file.type in allowedTypes)) {
+                uploadError = "Unsupported File Type!";
+                target.value = "";
+                return;
+            }
+
+            const extention = file.name.split(".").pop()?.toLocaleLowerCase();
+            const allowedExtensions: Record<string, string[]> = {
+                "image/jpeg": ["jpg", "jpeg"],
+                "image/png": ["png"],
+                "image/webp": ["webp"],
+                "image/gif": ["gif"],
+                "video/mp4": ["mp4"],
+                "video/webm": ["webm"],
+                "video/quicktime": ["mov"]
+            };
+
+            if(!extention || !allowedExtensions[file.type]?.includes(extention)){
+                uploadError = "unsupported file extention!";
+                target.value = "";
+                return;
+            }
+            if(file.size > MAX_UPLOAD_FILE_SIZE){
+                uploadError = "File too big (max 50MB)!";
+                target.value = "";
+                return;
+            } 
+        }
+
+        selectedFiles    = [...selectedFiles, ...files];
+        target.value = "";
+    }
+
+    async function handlePostThread(){
+        if(postThread) return;
+
+        const message = messagePosted.trim();
+        if(message === "" && selectedFiles.length === 0){
+            uploadError = "thread cannot be empty!";
+            return;
+        }
+
+        postThread = true;
+        uploadError = "";
+        try{
+            const storagePaths = await Promise.all(selectedFiles.map(file => uploadFile(file)));
+
+            const mediaLinks = selectedFiles.map((file, i) => ({
+                threadDataLink: storagePaths[i],
+                threadType: allowedTypes[file.type],
+                displayOrder: i,
+                mediaLinkMessage: ""
+            }));
+
+            const response = await apiFetch(
+                "/api/thread/createthread",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        threadMessage: message,
+                        mediaLinks: mediaLinks
+                    })
+                }
+            );
+
+            if(!response.ok){
+                const errorMessage = (await response.text()).trim();
+                throw new Error(errorMessage || "failed to post thread");
+            }
+            messagePosted = "";
+            selectedFiles = [];
+            alert("Upload successful");
+
+            threads = [];
+            nextOffset = 0;
+            await fetchThreads();
+        }catch(err){
+            console.error(err);
+            uploadError = err instanceof Error ? err.message : "failed to post thread";
+            alert(`Upload failed: ${uploadError}`);
+        }finally{
+            postThread = false;
+        }
+    }
 </script>
 
 <svelte:head>
@@ -116,9 +252,13 @@
             <div class = "postNewThread">
                 <div class = "inputAndProfile">
                     <img class = "postUserProfile" src={DefaultProfile} alt="userProfile">
-                    <textarea class = "postNewThreadInput" placeholder="What's Happening?"></textarea>
+                    <textarea class = "postNewThreadInput" placeholder="What's Happening?" bind:value={messagePosted}></textarea>
                 </div>
-                <button class = "postNewThreadButton">Post</button>
+                <div class = "postAndUploadFile">
+                    <input type="file" class="chooseFile" multiple accept={Object.keys(allowedTypes).join(",")} onchange={handleFileSelection}>
+                    <span class = "selectedFileNames" title={selectedFiles.map(f => f.name).join(", ")}>{selectedFiles.map(f => f.name).join(", ")}</span>
+                    <button class = "postNewThreadButton" onclick={handlePostThread}>Post</button>
+                </div>
             </div>
 
             <section class = "threadPage">
@@ -132,6 +272,7 @@
                                 <span class = "posterUsername">{userMap[Number(thread.threadUserId)]? "@" + userMap[Number(thread.threadUserId)].username : "Loading..."}</span>
                                 
                             </div>
+                            <span class = "threadUploadDate">{timeAgo(thread.createdAtUnix)}</span>
                         </div>
                         <p class = "threadMessage">{thread.threadMessageContent}</p>
                         {#each thread.mediaLinks as media}
@@ -151,8 +292,5 @@
             </section>
         </section>
         <RightSidebar currMode = {currMode}/>
-
     </section>
-{:else if !forYouPage}
-    <section></section>    
 {/if}

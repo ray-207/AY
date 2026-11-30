@@ -22,6 +22,10 @@ const (
 	ThreadService_SeeThread_FullMethodName            = "/thread.v1.ThreadService/SeeThread"
 	ThreadService_CreateThread_FullMethodName         = "/thread.v1.ThreadService/CreateThread"
 	ThreadService_CreateMediaUploadUrl_FullMethodName = "/thread.v1.ThreadService/CreateMediaUploadUrl"
+	ThreadService_LikeThread_FullMethodName           = "/thread.v1.ThreadService/LikeThread"
+	ThreadService_UnlikeThread_FullMethodName         = "/thread.v1.ThreadService/UnlikeThread"
+	ThreadService_CreateComment_FullMethodName        = "/thread.v1.ThreadService/CreateComment"
+	ThreadService_GetComments_FullMethodName          = "/thread.v1.ThreadService/GetComments"
 )
 
 // ThreadServiceClient is the client API for ThreadService service.
@@ -31,6 +35,10 @@ type ThreadServiceClient interface {
 	SeeThread(ctx context.Context, in *SeeThreadRequest, opts ...grpc.CallOption) (*SeeThreadResponse, error)
 	CreateThread(ctx context.Context, in *CreateThreadRequest, opts ...grpc.CallOption) (*CreateThreadResponse, error)
 	CreateMediaUploadUrl(ctx context.Context, in *CreateMediaUploadUrlRequest, opts ...grpc.CallOption) (*CreateMediaUploadUrlResponse, error)
+	LikeThread(ctx context.Context, in *LikeThreadRequest, opts ...grpc.CallOption) (*LikeThreadResponse, error)
+	UnlikeThread(ctx context.Context, in *LikeThreadRequest, opts ...grpc.CallOption) (*LikeThreadResponse, error)
+	CreateComment(ctx context.Context, in *CreateCommentRequest, opts ...grpc.CallOption) (*CreateCommentResponse, error)
+	GetComments(ctx context.Context, in *GetCommentsRequest, opts ...grpc.CallOption) (*GetCommentsResponse, error)
 }
 
 type threadServiceClient struct {
@@ -71,6 +79,46 @@ func (c *threadServiceClient) CreateMediaUploadUrl(ctx context.Context, in *Crea
 	return out, nil
 }
 
+func (c *threadServiceClient) LikeThread(ctx context.Context, in *LikeThreadRequest, opts ...grpc.CallOption) (*LikeThreadResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LikeThreadResponse)
+	err := c.cc.Invoke(ctx, ThreadService_LikeThread_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *threadServiceClient) UnlikeThread(ctx context.Context, in *LikeThreadRequest, opts ...grpc.CallOption) (*LikeThreadResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LikeThreadResponse)
+	err := c.cc.Invoke(ctx, ThreadService_UnlikeThread_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *threadServiceClient) CreateComment(ctx context.Context, in *CreateCommentRequest, opts ...grpc.CallOption) (*CreateCommentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateCommentResponse)
+	err := c.cc.Invoke(ctx, ThreadService_CreateComment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *threadServiceClient) GetComments(ctx context.Context, in *GetCommentsRequest, opts ...grpc.CallOption) (*GetCommentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCommentsResponse)
+	err := c.cc.Invoke(ctx, ThreadService_GetComments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ThreadServiceServer is the server API for ThreadService service.
 // All implementations must embed UnimplementedThreadServiceServer
 // for forward compatibility.
@@ -78,6 +126,10 @@ type ThreadServiceServer interface {
 	SeeThread(context.Context, *SeeThreadRequest) (*SeeThreadResponse, error)
 	CreateThread(context.Context, *CreateThreadRequest) (*CreateThreadResponse, error)
 	CreateMediaUploadUrl(context.Context, *CreateMediaUploadUrlRequest) (*CreateMediaUploadUrlResponse, error)
+	LikeThread(context.Context, *LikeThreadRequest) (*LikeThreadResponse, error)
+	UnlikeThread(context.Context, *LikeThreadRequest) (*LikeThreadResponse, error)
+	CreateComment(context.Context, *CreateCommentRequest) (*CreateCommentResponse, error)
+	GetComments(context.Context, *GetCommentsRequest) (*GetCommentsResponse, error)
 	mustEmbedUnimplementedThreadServiceServer()
 }
 
@@ -96,6 +148,18 @@ func (UnimplementedThreadServiceServer) CreateThread(context.Context, *CreateThr
 }
 func (UnimplementedThreadServiceServer) CreateMediaUploadUrl(context.Context, *CreateMediaUploadUrlRequest) (*CreateMediaUploadUrlResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateMediaUploadUrl not implemented")
+}
+func (UnimplementedThreadServiceServer) LikeThread(context.Context, *LikeThreadRequest) (*LikeThreadResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method LikeThread not implemented")
+}
+func (UnimplementedThreadServiceServer) UnlikeThread(context.Context, *LikeThreadRequest) (*LikeThreadResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnlikeThread not implemented")
+}
+func (UnimplementedThreadServiceServer) CreateComment(context.Context, *CreateCommentRequest) (*CreateCommentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateComment not implemented")
+}
+func (UnimplementedThreadServiceServer) GetComments(context.Context, *GetCommentsRequest) (*GetCommentsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetComments not implemented")
 }
 func (UnimplementedThreadServiceServer) mustEmbedUnimplementedThreadServiceServer() {}
 func (UnimplementedThreadServiceServer) testEmbeddedByValue()                       {}
@@ -172,6 +236,78 @@ func _ThreadService_CreateMediaUploadUrl_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ThreadService_LikeThread_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LikeThreadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ThreadServiceServer).LikeThread(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ThreadService_LikeThread_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ThreadServiceServer).LikeThread(ctx, req.(*LikeThreadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ThreadService_UnlikeThread_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LikeThreadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ThreadServiceServer).UnlikeThread(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ThreadService_UnlikeThread_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ThreadServiceServer).UnlikeThread(ctx, req.(*LikeThreadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ThreadService_CreateComment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateCommentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ThreadServiceServer).CreateComment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ThreadService_CreateComment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ThreadServiceServer).CreateComment(ctx, req.(*CreateCommentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ThreadService_GetComments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCommentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ThreadServiceServer).GetComments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ThreadService_GetComments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ThreadServiceServer).GetComments(ctx, req.(*GetCommentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ThreadService_ServiceDesc is the grpc.ServiceDesc for ThreadService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -190,6 +326,22 @@ var ThreadService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateMediaUploadUrl",
 			Handler:    _ThreadService_CreateMediaUploadUrl_Handler,
+		},
+		{
+			MethodName: "LikeThread",
+			Handler:    _ThreadService_LikeThread_Handler,
+		},
+		{
+			MethodName: "UnlikeThread",
+			Handler:    _ThreadService_UnlikeThread_Handler,
+		},
+		{
+			MethodName: "CreateComment",
+			Handler:    _ThreadService_CreateComment_Handler,
+		},
+		{
+			MethodName: "GetComments",
+			Handler:    _ThreadService_GetComments_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
