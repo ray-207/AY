@@ -34,8 +34,8 @@
 <section class = "left-sidebar">
     <img src={currMode === "darkMode" ? darkModeLogo : lightModeLogo} alt="AyLogo" class = "ayLogoSidebar">
 
-    <button class = "leftSidebarBtn">Home</button>
-    <button class = "leftSidebarBtn">Explore</button>
+    <button class = "leftSidebarBtn" onclick={() => window.location.hash = "/"}>Home</button>
+    <button class = "leftSidebarBtn" onclick={() => window.location.hash = "/explore"}>Explore</button>
     <button class = "leftSidebarBtn">Notification</button>
     <button class = "leftSidebarBtn">Messages</button>
     <button class = "leftSidebarBtn">AyAI</button>

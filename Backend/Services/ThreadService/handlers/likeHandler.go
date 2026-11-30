@@ -55,3 +55,42 @@ func (h *ThreadHandler) setLike(ctx context.Context, threadID int64, like bool) 
     }
     return &threadv1.LikeThreadResponse{Liked: like, LikeCount: count}, nil
 }
+func (h *ThreadHandler) GetLikeCount(ctx context.Context, req *threadv1.LikeThreadRequest) (*threadv1.GetLikeCountResponse, error) {
+    if _, err := userIDFromContext(ctx); err != nil {
+        return nil, err
+    }
+    threadID := req.GetThreadId()
+    if threadID <= 0 {
+        return nil, status.Error(codes.InvalidArgument, "invalid thread ID")
+    }
+
+    var count int64
+    if err := h.DB.QueryRowContext(ctx,
+        `SELECT COUNT(*) FROM threadLike WHERE thread_id = $1`, threadID,
+    ).Scan(&count); err != nil {
+        log.Printf("GetLikeCount: %v", err)
+        return nil, status.Error(codes.Internal, "failed to count likes")
+    }
+    return &threadv1.GetLikeCountResponse{LikeCount: count}, nil
+}
+
+func (h *ThreadHandler) IsThreadLiked(ctx context.Context, req *threadv1.LikeThreadRequest) (*threadv1.IsThreadLikedResponse, error) {
+    userID, err := userIDFromContext(ctx)
+    if err != nil {
+        return nil, err
+    }
+    threadID := req.GetThreadId()
+    if threadID <= 0 {
+        return nil, status.Error(codes.InvalidArgument, "invalid thread ID")
+    }
+
+    var liked bool
+    if err := h.DB.QueryRowContext(ctx,
+        `SELECT EXISTS(SELECT 1 FROM threadLike WHERE user_id = $1 AND thread_id = $2)`,
+        userID, threadID,
+    ).Scan(&liked); err != nil {
+        log.Printf("IsThreadLiked: %v", err)
+        return nil, status.Error(codes.Internal, "failed to check like")
+    }
+    return &threadv1.IsThreadLikedResponse{Liked: liked}, nil
+}

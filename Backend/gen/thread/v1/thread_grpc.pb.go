@@ -24,6 +24,8 @@ const (
 	ThreadService_CreateMediaUploadUrl_FullMethodName = "/thread.v1.ThreadService/CreateMediaUploadUrl"
 	ThreadService_LikeThread_FullMethodName           = "/thread.v1.ThreadService/LikeThread"
 	ThreadService_UnlikeThread_FullMethodName         = "/thread.v1.ThreadService/UnlikeThread"
+	ThreadService_GetLikeCount_FullMethodName         = "/thread.v1.ThreadService/GetLikeCount"
+	ThreadService_IsThreadLiked_FullMethodName        = "/thread.v1.ThreadService/IsThreadLiked"
 	ThreadService_CreateComment_FullMethodName        = "/thread.v1.ThreadService/CreateComment"
 	ThreadService_GetComments_FullMethodName          = "/thread.v1.ThreadService/GetComments"
 )
@@ -37,6 +39,8 @@ type ThreadServiceClient interface {
 	CreateMediaUploadUrl(ctx context.Context, in *CreateMediaUploadUrlRequest, opts ...grpc.CallOption) (*CreateMediaUploadUrlResponse, error)
 	LikeThread(ctx context.Context, in *LikeThreadRequest, opts ...grpc.CallOption) (*LikeThreadResponse, error)
 	UnlikeThread(ctx context.Context, in *LikeThreadRequest, opts ...grpc.CallOption) (*LikeThreadResponse, error)
+	GetLikeCount(ctx context.Context, in *LikeThreadRequest, opts ...grpc.CallOption) (*GetLikeCountResponse, error)
+	IsThreadLiked(ctx context.Context, in *LikeThreadRequest, opts ...grpc.CallOption) (*IsThreadLikedResponse, error)
 	CreateComment(ctx context.Context, in *CreateCommentRequest, opts ...grpc.CallOption) (*CreateCommentResponse, error)
 	GetComments(ctx context.Context, in *GetCommentsRequest, opts ...grpc.CallOption) (*GetCommentsResponse, error)
 }
@@ -99,6 +103,26 @@ func (c *threadServiceClient) UnlikeThread(ctx context.Context, in *LikeThreadRe
 	return out, nil
 }
 
+func (c *threadServiceClient) GetLikeCount(ctx context.Context, in *LikeThreadRequest, opts ...grpc.CallOption) (*GetLikeCountResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetLikeCountResponse)
+	err := c.cc.Invoke(ctx, ThreadService_GetLikeCount_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *threadServiceClient) IsThreadLiked(ctx context.Context, in *LikeThreadRequest, opts ...grpc.CallOption) (*IsThreadLikedResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IsThreadLikedResponse)
+	err := c.cc.Invoke(ctx, ThreadService_IsThreadLiked_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *threadServiceClient) CreateComment(ctx context.Context, in *CreateCommentRequest, opts ...grpc.CallOption) (*CreateCommentResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CreateCommentResponse)
@@ -128,6 +152,8 @@ type ThreadServiceServer interface {
 	CreateMediaUploadUrl(context.Context, *CreateMediaUploadUrlRequest) (*CreateMediaUploadUrlResponse, error)
 	LikeThread(context.Context, *LikeThreadRequest) (*LikeThreadResponse, error)
 	UnlikeThread(context.Context, *LikeThreadRequest) (*LikeThreadResponse, error)
+	GetLikeCount(context.Context, *LikeThreadRequest) (*GetLikeCountResponse, error)
+	IsThreadLiked(context.Context, *LikeThreadRequest) (*IsThreadLikedResponse, error)
 	CreateComment(context.Context, *CreateCommentRequest) (*CreateCommentResponse, error)
 	GetComments(context.Context, *GetCommentsRequest) (*GetCommentsResponse, error)
 	mustEmbedUnimplementedThreadServiceServer()
@@ -154,6 +180,12 @@ func (UnimplementedThreadServiceServer) LikeThread(context.Context, *LikeThreadR
 }
 func (UnimplementedThreadServiceServer) UnlikeThread(context.Context, *LikeThreadRequest) (*LikeThreadResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UnlikeThread not implemented")
+}
+func (UnimplementedThreadServiceServer) GetLikeCount(context.Context, *LikeThreadRequest) (*GetLikeCountResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetLikeCount not implemented")
+}
+func (UnimplementedThreadServiceServer) IsThreadLiked(context.Context, *LikeThreadRequest) (*IsThreadLikedResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method IsThreadLiked not implemented")
 }
 func (UnimplementedThreadServiceServer) CreateComment(context.Context, *CreateCommentRequest) (*CreateCommentResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateComment not implemented")
@@ -272,6 +304,42 @@ func _ThreadService_UnlikeThread_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ThreadService_GetLikeCount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LikeThreadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ThreadServiceServer).GetLikeCount(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ThreadService_GetLikeCount_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ThreadServiceServer).GetLikeCount(ctx, req.(*LikeThreadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ThreadService_IsThreadLiked_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LikeThreadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ThreadServiceServer).IsThreadLiked(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ThreadService_IsThreadLiked_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ThreadServiceServer).IsThreadLiked(ctx, req.(*LikeThreadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ThreadService_CreateComment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreateCommentRequest)
 	if err := dec(in); err != nil {
@@ -334,6 +402,14 @@ var ThreadService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UnlikeThread",
 			Handler:    _ThreadService_UnlikeThread_Handler,
+		},
+		{
+			MethodName: "GetLikeCount",
+			Handler:    _ThreadService_GetLikeCount_Handler,
+		},
+		{
+			MethodName: "IsThreadLiked",
+			Handler:    _ThreadService_IsThreadLiked_Handler,
 		},
 		{
 			MethodName: "CreateComment",

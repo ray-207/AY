@@ -35,6 +35,16 @@ service ThreadService {
             post: "/thread/unlike" body: "*" 
         };
     }
+    rpc GetLikeCount(LikeThreadRequest) returns (GetLikeCountResponse) {
+        option (google.api.http) = {
+            post: "/thread/like/count" body: "*"
+        };
+    }
+    rpc IsThreadLiked(LikeThreadRequest) returns (IsThreadLikedResponse) {
+        option (google.api.http) = {
+            post: "/thread/like/status" body: "*"
+        };
+    }
     rpc CreateComment(CreateCommentRequest) returns (CreateCommentResponse) {
         option (google.api.http) = {
             post: "/thread/comment/create" body: "*"
@@ -98,6 +108,14 @@ message LikeThreadRequest {
 message LikeThreadResponse {
     bool liked = 1;
     int64 like_count = 2;
+}
+
+message GetLikeCountResponse {
+    int64 like_count = 1;
+}
+
+message IsThreadLikedResponse {
+    bool liked = 1;
 }
 
 message Comment {

@@ -566,6 +566,94 @@ func (x *LikeThreadResponse) GetLikeCount() int64 {
 	return 0
 }
 
+type GetLikeCountResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	LikeCount     int64                  `protobuf:"varint,1,opt,name=like_count,json=likeCount,proto3" json:"like_count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetLikeCountResponse) Reset() {
+	*x = GetLikeCountResponse{}
+	mi := &file_thread_v1_thread_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetLikeCountResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetLikeCountResponse) ProtoMessage() {}
+
+func (x *GetLikeCountResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_thread_v1_thread_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetLikeCountResponse.ProtoReflect.Descriptor instead.
+func (*GetLikeCountResponse) Descriptor() ([]byte, []int) {
+	return file_thread_v1_thread_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *GetLikeCountResponse) GetLikeCount() int64 {
+	if x != nil {
+		return x.LikeCount
+	}
+	return 0
+}
+
+type IsThreadLikedResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Liked         bool                   `protobuf:"varint,1,opt,name=liked,proto3" json:"liked,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IsThreadLikedResponse) Reset() {
+	*x = IsThreadLikedResponse{}
+	mi := &file_thread_v1_thread_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IsThreadLikedResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IsThreadLikedResponse) ProtoMessage() {}
+
+func (x *IsThreadLikedResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_thread_v1_thread_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IsThreadLikedResponse.ProtoReflect.Descriptor instead.
+func (*IsThreadLikedResponse) Descriptor() ([]byte, []int) {
+	return file_thread_v1_thread_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *IsThreadLikedResponse) GetLiked() bool {
+	if x != nil {
+		return x.Liked
+	}
+	return false
+}
+
 type Comment struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	CommentId      int64                  `protobuf:"varint,1,opt,name=comment_id,json=commentId,proto3" json:"comment_id,omitempty"`
@@ -578,7 +666,7 @@ type Comment struct {
 
 func (x *Comment) Reset() {
 	*x = Comment{}
-	mi := &file_thread_v1_thread_proto_msgTypes[10]
+	mi := &file_thread_v1_thread_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -590,7 +678,7 @@ func (x *Comment) String() string {
 func (*Comment) ProtoMessage() {}
 
 func (x *Comment) ProtoReflect() protoreflect.Message {
-	mi := &file_thread_v1_thread_proto_msgTypes[10]
+	mi := &file_thread_v1_thread_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -603,7 +691,7 @@ func (x *Comment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Comment.ProtoReflect.Descriptor instead.
 func (*Comment) Descriptor() ([]byte, []int) {
-	return file_thread_v1_thread_proto_rawDescGZIP(), []int{10}
+	return file_thread_v1_thread_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *Comment) GetCommentId() int64 {
@@ -644,7 +732,7 @@ type CreateCommentRequest struct {
 
 func (x *CreateCommentRequest) Reset() {
 	*x = CreateCommentRequest{}
-	mi := &file_thread_v1_thread_proto_msgTypes[11]
+	mi := &file_thread_v1_thread_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -656,7 +744,7 @@ func (x *CreateCommentRequest) String() string {
 func (*CreateCommentRequest) ProtoMessage() {}
 
 func (x *CreateCommentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_thread_v1_thread_proto_msgTypes[11]
+	mi := &file_thread_v1_thread_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -669,7 +757,7 @@ func (x *CreateCommentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateCommentRequest.ProtoReflect.Descriptor instead.
 func (*CreateCommentRequest) Descriptor() ([]byte, []int) {
-	return file_thread_v1_thread_proto_rawDescGZIP(), []int{11}
+	return file_thread_v1_thread_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *CreateCommentRequest) GetThreadId() int64 {
@@ -695,7 +783,7 @@ type CreateCommentResponse struct {
 
 func (x *CreateCommentResponse) Reset() {
 	*x = CreateCommentResponse{}
-	mi := &file_thread_v1_thread_proto_msgTypes[12]
+	mi := &file_thread_v1_thread_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -707,7 +795,7 @@ func (x *CreateCommentResponse) String() string {
 func (*CreateCommentResponse) ProtoMessage() {}
 
 func (x *CreateCommentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_thread_v1_thread_proto_msgTypes[12]
+	mi := &file_thread_v1_thread_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -720,7 +808,7 @@ func (x *CreateCommentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateCommentResponse.ProtoReflect.Descriptor instead.
 func (*CreateCommentResponse) Descriptor() ([]byte, []int) {
-	return file_thread_v1_thread_proto_rawDescGZIP(), []int{12}
+	return file_thread_v1_thread_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *CreateCommentResponse) GetComment() *Comment {
@@ -740,7 +828,7 @@ type GetCommentsRequest struct {
 
 func (x *GetCommentsRequest) Reset() {
 	*x = GetCommentsRequest{}
-	mi := &file_thread_v1_thread_proto_msgTypes[13]
+	mi := &file_thread_v1_thread_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -752,7 +840,7 @@ func (x *GetCommentsRequest) String() string {
 func (*GetCommentsRequest) ProtoMessage() {}
 
 func (x *GetCommentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_thread_v1_thread_proto_msgTypes[13]
+	mi := &file_thread_v1_thread_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -765,7 +853,7 @@ func (x *GetCommentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCommentsRequest.ProtoReflect.Descriptor instead.
 func (*GetCommentsRequest) Descriptor() ([]byte, []int) {
-	return file_thread_v1_thread_proto_rawDescGZIP(), []int{13}
+	return file_thread_v1_thread_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetCommentsRequest) GetThreadId() int64 {
@@ -793,7 +881,7 @@ type GetCommentsResponse struct {
 
 func (x *GetCommentsResponse) Reset() {
 	*x = GetCommentsResponse{}
-	mi := &file_thread_v1_thread_proto_msgTypes[14]
+	mi := &file_thread_v1_thread_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -805,7 +893,7 @@ func (x *GetCommentsResponse) String() string {
 func (*GetCommentsResponse) ProtoMessage() {}
 
 func (x *GetCommentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_thread_v1_thread_proto_msgTypes[14]
+	mi := &file_thread_v1_thread_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -818,7 +906,7 @@ func (x *GetCommentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCommentsResponse.ProtoReflect.Descriptor instead.
 func (*GetCommentsResponse) Descriptor() ([]byte, []int) {
-	return file_thread_v1_thread_proto_rawDescGZIP(), []int{14}
+	return file_thread_v1_thread_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetCommentsResponse) GetComments() []*Comment {
@@ -885,7 +973,12 @@ const file_thread_v1_thread_proto_rawDesc = "" +
 	"\x12LikeThreadResponse\x12\x14\n" +
 	"\x05liked\x18\x01 \x01(\bR\x05liked\x12\x1d\n" +
 	"\n" +
-	"like_count\x18\x02 \x01(\x03R\tlikeCount\"\x92\x01\n" +
+	"like_count\x18\x02 \x01(\x03R\tlikeCount\"5\n" +
+	"\x14GetLikeCountResponse\x12\x1d\n" +
+	"\n" +
+	"like_count\x18\x01 \x01(\x03R\tlikeCount\"-\n" +
+	"\x15IsThreadLikedResponse\x12\x14\n" +
+	"\x05liked\x18\x01 \x01(\bR\x05liked\"\x92\x01\n" +
 	"\aComment\x12\x1d\n" +
 	"\n" +
 	"comment_id\x18\x01 \x01(\x03R\tcommentId\x12\x17\n" +
@@ -903,14 +996,16 @@ const file_thread_v1_thread_proto_rawDesc = "" +
 	"\x13GetCommentsResponse\x12.\n" +
 	"\bcomments\x18\x01 \x03(\v2\x12.thread.v1.CommentR\bcomments\x121\n" +
 	"\x15next_after_comment_id\x18\x02 \x01(\x03R\x12nextAfterCommentId\x12%\n" +
-	"\x0etotal_comments\x18\x03 \x01(\x03R\rtotalComments2\xa8\x06\n" +
+	"\x0etotal_comments\x18\x03 \x01(\x03R\rtotalComments2\x87\b\n" +
 	"\rThreadService\x12d\n" +
 	"\tSeeThread\x12\x1b.thread.v1.SeeThreadRequest\x1a\x1c.thread.v1.SeeThreadResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*\"\x11/thread/seethread\x12p\n" +
 	"\fCreateThread\x12\x1e.thread.v1.CreateThreadRequest\x1a\x1f.thread.v1.CreateThreadResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/thread/createthread\x12\x8c\x01\n" +
 	"\x14CreateMediaUploadUrl\x12&.thread.v1.CreateMediaUploadUrlRequest\x1a'.thread.v1.CreateMediaUploadUrlResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/thread/media/upload-url\x12b\n" +
 	"\n" +
 	"LikeThread\x12\x1c.thread.v1.LikeThreadRequest\x1a\x1d.thread.v1.LikeThreadResponse\"\x17\x82\xd3\xe4\x93\x02\x11:\x01*\"\f/thread/like\x12f\n" +
-	"\fUnlikeThread\x12\x1c.thread.v1.LikeThreadRequest\x1a\x1d.thread.v1.LikeThreadResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/thread/unlike\x12u\n" +
+	"\fUnlikeThread\x12\x1c.thread.v1.LikeThreadRequest\x1a\x1d.thread.v1.LikeThreadResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/thread/unlike\x12l\n" +
+	"\fGetLikeCount\x12\x1c.thread.v1.LikeThreadRequest\x1a\x1f.thread.v1.GetLikeCountResponse\"\x1d\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/thread/like/count\x12o\n" +
+	"\rIsThreadLiked\x12\x1c.thread.v1.LikeThreadRequest\x1a .thread.v1.IsThreadLikedResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/thread/like/status\x12u\n" +
 	"\rCreateComment\x12\x1f.thread.v1.CreateCommentRequest\x1a .thread.v1.CreateCommentResponse\"!\x82\xd3\xe4\x93\x02\x1b:\x01*\"\x16/thread/comment/create\x12m\n" +
 	"\vGetComments\x12\x1d.thread.v1.GetCommentsRequest\x1a\x1e.thread.v1.GetCommentsResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/thread/comment/listB\"Z AyBackend/gen/thread/v1;threadv1b\x06proto3"
 
@@ -926,7 +1021,7 @@ func file_thread_v1_thread_proto_rawDescGZIP() []byte {
 	return file_thread_v1_thread_proto_rawDescData
 }
 
-var file_thread_v1_thread_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_thread_v1_thread_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_thread_v1_thread_proto_goTypes = []any{
 	(*SeeThreadRequest)(nil),             // 0: thread.v1.SeeThreadRequest
 	(*SeeThreadResponse)(nil),            // 1: thread.v1.SeeThreadResponse
@@ -938,34 +1033,40 @@ var file_thread_v1_thread_proto_goTypes = []any{
 	(*CreateMediaUploadUrlResponse)(nil), // 7: thread.v1.CreateMediaUploadUrlResponse
 	(*LikeThreadRequest)(nil),            // 8: thread.v1.LikeThreadRequest
 	(*LikeThreadResponse)(nil),           // 9: thread.v1.LikeThreadResponse
-	(*Comment)(nil),                      // 10: thread.v1.Comment
-	(*CreateCommentRequest)(nil),         // 11: thread.v1.CreateCommentRequest
-	(*CreateCommentResponse)(nil),        // 12: thread.v1.CreateCommentResponse
-	(*GetCommentsRequest)(nil),           // 13: thread.v1.GetCommentsRequest
-	(*GetCommentsResponse)(nil),          // 14: thread.v1.GetCommentsResponse
+	(*GetLikeCountResponse)(nil),         // 10: thread.v1.GetLikeCountResponse
+	(*IsThreadLikedResponse)(nil),        // 11: thread.v1.IsThreadLikedResponse
+	(*Comment)(nil),                      // 12: thread.v1.Comment
+	(*CreateCommentRequest)(nil),         // 13: thread.v1.CreateCommentRequest
+	(*CreateCommentResponse)(nil),        // 14: thread.v1.CreateCommentResponse
+	(*GetCommentsRequest)(nil),           // 15: thread.v1.GetCommentsRequest
+	(*GetCommentsResponse)(nil),          // 16: thread.v1.GetCommentsResponse
 }
 var file_thread_v1_thread_proto_depIdxs = []int32{
 	2,  // 0: thread.v1.SeeThreadResponse.feeds:type_name -> thread.v1.ThreadMedia
 	3,  // 1: thread.v1.ThreadMedia.media_links:type_name -> thread.v1.MediaLink
 	3,  // 2: thread.v1.CreateThreadRequest.media_links:type_name -> thread.v1.MediaLink
-	10, // 3: thread.v1.CreateCommentResponse.comment:type_name -> thread.v1.Comment
-	10, // 4: thread.v1.GetCommentsResponse.comments:type_name -> thread.v1.Comment
+	12, // 3: thread.v1.CreateCommentResponse.comment:type_name -> thread.v1.Comment
+	12, // 4: thread.v1.GetCommentsResponse.comments:type_name -> thread.v1.Comment
 	0,  // 5: thread.v1.ThreadService.SeeThread:input_type -> thread.v1.SeeThreadRequest
 	4,  // 6: thread.v1.ThreadService.CreateThread:input_type -> thread.v1.CreateThreadRequest
 	6,  // 7: thread.v1.ThreadService.CreateMediaUploadUrl:input_type -> thread.v1.CreateMediaUploadUrlRequest
 	8,  // 8: thread.v1.ThreadService.LikeThread:input_type -> thread.v1.LikeThreadRequest
 	8,  // 9: thread.v1.ThreadService.UnlikeThread:input_type -> thread.v1.LikeThreadRequest
-	11, // 10: thread.v1.ThreadService.CreateComment:input_type -> thread.v1.CreateCommentRequest
-	13, // 11: thread.v1.ThreadService.GetComments:input_type -> thread.v1.GetCommentsRequest
-	1,  // 12: thread.v1.ThreadService.SeeThread:output_type -> thread.v1.SeeThreadResponse
-	5,  // 13: thread.v1.ThreadService.CreateThread:output_type -> thread.v1.CreateThreadResponse
-	7,  // 14: thread.v1.ThreadService.CreateMediaUploadUrl:output_type -> thread.v1.CreateMediaUploadUrlResponse
-	9,  // 15: thread.v1.ThreadService.LikeThread:output_type -> thread.v1.LikeThreadResponse
-	9,  // 16: thread.v1.ThreadService.UnlikeThread:output_type -> thread.v1.LikeThreadResponse
-	12, // 17: thread.v1.ThreadService.CreateComment:output_type -> thread.v1.CreateCommentResponse
-	14, // 18: thread.v1.ThreadService.GetComments:output_type -> thread.v1.GetCommentsResponse
-	12, // [12:19] is the sub-list for method output_type
-	5,  // [5:12] is the sub-list for method input_type
+	8,  // 10: thread.v1.ThreadService.GetLikeCount:input_type -> thread.v1.LikeThreadRequest
+	8,  // 11: thread.v1.ThreadService.IsThreadLiked:input_type -> thread.v1.LikeThreadRequest
+	13, // 12: thread.v1.ThreadService.CreateComment:input_type -> thread.v1.CreateCommentRequest
+	15, // 13: thread.v1.ThreadService.GetComments:input_type -> thread.v1.GetCommentsRequest
+	1,  // 14: thread.v1.ThreadService.SeeThread:output_type -> thread.v1.SeeThreadResponse
+	5,  // 15: thread.v1.ThreadService.CreateThread:output_type -> thread.v1.CreateThreadResponse
+	7,  // 16: thread.v1.ThreadService.CreateMediaUploadUrl:output_type -> thread.v1.CreateMediaUploadUrlResponse
+	9,  // 17: thread.v1.ThreadService.LikeThread:output_type -> thread.v1.LikeThreadResponse
+	9,  // 18: thread.v1.ThreadService.UnlikeThread:output_type -> thread.v1.LikeThreadResponse
+	10, // 19: thread.v1.ThreadService.GetLikeCount:output_type -> thread.v1.GetLikeCountResponse
+	11, // 20: thread.v1.ThreadService.IsThreadLiked:output_type -> thread.v1.IsThreadLikedResponse
+	14, // 21: thread.v1.ThreadService.CreateComment:output_type -> thread.v1.CreateCommentResponse
+	16, // 22: thread.v1.ThreadService.GetComments:output_type -> thread.v1.GetCommentsResponse
+	14, // [14:23] is the sub-list for method output_type
+	5,  // [5:14] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -982,7 +1083,7 @@ func file_thread_v1_thread_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_thread_v1_thread_proto_rawDesc), len(file_thread_v1_thread_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   15,
+			NumMessages:   17,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

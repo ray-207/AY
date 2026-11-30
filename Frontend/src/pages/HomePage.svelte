@@ -17,7 +17,15 @@
 
     let currMode = $state<"lightMode" | "darkMode">("darkMode");
     let forYouPage = $state(true);
-    let explorePage = $state(false);
+    let currentRoute = $state(window.location.hash.slice(1) || "/");
+
+    onMount(() => {
+        const handleRouteChange = () => {
+            currentRoute = window.location.hash.slice(1) || "/";
+        };
+        window.addEventListener("hashchange", handleRouteChange);
+        return () => window.removeEventListener("hashchange", handleRouteChange);
+    });
 
     let threads = $state<ThreadMedia[]>([])
     let userMap = $state<Record<number, userInformation>>({});
@@ -235,14 +243,16 @@
     <link rel="stylesheet" href={currMode === "darkMode" ? DarkColors : LightColors}>
 </svelte:head>
 
-{#if forYouPage}
-    <style>
-        #forYouBtn{
-            font-weight: 600;
-        }
-    </style>
-    <section class = "mainHomePage">
-        <LeftSidebar currMode = {currMode}/>
+<section class = "mainHomePage">
+    <LeftSidebar currMode = {currMode}/>
+    {#if currentRoute === "/explore"}
+        <ExplorePage/>
+    {:else if forYouPage}
+        <style>
+            #forYouBtn{
+                font-weight: 600;
+            }
+        </style>
         <section class = "mainPage">
             <div class = "forYouAndFollowing">
                 <button class = "forYouAndFollowingBtn" id = "forYouBtn">For You</button>
@@ -291,6 +301,6 @@
                 <span class = "loadingMoreThread">Loading...</span>
             </section>
         </section>
-        <RightSidebar currMode = {currMode}/>
-    </section>
-{/if}
+    {/if}
+    <RightSidebar currMode = {currMode}/>
+</section>
