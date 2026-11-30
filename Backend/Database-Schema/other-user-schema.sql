@@ -27,15 +27,11 @@ CREATE TABLE userFollowing (
 
 CREATE TABLE userMessage (
     message_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    message_time TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-
     sender_user_id BIGINT NOT NULL,
     receiver_user_id BIGINT NOT NULL,
-
-    has_read BOOLEAN NOT NULL DEFAULT FALSE,
-
     message_content VARCHAR(1000),
-    data_sent_link TEXT,
+    has_read BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
     FOREIGN KEY (sender_user_id)
     REFERENCES userFollower(user_id)
@@ -43,7 +39,23 @@ CREATE TABLE userMessage (
 
     FOREIGN KEY (receiver_user_id)
     REFERENCES userFollower(user_id)
-    ON DELETE CASCADE,
-
-    CHECK (sender_user_id <> receiver_user_id)
+    ON DELETE CASCADE
 );
+
+CREATE TABLE messageMedia (
+    media_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    message_id BIGINT NOT NULL,
+    media_type INT NOT NULL,
+    media_link TEXT NOT NULL,
+    display_order INT NOT NULL DEFAULT 0,
+    media_message VARCHAR(300),
+
+    FOREIGN KEY (message_id)
+    REFERENCES userMessage(message_id)
+    ON DELETE CASCADE
+);
+
+CREATE INDEX userfollowing_followed_idx ON userFollowing(user_followed_id);
+CREATE INDEX usermessage_pair_idx ON userMessage(sender_user_id, receiver_user_id, created_at DESC);
+CREATE INDEX usermessage_unread_idx ON userMessage(receiver_user_id) WHERE has_read = FALSE;
+CREATE INDEX messagemedia_message_idx ON messageMedia(message_id, display_order);

@@ -115,9 +115,9 @@ func local_request_OtherUserService_Unfollow_0(ctx context.Context, marshaler ru
 	return msg, metadata, err
 }
 
-func request_OtherUserService_DisplayPopularUser_0(ctx context.Context, marshaler runtime.Marshaler, client OtherUserServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+func request_OtherUserService_SendMessage_0(ctx context.Context, marshaler runtime.Marshaler, client OtherUserServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
 	var (
-		protoReq DisplayPopularUserRequest
+		protoReq SendMessageRequest
 		metadata runtime.ServerMetadata
 	)
 	dec := marshaler.NewDecoder(req.Body)
@@ -132,13 +132,13 @@ func request_OtherUserService_DisplayPopularUser_0(ctx context.Context, marshale
 	if req.Body != nil {
 		_, _ = io.Copy(io.Discard, req.Body)
 	}
-	msg, err := client.DisplayPopularUser(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
+	msg, err := client.SendMessage(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
 	return msg, metadata, err
 }
 
-func local_request_OtherUserService_DisplayPopularUser_0(ctx context.Context, marshaler runtime.Marshaler, server OtherUserServiceServer, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+func local_request_OtherUserService_SendMessage_0(ctx context.Context, marshaler runtime.Marshaler, server OtherUserServiceServer, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
 	var (
-		protoReq DisplayPopularUserRequest
+		protoReq SendMessageRequest
 		metadata runtime.ServerMetadata
 	)
 	dec := marshaler.NewDecoder(req.Body)
@@ -150,7 +150,46 @@ func local_request_OtherUserService_DisplayPopularUser_0(ctx context.Context, ma
 			return nil, metadata, status.Error(codes.InvalidArgument, "unexpected data after request body")
 		}
 	}
-	msg, err := server.DisplayPopularUser(ctx, &protoReq)
+	msg, err := server.SendMessage(ctx, &protoReq)
+	return msg, metadata, err
+}
+
+func request_OtherUserService_CreateMessageMediaUploadUrl_0(ctx context.Context, marshaler runtime.Marshaler, client OtherUserServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+	var (
+		protoReq CreateMessageMediaUploadUrlRequest
+		metadata runtime.ServerMetadata
+	)
+	dec := marshaler.NewDecoder(req.Body)
+	if err := dec.Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
+	}
+	if td, ok := dec.(interface{ Token() (json.Token, error) }); ok {
+		if _, err := td.Token(); !errors.Is(err, io.EOF) {
+			return nil, metadata, status.Error(codes.InvalidArgument, "unexpected data after request body")
+		}
+	}
+	if req.Body != nil {
+		_, _ = io.Copy(io.Discard, req.Body)
+	}
+	msg, err := client.CreateMessageMediaUploadUrl(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
+	return msg, metadata, err
+}
+
+func local_request_OtherUserService_CreateMessageMediaUploadUrl_0(ctx context.Context, marshaler runtime.Marshaler, server OtherUserServiceServer, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+	var (
+		protoReq CreateMessageMediaUploadUrlRequest
+		metadata runtime.ServerMetadata
+	)
+	dec := marshaler.NewDecoder(req.Body)
+	if err := dec.Decode(&protoReq); err != nil && !errors.Is(err, io.EOF) {
+		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
+	}
+	if td, ok := dec.(interface{ Token() (json.Token, error) }); ok {
+		if _, err := td.Token(); !errors.Is(err, io.EOF) {
+			return nil, metadata, status.Error(codes.InvalidArgument, "unexpected data after request body")
+		}
+	}
+	msg, err := server.CreateMessageMediaUploadUrl(ctx, &protoReq)
 	return msg, metadata, err
 }
 
@@ -200,25 +239,45 @@ func RegisterOtherUserServiceHandlerServer(ctx context.Context, mux *runtime.Ser
 		}
 		forward_OtherUserService_Unfollow_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
-	mux.Handle(http.MethodPost, pattern_OtherUserService_DisplayPopularUser_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+	mux.Handle(http.MethodPost, pattern_OtherUserService_SendMessage_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		var stream runtime.ServerTransportStream
 		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/otheruser.v1.OtherUserService/DisplayPopularUser", runtime.WithHTTPPathPattern("/otherusers/displaypopularuser"))
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/otheruser.v1.OtherUserService/SendMessage", runtime.WithHTTPPathPattern("/otherusers/sendmessage"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
 		}
-		resp, md, err := local_request_OtherUserService_DisplayPopularUser_0(annotatedContext, inboundMarshaler, server, req, pathParams)
+		resp, md, err := local_request_OtherUserService_SendMessage_0(annotatedContext, inboundMarshaler, server, req, pathParams)
 		md.HeaderMD, md.TrailerMD = metadata.Join(md.HeaderMD, stream.Header()), metadata.Join(md.TrailerMD, stream.Trailer())
 		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
 		if err != nil {
 			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
 			return
 		}
-		forward_OtherUserService_DisplayPopularUser_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+		forward_OtherUserService_SendMessage_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+	})
+	mux.Handle(http.MethodPost, pattern_OtherUserService_CreateMessageMediaUploadUrl_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+		ctx, cancel := context.WithCancel(req.Context())
+		defer cancel()
+		var stream runtime.ServerTransportStream
+		ctx = grpc.NewContextWithServerTransportStream(ctx, &stream)
+		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
+		annotatedContext, err := runtime.AnnotateIncomingContext(ctx, mux, req, "/otheruser.v1.OtherUserService/CreateMessageMediaUploadUrl", runtime.WithHTTPPathPattern("/otherusers/message/media/upload-url"))
+		if err != nil {
+			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		resp, md, err := local_request_OtherUserService_CreateMessageMediaUploadUrl_0(annotatedContext, inboundMarshaler, server, req, pathParams)
+		md.HeaderMD, md.TrailerMD = metadata.Join(md.HeaderMD, stream.Header()), metadata.Join(md.TrailerMD, stream.Trailer())
+		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
+		if err != nil {
+			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		forward_OtherUserService_CreateMessageMediaUploadUrl_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
 
 	return nil
@@ -294,34 +353,53 @@ func RegisterOtherUserServiceHandlerClient(ctx context.Context, mux *runtime.Ser
 		}
 		forward_OtherUserService_Unfollow_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
-	mux.Handle(http.MethodPost, pattern_OtherUserService_DisplayPopularUser_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+	mux.Handle(http.MethodPost, pattern_OtherUserService_SendMessage_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/otheruser.v1.OtherUserService/DisplayPopularUser", runtime.WithHTTPPathPattern("/otherusers/displaypopularuser"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/otheruser.v1.OtherUserService/SendMessage", runtime.WithHTTPPathPattern("/otherusers/sendmessage"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
 		}
-		resp, md, err := request_OtherUserService_DisplayPopularUser_0(annotatedContext, inboundMarshaler, client, req, pathParams)
+		resp, md, err := request_OtherUserService_SendMessage_0(annotatedContext, inboundMarshaler, client, req, pathParams)
 		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
 		if err != nil {
 			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
 			return
 		}
-		forward_OtherUserService_DisplayPopularUser_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+		forward_OtherUserService_SendMessage_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+	})
+	mux.Handle(http.MethodPost, pattern_OtherUserService_CreateMessageMediaUploadUrl_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+		ctx, cancel := context.WithCancel(req.Context())
+		defer cancel()
+		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/otheruser.v1.OtherUserService/CreateMessageMediaUploadUrl", runtime.WithHTTPPathPattern("/otherusers/message/media/upload-url"))
+		if err != nil {
+			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		resp, md, err := request_OtherUserService_CreateMessageMediaUploadUrl_0(annotatedContext, inboundMarshaler, client, req, pathParams)
+		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
+		if err != nil {
+			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
+			return
+		}
+		forward_OtherUserService_CreateMessageMediaUploadUrl_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
 	return nil
 }
 
 var (
-	pattern_OtherUserService_Follow_0             = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"otherusers", "follow"}, ""))
-	pattern_OtherUserService_Unfollow_0           = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"otherusers", "unfollow"}, ""))
-	pattern_OtherUserService_DisplayPopularUser_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"otherusers", "displaypopularuser"}, ""))
+	pattern_OtherUserService_Follow_0                      = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"otherusers", "follow"}, ""))
+	pattern_OtherUserService_Unfollow_0                    = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"otherusers", "unfollow"}, ""))
+	pattern_OtherUserService_SendMessage_0                 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"otherusers", "sendmessage"}, ""))
+	pattern_OtherUserService_CreateMessageMediaUploadUrl_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1, 2, 2, 2, 3}, []string{"otherusers", "message", "media", "upload-url"}, ""))
 )
 
 var (
-	forward_OtherUserService_Follow_0             = runtime.ForwardResponseMessage
-	forward_OtherUserService_Unfollow_0           = runtime.ForwardResponseMessage
-	forward_OtherUserService_DisplayPopularUser_0 = runtime.ForwardResponseMessage
+	forward_OtherUserService_Follow_0                      = runtime.ForwardResponseMessage
+	forward_OtherUserService_Unfollow_0                    = runtime.ForwardResponseMessage
+	forward_OtherUserService_SendMessage_0                 = runtime.ForwardResponseMessage
+	forward_OtherUserService_CreateMessageMediaUploadUrl_0 = runtime.ForwardResponseMessage
 )

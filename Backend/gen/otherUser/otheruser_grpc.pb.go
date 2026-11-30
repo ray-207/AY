@@ -19,9 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	OtherUserService_Follow_FullMethodName             = "/otheruser.v1.OtherUserService/Follow"
-	OtherUserService_Unfollow_FullMethodName           = "/otheruser.v1.OtherUserService/Unfollow"
-	OtherUserService_DisplayPopularUser_FullMethodName = "/otheruser.v1.OtherUserService/DisplayPopularUser"
+	OtherUserService_Follow_FullMethodName                      = "/otheruser.v1.OtherUserService/Follow"
+	OtherUserService_Unfollow_FullMethodName                    = "/otheruser.v1.OtherUserService/Unfollow"
+	OtherUserService_SendMessage_FullMethodName                 = "/otheruser.v1.OtherUserService/SendMessage"
+	OtherUserService_CreateMessageMediaUploadUrl_FullMethodName = "/otheruser.v1.OtherUserService/CreateMessageMediaUploadUrl"
 )
 
 // OtherUserServiceClient is the client API for OtherUserService service.
@@ -30,7 +31,8 @@ const (
 type OtherUserServiceClient interface {
 	Follow(ctx context.Context, in *FollowRequest, opts ...grpc.CallOption) (*FollowResponse, error)
 	Unfollow(ctx context.Context, in *UnfollowRequest, opts ...grpc.CallOption) (*UnfollowResponse, error)
-	DisplayPopularUser(ctx context.Context, in *DisplayPopularUserRequest, opts ...grpc.CallOption) (*DisplayPopularUserResponse, error)
+	SendMessage(ctx context.Context, in *SendMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	CreateMessageMediaUploadUrl(ctx context.Context, in *CreateMessageMediaUploadUrlRequest, opts ...grpc.CallOption) (*CreateMessageMediaUploadUrlResponse, error)
 }
 
 type otherUserServiceClient struct {
@@ -61,10 +63,20 @@ func (c *otherUserServiceClient) Unfollow(ctx context.Context, in *UnfollowReque
 	return out, nil
 }
 
-func (c *otherUserServiceClient) DisplayPopularUser(ctx context.Context, in *DisplayPopularUserRequest, opts ...grpc.CallOption) (*DisplayPopularUserResponse, error) {
+func (c *otherUserServiceClient) SendMessage(ctx context.Context, in *SendMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DisplayPopularUserResponse)
-	err := c.cc.Invoke(ctx, OtherUserService_DisplayPopularUser_FullMethodName, in, out, cOpts...)
+	out := new(SendMessageResponse)
+	err := c.cc.Invoke(ctx, OtherUserService_SendMessage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *otherUserServiceClient) CreateMessageMediaUploadUrl(ctx context.Context, in *CreateMessageMediaUploadUrlRequest, opts ...grpc.CallOption) (*CreateMessageMediaUploadUrlResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateMessageMediaUploadUrlResponse)
+	err := c.cc.Invoke(ctx, OtherUserService_CreateMessageMediaUploadUrl_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -77,7 +89,8 @@ func (c *otherUserServiceClient) DisplayPopularUser(ctx context.Context, in *Dis
 type OtherUserServiceServer interface {
 	Follow(context.Context, *FollowRequest) (*FollowResponse, error)
 	Unfollow(context.Context, *UnfollowRequest) (*UnfollowResponse, error)
-	DisplayPopularUser(context.Context, *DisplayPopularUserRequest) (*DisplayPopularUserResponse, error)
+	SendMessage(context.Context, *SendMessageRequest) (*SendMessageResponse, error)
+	CreateMessageMediaUploadUrl(context.Context, *CreateMessageMediaUploadUrlRequest) (*CreateMessageMediaUploadUrlResponse, error)
 	mustEmbedUnimplementedOtherUserServiceServer()
 }
 
@@ -94,8 +107,11 @@ func (UnimplementedOtherUserServiceServer) Follow(context.Context, *FollowReques
 func (UnimplementedOtherUserServiceServer) Unfollow(context.Context, *UnfollowRequest) (*UnfollowResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Unfollow not implemented")
 }
-func (UnimplementedOtherUserServiceServer) DisplayPopularUser(context.Context, *DisplayPopularUserRequest) (*DisplayPopularUserResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisplayPopularUser not implemented")
+func (UnimplementedOtherUserServiceServer) SendMessage(context.Context, *SendMessageRequest) (*SendMessageResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SendMessage not implemented")
+}
+func (UnimplementedOtherUserServiceServer) CreateMessageMediaUploadUrl(context.Context, *CreateMessageMediaUploadUrlRequest) (*CreateMessageMediaUploadUrlResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateMessageMediaUploadUrl not implemented")
 }
 func (UnimplementedOtherUserServiceServer) mustEmbedUnimplementedOtherUserServiceServer() {}
 func (UnimplementedOtherUserServiceServer) testEmbeddedByValue()                          {}
@@ -154,20 +170,38 @@ func _OtherUserService_Unfollow_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
-func _OtherUserService_DisplayPopularUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DisplayPopularUserRequest)
+func _OtherUserService_SendMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendMessageRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(OtherUserServiceServer).DisplayPopularUser(ctx, in)
+		return srv.(OtherUserServiceServer).SendMessage(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: OtherUserService_DisplayPopularUser_FullMethodName,
+		FullMethod: OtherUserService_SendMessage_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(OtherUserServiceServer).DisplayPopularUser(ctx, req.(*DisplayPopularUserRequest))
+		return srv.(OtherUserServiceServer).SendMessage(ctx, req.(*SendMessageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OtherUserService_CreateMessageMediaUploadUrl_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateMessageMediaUploadUrlRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OtherUserServiceServer).CreateMessageMediaUploadUrl(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OtherUserService_CreateMessageMediaUploadUrl_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OtherUserServiceServer).CreateMessageMediaUploadUrl(ctx, req.(*CreateMessageMediaUploadUrlRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -188,8 +222,12 @@ var OtherUserService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _OtherUserService_Unfollow_Handler,
 		},
 		{
-			MethodName: "DisplayPopularUser",
-			Handler:    _OtherUserService_DisplayPopularUser_Handler,
+			MethodName: "SendMessage",
+			Handler:    _OtherUserService_SendMessage_Handler,
+		},
+		{
+			MethodName: "CreateMessageMediaUploadUrl",
+			Handler:    _OtherUserService_CreateMessageMediaUploadUrl_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -1,56 +1,49 @@
 syntax = "proto3";
-
 package otheruser.v1;
-
 import "google/api/annotations.proto";
-
 option go_package = "AyBackend/gen/otheruser/v1;otheruserv1";
 
 service OtherUserService {
-    rpc Follow(FollowRequest) returns (FollowResponse) {
-        option (google.api.http) = {
-            post: "/otherusers/follow"
-            body: "*"
-        };
-    }
-    rpc Unfollow(UnfollowRequest) returns (UnfollowResponse){
-        option (google.api.http) = {
-            post: "/otherusers/unfollow"
-            body: "*"
-        };
-    }
-    rpc DisplayPopularUser(DisplayPopularUserRequest) returns (DisplayPopularUserResponse){
-        option (google.api.http) = {
-            post: "/otherusers/displaypopularuser"
-            body: "*"
-        };
-    }
+  rpc Follow(FollowRequest) returns (FollowResponse) {
+    option (google.api.http) = { post: "/otherusers/follow" body: "*" };
+  }
+  rpc Unfollow(UnfollowRequest) returns (UnfollowResponse) {
+    option (google.api.http) = { post: "/otherusers/unfollow" body: "*" };
+  }
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse) {
+    option (google.api.http) = { post: "/otherusers/sendmessage" body: "*" };
+  }
+  rpc CreateMessageMediaUploadUrl(CreateMessageMediaUploadUrlRequest) returns (CreateMessageMediaUploadUrlResponse) {
+    option (google.api.http) = { post: "/otherusers/message/media/upload-url" body: "*" };
+  }
+}
+message FollowRequest   { int64 followed_user_id = 1; }
+message FollowResponse  { bool following = 1; int64 follower_count = 2; }
+
+message UnfollowRequest  { int64 unfollowed_user_id = 1; }
+message UnfollowResponse { bool following = 1; int64 follower_count = 2; }
+
+message MessageMedia {
+  string media_link    = 1;
+  int32  media_type    = 2;
+  int32  display_order = 3;
+  string media_message = 4;
 }
 
-message FollowRequest {
-    string followed_user_id = 1;
+message SendMessageRequest {
+  int64  receiver_user_id = 1;
+  string message_content  = 2;
+  repeated MessageMedia media = 3;
+}
+message SendMessageResponse {
+  int64  message_id      = 1;
+  int64  created_at_unix = 2;
 }
 
-message FollowResponse {
-    bool success = 1;
+message CreateMessageMediaUploadUrlRequest {
+  string mime_type = 1;
 }
-
-message UnfollowRequest{
-    string unfollowed_user_id = 1;
-}
-
-message UnfollowResponse {
-    bool success = 1;
-}
-
-message DisplayPopularUserRequest {}
-
-message DisplayPopularUserResponse {
-    repeated PopularUser users = 1;
-}
-
-message PopularUser {
-    string user_id = 1;
-    string username = 2;
-    int64 follower_count = 3;
+message CreateMessageMediaUploadUrlResponse {
+  string upload_url   = 1;
+  string storage_path = 2;
 }

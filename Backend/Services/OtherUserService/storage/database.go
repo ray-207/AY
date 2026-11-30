@@ -1,4 +1,4 @@
-package main
+package storage
 
 import (
 	"context"
@@ -10,7 +10,7 @@ import (
 	_ "github.com/jackc/pgx/v5/stdlib"
 )
 
-func connectToDB()(*sql.DB, error){
+func ConnectToDB()(*sql.DB, error){
 	ConnectionString := os.Getenv("OTHER_USER_DATABASE_URL")
 
 	if(ConnectionString == ""){
