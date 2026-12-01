@@ -345,7 +345,7 @@ func (x *SendMessageRequest) GetMedia() []*MessageMedia {
 type SendMessageResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	MessageId     int64                  `protobuf:"varint,1,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
-	CreatedAtUnix int64                  `protobuf:"varint,2,opt,name=created_at_unix,json=createdAtUnix,proto3" json:"created_at_unix,omitempty"`
+	MessageTime   string                 `protobuf:"bytes,2,opt,name=message_time,json=messageTime,proto3" json:"message_time,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -387,11 +387,11 @@ func (x *SendMessageResponse) GetMessageId() int64 {
 	return 0
 }
 
-func (x *SendMessageResponse) GetCreatedAtUnix() int64 {
+func (x *SendMessageResponse) GetMessageTime() string {
 	if x != nil {
-		return x.CreatedAtUnix
+		return x.MessageTime
 	}
-	return 0
+	return ""
 }
 
 type CreateMessageMediaUploadUrlRequest struct {
@@ -490,6 +490,274 @@ func (x *CreateMessageMediaUploadUrlResponse) GetStoragePath() string {
 	return ""
 }
 
+type UserProfile struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	UserId         int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	FirstName      string                 `protobuf:"bytes,2,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
+	LastName       string                 `protobuf:"bytes,3,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
+	Username       string                 `protobuf:"bytes,4,opt,name=username,proto3" json:"username,omitempty"`
+	FollowerCount  int64                  `protobuf:"varint,5,opt,name=follower_count,json=followerCount,proto3" json:"follower_count,omitempty"`
+	FollowingCount int64                  `protobuf:"varint,6,opt,name=following_count,json=followingCount,proto3" json:"following_count,omitempty"`
+	IsFollowing    bool                   `protobuf:"varint,7,opt,name=is_following,json=isFollowing,proto3" json:"is_following,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *UserProfile) Reset() {
+	*x = UserProfile{}
+	mi := &file_otherUser_otheruser_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserProfile) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserProfile) ProtoMessage() {}
+
+func (x *UserProfile) ProtoReflect() protoreflect.Message {
+	mi := &file_otherUser_otheruser_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserProfile.ProtoReflect.Descriptor instead.
+func (*UserProfile) Descriptor() ([]byte, []int) {
+	return file_otherUser_otheruser_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *UserProfile) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *UserProfile) GetFirstName() string {
+	if x != nil {
+		return x.FirstName
+	}
+	return ""
+}
+
+func (x *UserProfile) GetLastName() string {
+	if x != nil {
+		return x.LastName
+	}
+	return ""
+}
+
+func (x *UserProfile) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *UserProfile) GetFollowerCount() int64 {
+	if x != nil {
+		return x.FollowerCount
+	}
+	return 0
+}
+
+func (x *UserProfile) GetFollowingCount() int64 {
+	if x != nil {
+		return x.FollowingCount
+	}
+	return 0
+}
+
+func (x *UserProfile) GetIsFollowing() bool {
+	if x != nil {
+		return x.IsFollowing
+	}
+	return false
+}
+
+type GetPopularUsersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Limit         int32                  `protobuf:"varint,1,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPopularUsersRequest) Reset() {
+	*x = GetPopularUsersRequest{}
+	mi := &file_otherUser_otheruser_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPopularUsersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPopularUsersRequest) ProtoMessage() {}
+
+func (x *GetPopularUsersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_otherUser_otheruser_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPopularUsersRequest.ProtoReflect.Descriptor instead.
+func (*GetPopularUsersRequest) Descriptor() ([]byte, []int) {
+	return file_otherUser_otheruser_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *GetPopularUsersRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type GetPopularUsersResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Users         []*UserProfile         `protobuf:"bytes,1,rep,name=users,proto3" json:"users,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPopularUsersResponse) Reset() {
+	*x = GetPopularUsersResponse{}
+	mi := &file_otherUser_otheruser_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPopularUsersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPopularUsersResponse) ProtoMessage() {}
+
+func (x *GetPopularUsersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_otherUser_otheruser_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPopularUsersResponse.ProtoReflect.Descriptor instead.
+func (*GetPopularUsersResponse) Descriptor() ([]byte, []int) {
+	return file_otherUser_otheruser_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *GetPopularUsersResponse) GetUsers() []*UserProfile {
+	if x != nil {
+		return x.Users
+	}
+	return nil
+}
+
+type GetUserProfileRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUserProfileRequest) Reset() {
+	*x = GetUserProfileRequest{}
+	mi := &file_otherUser_otheruser_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUserProfileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUserProfileRequest) ProtoMessage() {}
+
+func (x *GetUserProfileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_otherUser_otheruser_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUserProfileRequest.ProtoReflect.Descriptor instead.
+func (*GetUserProfileRequest) Descriptor() ([]byte, []int) {
+	return file_otherUser_otheruser_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *GetUserProfileRequest) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+type GetUserProfileResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	User          *UserProfile           `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetUserProfileResponse) Reset() {
+	*x = GetUserProfileResponse{}
+	mi := &file_otherUser_otheruser_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetUserProfileResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetUserProfileResponse) ProtoMessage() {}
+
+func (x *GetUserProfileResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_otherUser_otheruser_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetUserProfileResponse.ProtoReflect.Descriptor instead.
+func (*GetUserProfileResponse) Descriptor() ([]byte, []int) {
+	return file_otherUser_otheruser_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *GetUserProfileResponse) GetUser() *UserProfile {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
 var File_otherUser_otheruser_proto protoreflect.FileDescriptor
 
 const file_otherUser_otheruser_proto_rawDesc = "" +
@@ -515,22 +783,41 @@ const file_otherUser_otheruser_proto_rawDesc = "" +
 	"\x12SendMessageRequest\x12(\n" +
 	"\x10receiver_user_id\x18\x01 \x01(\x03R\x0ereceiverUserId\x12'\n" +
 	"\x0fmessage_content\x18\x02 \x01(\tR\x0emessageContent\x120\n" +
-	"\x05media\x18\x03 \x03(\v2\x1a.otheruser.v1.MessageMediaR\x05media\"\\\n" +
+	"\x05media\x18\x03 \x03(\v2\x1a.otheruser.v1.MessageMediaR\x05media\"W\n" +
 	"\x13SendMessageResponse\x12\x1d\n" +
 	"\n" +
-	"message_id\x18\x01 \x01(\x03R\tmessageId\x12&\n" +
-	"\x0fcreated_at_unix\x18\x02 \x01(\x03R\rcreatedAtUnix\"A\n" +
+	"message_id\x18\x01 \x01(\x03R\tmessageId\x12!\n" +
+	"\fmessage_time\x18\x02 \x01(\tR\vmessageTime\"A\n" +
 	"\"CreateMessageMediaUploadUrlRequest\x12\x1b\n" +
 	"\tmime_type\x18\x01 \x01(\tR\bmimeType\"g\n" +
 	"#CreateMessageMediaUploadUrlResponse\x12\x1d\n" +
 	"\n" +
 	"upload_url\x18\x01 \x01(\tR\tuploadUrl\x12!\n" +
-	"\fstorage_path\x18\x02 \x01(\tR\vstoragePath2\x90\x04\n" +
+	"\fstorage_path\x18\x02 \x01(\tR\vstoragePath\"\xf1\x01\n" +
+	"\vUserProfile\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x1d\n" +
+	"\n" +
+	"first_name\x18\x02 \x01(\tR\tfirstName\x12\x1b\n" +
+	"\tlast_name\x18\x03 \x01(\tR\blastName\x12\x1a\n" +
+	"\busername\x18\x04 \x01(\tR\busername\x12%\n" +
+	"\x0efollower_count\x18\x05 \x01(\x03R\rfollowerCount\x12'\n" +
+	"\x0ffollowing_count\x18\x06 \x01(\x03R\x0efollowingCount\x12!\n" +
+	"\fis_following\x18\a \x01(\bR\visFollowing\".\n" +
+	"\x16GetPopularUsersRequest\x12\x14\n" +
+	"\x05limit\x18\x01 \x01(\x05R\x05limit\"J\n" +
+	"\x17GetPopularUsersResponse\x12/\n" +
+	"\x05users\x18\x01 \x03(\v2\x19.otheruser.v1.UserProfileR\x05users\"0\n" +
+	"\x15GetUserProfileRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\x03R\x06userId\"G\n" +
+	"\x16GetUserProfileResponse\x12-\n" +
+	"\x04user\x18\x01 \x01(\v2\x19.otheruser.v1.UserProfileR\x04user2\x92\x06\n" +
 	"\x10OtherUserService\x12b\n" +
 	"\x06Follow\x12\x1b.otheruser.v1.FollowRequest\x1a\x1c.otheruser.v1.FollowResponse\"\x1d\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/otherusers/follow\x12j\n" +
 	"\bUnfollow\x12\x1d.otheruser.v1.UnfollowRequest\x1a\x1e.otheruser.v1.UnfollowResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/otherusers/unfollow\x12v\n" +
 	"\vSendMessage\x12 .otheruser.v1.SendMessageRequest\x1a!.otheruser.v1.SendMessageResponse\"\"\x82\xd3\xe4\x93\x02\x1c:\x01*\"\x17/otherusers/sendmessage\x12\xb3\x01\n" +
-	"\x1bCreateMessageMediaUploadUrl\x120.otheruser.v1.CreateMessageMediaUploadUrlRequest\x1a1.otheruser.v1.CreateMessageMediaUploadUrlResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/otherusers/message/media/upload-urlB(Z&AyBackend/gen/otheruser/v1;otheruserv1b\x06proto3"
+	"\x1bCreateMessageMediaUploadUrl\x120.otheruser.v1.CreateMessageMediaUploadUrlRequest\x1a1.otheruser.v1.CreateMessageMediaUploadUrlResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/otherusers/message/media/upload-url\x12{\n" +
+	"\x0fGetPopularUsers\x12$.otheruser.v1.GetPopularUsersRequest\x1a%.otheruser.v1.GetPopularUsersResponse\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/otherusers/popular\x12\x82\x01\n" +
+	"\x0eGetUserProfile\x12#.otheruser.v1.GetUserProfileRequest\x1a$.otheruser.v1.GetUserProfileResponse\"%\x82\xd3\xe4\x93\x02\x1f\x12\x1d/otherusers/profile/{user_id}B(Z&AyBackend/gen/otheruser/v1;otheruserv1b\x06proto3"
 
 var (
 	file_otherUser_otheruser_proto_rawDescOnce sync.Once
@@ -544,7 +831,7 @@ func file_otherUser_otheruser_proto_rawDescGZIP() []byte {
 	return file_otherUser_otheruser_proto_rawDescData
 }
 
-var file_otherUser_otheruser_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_otherUser_otheruser_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_otherUser_otheruser_proto_goTypes = []any{
 	(*FollowRequest)(nil),                       // 0: otheruser.v1.FollowRequest
 	(*FollowResponse)(nil),                      // 1: otheruser.v1.FollowResponse
@@ -555,22 +842,33 @@ var file_otherUser_otheruser_proto_goTypes = []any{
 	(*SendMessageResponse)(nil),                 // 6: otheruser.v1.SendMessageResponse
 	(*CreateMessageMediaUploadUrlRequest)(nil),  // 7: otheruser.v1.CreateMessageMediaUploadUrlRequest
 	(*CreateMessageMediaUploadUrlResponse)(nil), // 8: otheruser.v1.CreateMessageMediaUploadUrlResponse
+	(*UserProfile)(nil),                         // 9: otheruser.v1.UserProfile
+	(*GetPopularUsersRequest)(nil),              // 10: otheruser.v1.GetPopularUsersRequest
+	(*GetPopularUsersResponse)(nil),             // 11: otheruser.v1.GetPopularUsersResponse
+	(*GetUserProfileRequest)(nil),               // 12: otheruser.v1.GetUserProfileRequest
+	(*GetUserProfileResponse)(nil),              // 13: otheruser.v1.GetUserProfileResponse
 }
 var file_otherUser_otheruser_proto_depIdxs = []int32{
-	4, // 0: otheruser.v1.SendMessageRequest.media:type_name -> otheruser.v1.MessageMedia
-	0, // 1: otheruser.v1.OtherUserService.Follow:input_type -> otheruser.v1.FollowRequest
-	2, // 2: otheruser.v1.OtherUserService.Unfollow:input_type -> otheruser.v1.UnfollowRequest
-	5, // 3: otheruser.v1.OtherUserService.SendMessage:input_type -> otheruser.v1.SendMessageRequest
-	7, // 4: otheruser.v1.OtherUserService.CreateMessageMediaUploadUrl:input_type -> otheruser.v1.CreateMessageMediaUploadUrlRequest
-	1, // 5: otheruser.v1.OtherUserService.Follow:output_type -> otheruser.v1.FollowResponse
-	3, // 6: otheruser.v1.OtherUserService.Unfollow:output_type -> otheruser.v1.UnfollowResponse
-	6, // 7: otheruser.v1.OtherUserService.SendMessage:output_type -> otheruser.v1.SendMessageResponse
-	8, // 8: otheruser.v1.OtherUserService.CreateMessageMediaUploadUrl:output_type -> otheruser.v1.CreateMessageMediaUploadUrlResponse
-	5, // [5:9] is the sub-list for method output_type
-	1, // [1:5] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	4,  // 0: otheruser.v1.SendMessageRequest.media:type_name -> otheruser.v1.MessageMedia
+	9,  // 1: otheruser.v1.GetPopularUsersResponse.users:type_name -> otheruser.v1.UserProfile
+	9,  // 2: otheruser.v1.GetUserProfileResponse.user:type_name -> otheruser.v1.UserProfile
+	0,  // 3: otheruser.v1.OtherUserService.Follow:input_type -> otheruser.v1.FollowRequest
+	2,  // 4: otheruser.v1.OtherUserService.Unfollow:input_type -> otheruser.v1.UnfollowRequest
+	5,  // 5: otheruser.v1.OtherUserService.SendMessage:input_type -> otheruser.v1.SendMessageRequest
+	7,  // 6: otheruser.v1.OtherUserService.CreateMessageMediaUploadUrl:input_type -> otheruser.v1.CreateMessageMediaUploadUrlRequest
+	10, // 7: otheruser.v1.OtherUserService.GetPopularUsers:input_type -> otheruser.v1.GetPopularUsersRequest
+	12, // 8: otheruser.v1.OtherUserService.GetUserProfile:input_type -> otheruser.v1.GetUserProfileRequest
+	1,  // 9: otheruser.v1.OtherUserService.Follow:output_type -> otheruser.v1.FollowResponse
+	3,  // 10: otheruser.v1.OtherUserService.Unfollow:output_type -> otheruser.v1.UnfollowResponse
+	6,  // 11: otheruser.v1.OtherUserService.SendMessage:output_type -> otheruser.v1.SendMessageResponse
+	8,  // 12: otheruser.v1.OtherUserService.CreateMessageMediaUploadUrl:output_type -> otheruser.v1.CreateMessageMediaUploadUrlResponse
+	11, // 13: otheruser.v1.OtherUserService.GetPopularUsers:output_type -> otheruser.v1.GetPopularUsersResponse
+	13, // 14: otheruser.v1.OtherUserService.GetUserProfile:output_type -> otheruser.v1.GetUserProfileResponse
+	9,  // [9:15] is the sub-list for method output_type
+	3,  // [3:9] is the sub-list for method input_type
+	3,  // [3:3] is the sub-list for extension type_name
+	3,  // [3:3] is the sub-list for extension extendee
+	0,  // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_otherUser_otheruser_proto_init() }
@@ -584,7 +882,7 @@ func file_otherUser_otheruser_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_otherUser_otheruser_proto_rawDesc), len(file_otherUser_otheruser_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   9,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

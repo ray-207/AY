@@ -22,6 +22,9 @@ service UserService{
     rpc GetUserInformation (GetUserInformationRequest) returns (GetUserInformationResponse){
         option (google.api.http) = { post: "/users/getuserinformation" body: "*" };
     }
+    rpc FindUsersFromSubstring (FindUsersFromSubstringRequest) returns (FindUsersFromSubstringResponse){
+        option (google.api.http) = { get: "/users/search" };
+    }
 }
 
 message RegisterRequest {
@@ -75,4 +78,19 @@ message GetUserInformationResponse{
     string last_name = 2;
     string username = 3;
     string email = 4;
+}
+
+message UserSummary{
+    int64 user_id = 1;
+    string first_name = 2;
+    string last_name = 3;
+    string username = 4;
+}
+
+message FindUsersFromSubstringRequest{
+    string substring = 1;
+}
+
+message FindUsersFromSubstringResponse{
+    repeated UserSummary users = 1;
 }

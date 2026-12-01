@@ -23,6 +23,8 @@ const (
 	OtherUserService_Unfollow_FullMethodName                    = "/otheruser.v1.OtherUserService/Unfollow"
 	OtherUserService_SendMessage_FullMethodName                 = "/otheruser.v1.OtherUserService/SendMessage"
 	OtherUserService_CreateMessageMediaUploadUrl_FullMethodName = "/otheruser.v1.OtherUserService/CreateMessageMediaUploadUrl"
+	OtherUserService_GetPopularUsers_FullMethodName             = "/otheruser.v1.OtherUserService/GetPopularUsers"
+	OtherUserService_GetUserProfile_FullMethodName              = "/otheruser.v1.OtherUserService/GetUserProfile"
 )
 
 // OtherUserServiceClient is the client API for OtherUserService service.
@@ -33,6 +35,8 @@ type OtherUserServiceClient interface {
 	Unfollow(ctx context.Context, in *UnfollowRequest, opts ...grpc.CallOption) (*UnfollowResponse, error)
 	SendMessage(ctx context.Context, in *SendMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
 	CreateMessageMediaUploadUrl(ctx context.Context, in *CreateMessageMediaUploadUrlRequest, opts ...grpc.CallOption) (*CreateMessageMediaUploadUrlResponse, error)
+	GetPopularUsers(ctx context.Context, in *GetPopularUsersRequest, opts ...grpc.CallOption) (*GetPopularUsersResponse, error)
+	GetUserProfile(ctx context.Context, in *GetUserProfileRequest, opts ...grpc.CallOption) (*GetUserProfileResponse, error)
 }
 
 type otherUserServiceClient struct {
@@ -83,6 +87,26 @@ func (c *otherUserServiceClient) CreateMessageMediaUploadUrl(ctx context.Context
 	return out, nil
 }
 
+func (c *otherUserServiceClient) GetPopularUsers(ctx context.Context, in *GetPopularUsersRequest, opts ...grpc.CallOption) (*GetPopularUsersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetPopularUsersResponse)
+	err := c.cc.Invoke(ctx, OtherUserService_GetPopularUsers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *otherUserServiceClient) GetUserProfile(ctx context.Context, in *GetUserProfileRequest, opts ...grpc.CallOption) (*GetUserProfileResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserProfileResponse)
+	err := c.cc.Invoke(ctx, OtherUserService_GetUserProfile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // OtherUserServiceServer is the server API for OtherUserService service.
 // All implementations must embed UnimplementedOtherUserServiceServer
 // for forward compatibility.
@@ -91,6 +115,8 @@ type OtherUserServiceServer interface {
 	Unfollow(context.Context, *UnfollowRequest) (*UnfollowResponse, error)
 	SendMessage(context.Context, *SendMessageRequest) (*SendMessageResponse, error)
 	CreateMessageMediaUploadUrl(context.Context, *CreateMessageMediaUploadUrlRequest) (*CreateMessageMediaUploadUrlResponse, error)
+	GetPopularUsers(context.Context, *GetPopularUsersRequest) (*GetPopularUsersResponse, error)
+	GetUserProfile(context.Context, *GetUserProfileRequest) (*GetUserProfileResponse, error)
 	mustEmbedUnimplementedOtherUserServiceServer()
 }
 
@@ -112,6 +138,12 @@ func (UnimplementedOtherUserServiceServer) SendMessage(context.Context, *SendMes
 }
 func (UnimplementedOtherUserServiceServer) CreateMessageMediaUploadUrl(context.Context, *CreateMessageMediaUploadUrlRequest) (*CreateMessageMediaUploadUrlResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateMessageMediaUploadUrl not implemented")
+}
+func (UnimplementedOtherUserServiceServer) GetPopularUsers(context.Context, *GetPopularUsersRequest) (*GetPopularUsersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPopularUsers not implemented")
+}
+func (UnimplementedOtherUserServiceServer) GetUserProfile(context.Context, *GetUserProfileRequest) (*GetUserProfileResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetUserProfile not implemented")
 }
 func (UnimplementedOtherUserServiceServer) mustEmbedUnimplementedOtherUserServiceServer() {}
 func (UnimplementedOtherUserServiceServer) testEmbeddedByValue()                          {}
@@ -206,6 +238,42 @@ func _OtherUserService_CreateMessageMediaUploadUrl_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _OtherUserService_GetPopularUsers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPopularUsersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OtherUserServiceServer).GetPopularUsers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OtherUserService_GetPopularUsers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OtherUserServiceServer).GetPopularUsers(ctx, req.(*GetPopularUsersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OtherUserService_GetUserProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserProfileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OtherUserServiceServer).GetUserProfile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OtherUserService_GetUserProfile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OtherUserServiceServer).GetUserProfile(ctx, req.(*GetUserProfileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // OtherUserService_ServiceDesc is the grpc.ServiceDesc for OtherUserService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -228,6 +296,14 @@ var OtherUserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateMessageMediaUploadUrl",
 			Handler:    _OtherUserService_CreateMessageMediaUploadUrl_Handler,
+		},
+		{
+			MethodName: "GetPopularUsers",
+			Handler:    _OtherUserService_GetPopularUsers_Handler,
+		},
+		{
+			MethodName: "GetUserProfile",
+			Handler:    _OtherUserService_GetUserProfile_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

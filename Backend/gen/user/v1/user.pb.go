@@ -606,6 +606,162 @@ func (x *GetUserInformationResponse) GetEmail() string {
 	return ""
 }
 
+type UserSummary struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	FirstName     string                 `protobuf:"bytes,2,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
+	LastName      string                 `protobuf:"bytes,3,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
+	Username      string                 `protobuf:"bytes,4,opt,name=username,proto3" json:"username,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserSummary) Reset() {
+	*x = UserSummary{}
+	mi := &file_user_v1_user_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserSummary) ProtoMessage() {}
+
+func (x *UserSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_user_v1_user_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserSummary.ProtoReflect.Descriptor instead.
+func (*UserSummary) Descriptor() ([]byte, []int) {
+	return file_user_v1_user_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *UserSummary) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *UserSummary) GetFirstName() string {
+	if x != nil {
+		return x.FirstName
+	}
+	return ""
+}
+
+func (x *UserSummary) GetLastName() string {
+	if x != nil {
+		return x.LastName
+	}
+	return ""
+}
+
+func (x *UserSummary) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+type FindUsersFromSubstringRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Substring     string                 `protobuf:"bytes,1,opt,name=substring,proto3" json:"substring,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FindUsersFromSubstringRequest) Reset() {
+	*x = FindUsersFromSubstringRequest{}
+	mi := &file_user_v1_user_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FindUsersFromSubstringRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FindUsersFromSubstringRequest) ProtoMessage() {}
+
+func (x *FindUsersFromSubstringRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_user_v1_user_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FindUsersFromSubstringRequest.ProtoReflect.Descriptor instead.
+func (*FindUsersFromSubstringRequest) Descriptor() ([]byte, []int) {
+	return file_user_v1_user_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *FindUsersFromSubstringRequest) GetSubstring() string {
+	if x != nil {
+		return x.Substring
+	}
+	return ""
+}
+
+type FindUsersFromSubstringResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Users         []*UserSummary         `protobuf:"bytes,1,rep,name=users,proto3" json:"users,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FindUsersFromSubstringResponse) Reset() {
+	*x = FindUsersFromSubstringResponse{}
+	mi := &file_user_v1_user_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FindUsersFromSubstringResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FindUsersFromSubstringResponse) ProtoMessage() {}
+
+func (x *FindUsersFromSubstringResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_user_v1_user_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FindUsersFromSubstringResponse.ProtoReflect.Descriptor instead.
+func (*FindUsersFromSubstringResponse) Descriptor() ([]byte, []int) {
+	return file_user_v1_user_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *FindUsersFromSubstringResponse) GetUsers() []*UserSummary {
+	if x != nil {
+		return x.Users
+	}
+	return nil
+}
+
 var File_user_v1_user_proto protoreflect.FileDescriptor
 
 const file_user_v1_user_proto_rawDesc = "" +
@@ -653,13 +809,24 @@ const file_user_v1_user_proto_rawDesc = "" +
 	"first_name\x18\x01 \x01(\tR\tfirstName\x12\x1b\n" +
 	"\tlast_name\x18\x02 \x01(\tR\blastName\x12\x1a\n" +
 	"\busername\x18\x03 \x01(\tR\busername\x12\x14\n" +
-	"\x05email\x18\x04 \x01(\tR\x05email2\xef\x03\n" +
+	"\x05email\x18\x04 \x01(\tR\x05email\"~\n" +
+	"\vUserSummary\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x1d\n" +
+	"\n" +
+	"first_name\x18\x02 \x01(\tR\tfirstName\x12\x1b\n" +
+	"\tlast_name\x18\x03 \x01(\tR\blastName\x12\x1a\n" +
+	"\busername\x18\x04 \x01(\tR\busername\"=\n" +
+	"\x1dFindUsersFromSubstringRequest\x12\x1c\n" +
+	"\tsubstring\x18\x01 \x01(\tR\tsubstring\"L\n" +
+	"\x1eFindUsersFromSubstringResponse\x12*\n" +
+	"\x05users\x18\x01 \x03(\v2\x14.user.v1.UserSummaryR\x05users2\xf2\x04\n" +
 	"\vUserService\x12[\n" +
 	"\bRegister\x12\x18.user.v1.RegisterRequest\x1a\x19.user.v1.RegisterResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/users/register\x12O\n" +
 	"\x05Login\x12\x15.user.v1.LoginRequest\x1a\x16.user.v1.LoginResponse\"\x17\x82\xd3\xe4\x93\x02\x11:\x01*\"\f/users/login\x12W\n" +
 	"\aRefresh\x12\x17.user.v1.RefreshRequest\x1a\x18.user.v1.RefreshResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/users/refresh\x12S\n" +
 	"\x06Logout\x12\x16.user.v1.LogoutRequest\x1a\x17.user.v1.LogoutResponse\"\x18\x82\xd3\xe4\x93\x02\x12:\x01*\"\r/users/logout\x12\x83\x01\n" +
-	"\x12GetUserInformation\x12\".user.v1.GetUserInformationRequest\x1a#.user.v1.GetUserInformationResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/users/getuserinformationB\x1eZ\x1cAyBackend/gen/user/v1;userv1b\x06proto3"
+	"\x12GetUserInformation\x12\".user.v1.GetUserInformationRequest\x1a#.user.v1.GetUserInformationResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/users/getuserinformation\x12\x80\x01\n" +
+	"\x16FindUsersFromSubstring\x12&.user.v1.FindUsersFromSubstringRequest\x1a'.user.v1.FindUsersFromSubstringResponse\"\x15\x82\xd3\xe4\x93\x02\x0f\x12\r/users/searchB\x1eZ\x1cAyBackend/gen/user/v1;userv1b\x06proto3"
 
 var (
 	file_user_v1_user_proto_rawDescOnce sync.Once
@@ -673,35 +840,41 @@ func file_user_v1_user_proto_rawDescGZIP() []byte {
 	return file_user_v1_user_proto_rawDescData
 }
 
-var file_user_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_user_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_user_v1_user_proto_goTypes = []any{
-	(*RegisterRequest)(nil),            // 0: user.v1.RegisterRequest
-	(*RegisterResponse)(nil),           // 1: user.v1.RegisterResponse
-	(*LoginRequest)(nil),               // 2: user.v1.LoginRequest
-	(*LoginResponse)(nil),              // 3: user.v1.LoginResponse
-	(*RefreshRequest)(nil),             // 4: user.v1.RefreshRequest
-	(*RefreshResponse)(nil),            // 5: user.v1.RefreshResponse
-	(*LogoutRequest)(nil),              // 6: user.v1.LogoutRequest
-	(*LogoutResponse)(nil),             // 7: user.v1.LogoutResponse
-	(*GetUserInformationRequest)(nil),  // 8: user.v1.GetUserInformationRequest
-	(*GetUserInformationResponse)(nil), // 9: user.v1.GetUserInformationResponse
+	(*RegisterRequest)(nil),                // 0: user.v1.RegisterRequest
+	(*RegisterResponse)(nil),               // 1: user.v1.RegisterResponse
+	(*LoginRequest)(nil),                   // 2: user.v1.LoginRequest
+	(*LoginResponse)(nil),                  // 3: user.v1.LoginResponse
+	(*RefreshRequest)(nil),                 // 4: user.v1.RefreshRequest
+	(*RefreshResponse)(nil),                // 5: user.v1.RefreshResponse
+	(*LogoutRequest)(nil),                  // 6: user.v1.LogoutRequest
+	(*LogoutResponse)(nil),                 // 7: user.v1.LogoutResponse
+	(*GetUserInformationRequest)(nil),      // 8: user.v1.GetUserInformationRequest
+	(*GetUserInformationResponse)(nil),     // 9: user.v1.GetUserInformationResponse
+	(*UserSummary)(nil),                    // 10: user.v1.UserSummary
+	(*FindUsersFromSubstringRequest)(nil),  // 11: user.v1.FindUsersFromSubstringRequest
+	(*FindUsersFromSubstringResponse)(nil), // 12: user.v1.FindUsersFromSubstringResponse
 }
 var file_user_v1_user_proto_depIdxs = []int32{
-	0, // 0: user.v1.UserService.Register:input_type -> user.v1.RegisterRequest
-	2, // 1: user.v1.UserService.Login:input_type -> user.v1.LoginRequest
-	4, // 2: user.v1.UserService.Refresh:input_type -> user.v1.RefreshRequest
-	6, // 3: user.v1.UserService.Logout:input_type -> user.v1.LogoutRequest
-	8, // 4: user.v1.UserService.GetUserInformation:input_type -> user.v1.GetUserInformationRequest
-	1, // 5: user.v1.UserService.Register:output_type -> user.v1.RegisterResponse
-	3, // 6: user.v1.UserService.Login:output_type -> user.v1.LoginResponse
-	5, // 7: user.v1.UserService.Refresh:output_type -> user.v1.RefreshResponse
-	7, // 8: user.v1.UserService.Logout:output_type -> user.v1.LogoutResponse
-	9, // 9: user.v1.UserService.GetUserInformation:output_type -> user.v1.GetUserInformationResponse
-	5, // [5:10] is the sub-list for method output_type
-	0, // [0:5] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	10, // 0: user.v1.FindUsersFromSubstringResponse.users:type_name -> user.v1.UserSummary
+	0,  // 1: user.v1.UserService.Register:input_type -> user.v1.RegisterRequest
+	2,  // 2: user.v1.UserService.Login:input_type -> user.v1.LoginRequest
+	4,  // 3: user.v1.UserService.Refresh:input_type -> user.v1.RefreshRequest
+	6,  // 4: user.v1.UserService.Logout:input_type -> user.v1.LogoutRequest
+	8,  // 5: user.v1.UserService.GetUserInformation:input_type -> user.v1.GetUserInformationRequest
+	11, // 6: user.v1.UserService.FindUsersFromSubstring:input_type -> user.v1.FindUsersFromSubstringRequest
+	1,  // 7: user.v1.UserService.Register:output_type -> user.v1.RegisterResponse
+	3,  // 8: user.v1.UserService.Login:output_type -> user.v1.LoginResponse
+	5,  // 9: user.v1.UserService.Refresh:output_type -> user.v1.RefreshResponse
+	7,  // 10: user.v1.UserService.Logout:output_type -> user.v1.LogoutResponse
+	9,  // 11: user.v1.UserService.GetUserInformation:output_type -> user.v1.GetUserInformationResponse
+	12, // 12: user.v1.UserService.FindUsersFromSubstring:output_type -> user.v1.FindUsersFromSubstringResponse
+	7,  // [7:13] is the sub-list for method output_type
+	1,  // [1:7] is the sub-list for method input_type
+	1,  // [1:1] is the sub-list for extension type_name
+	1,  // [1:1] is the sub-list for extension extendee
+	0,  // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_user_v1_user_proto_init() }
@@ -715,7 +888,7 @@ func file_user_v1_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_user_v1_user_proto_rawDesc), len(file_user_v1_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

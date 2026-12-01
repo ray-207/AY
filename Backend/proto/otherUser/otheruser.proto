@@ -16,6 +16,12 @@ service OtherUserService {
   rpc CreateMessageMediaUploadUrl(CreateMessageMediaUploadUrlRequest) returns (CreateMessageMediaUploadUrlResponse) {
     option (google.api.http) = { post: "/otherusers/message/media/upload-url" body: "*" };
   }
+  rpc GetPopularUsers(GetPopularUsersRequest) returns (GetPopularUsersResponse){
+    option (google.api.http) = { get: "/otherusers/popular" };
+  }
+  rpc GetUserProfile(GetUserProfileRequest) returns(GetUserProfileResponse){
+    option (google.api.http) = { get: "/otherusers/profile/{user_id}" };
+  }
 }
 message FollowRequest   { int64 followed_user_id = 1; }
 message FollowResponse  { bool following = 1; int64 follower_count = 2; }
@@ -37,7 +43,7 @@ message SendMessageRequest {
 }
 message SendMessageResponse {
   int64  message_id      = 1;
-  int64  created_at_unix = 2;
+  string message_time    = 2;
 }
 
 message CreateMessageMediaUploadUrlRequest {
@@ -46,4 +52,28 @@ message CreateMessageMediaUploadUrlRequest {
 message CreateMessageMediaUploadUrlResponse {
   string upload_url   = 1;
   string storage_path = 2;
+}
+
+message UserProfile{
+  int64 user_id     = 1;
+  string first_name = 2;
+  string last_name  = 3;
+  string username   = 4;
+  int64 follower_count  = 5;
+  int64 following_count = 6;
+  bool is_following  = 7;
+}
+
+message GetPopularUsersRequest{
+  int32 limit = 1;
+}
+message GetPopularUsersResponse{
+  repeated UserProfile users = 1;
+}
+
+message GetUserProfileRequest{
+  int64 user_id = 1;
+}
+message GetUserProfileResponse{
+  UserProfile user = 1;
 }

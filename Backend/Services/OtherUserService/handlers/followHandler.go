@@ -11,7 +11,6 @@ import (
 
 func (h *OtherUserHandler) Follow(ctx context.Context, req *otheruserv1.FollowRequest) (*otheruserv1.FollowResponse, error){
 	following, count, err := h.setFollow(ctx, req.GetFollowedUserId(), true)
-
 	if err != nil {
 		return nil, err
 	}
