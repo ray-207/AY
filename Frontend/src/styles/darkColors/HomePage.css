@@ -26,3 +26,17 @@
     color: whitesmoke;
     transition: 0.2s;
 }
+
+.buttonUnderThread{
+    color: whitesmoke;
+    transition: 0.2s;
+}
+
+.buttonUnderThread:hover{
+    color: rgb(0, 130, 205);
+    transition: 0.2s;
+}
+
+.buttonUnderThread.activeButton{
+    color: rgb(24, 149, 222);
+}

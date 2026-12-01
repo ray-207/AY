@@ -1,0 +1,42 @@
+*{
+    background-color: white;
+    color: black;
+    border-color: rgb(158, 157, 157);
+}
+
+.threadUploadDate{
+    color: rgb(158, 157, 157);
+}
+
+.forYouAndFollowingBtn:hover{
+    color: rgb(24, 149, 222);
+    transition: 0.2s;
+}
+
+.postNewThreadButton{
+    background-color: black;
+    border-color: black;
+    color: white;
+    transition: 0.2s;
+}
+
+.postNewThreadButton:hover{
+    background-color: rgb(24, 149, 222);
+    border-color: rgb(24, 149, 222);
+    color: white;
+    transition: 0.2s;
+}
+
+.buttonUnderThread{
+    color: black;
+    transition: 0.2s;
+}
+
+.buttonUnderThread:hover{
+    color: rgb(0, 130, 205);
+    transition: 0.2s;
+}
+
+.buttonUnderThread.activeButton{
+    color: rgb(24, 149, 222);
+}

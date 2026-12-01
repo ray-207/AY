@@ -118,6 +118,12 @@
         return `${Math.floor(months / 12)}y`;
     }
 
+    let activeButtons = $state<Record<string, boolean>>({});
+
+    function toggleButton(key: string){
+        activeButtons[key] = !activeButtons[key];
+    }
+
     let messagePosted = $state("");
     let selectedFiles = $state<File[]>([]);
     let uploadError = $state("");
@@ -273,7 +279,6 @@
 
             <section class = "threadPage">
                 {#each threads as thread}
-
                     <div class = "thread">
                         <div class = "threadPoster">
                             <img src={DefaultProfile} alt="posterProfile" class = "posterProfile">
@@ -294,6 +299,12 @@
                                 </video>
                             {/if}
                         {/each}
+                        <div class = "buttonsContainer">
+                            <button class = "communityNotes buttonUnderThread" class:activeButton={activeButtons[thread.threadId + "-comment"]} onclick={() => toggleButton(thread.threadId + "-comment")}>&#x1F5E8;</button>
+                            <button class = "likeSymbol buttonUnderThread" class:activeButton={activeButtons[thread.threadId + "-like"]} onclick={() => toggleButton(thread.threadId + "-like")}>&#9825;</button>
+                            <button class = "repostSymbol buttonUnderThread" class:activeButton={activeButtons[thread.threadId + "-repost"]} onclick={() => toggleButton(thread.threadId + "-repost")}>&#8644;</button>
+                            <button class = "saveSymbol buttonUnderThread" class:activeButton={activeButtons[thread.threadId + "-save"]} onclick={() => toggleButton(thread.threadId + "-save")}>&#9929;</button>
+                        </div>
                     </div>
                 {/each}
                 

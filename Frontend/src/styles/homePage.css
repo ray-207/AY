@@ -186,3 +186,23 @@ html, body{
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+.buttonsContainer{
+    width: 100%;
+    height: 25px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row;
+}
+
+.buttonUnderThread{
+    border: none;
+    height: 25px;
+    font-size: 25px;
+    margin-right: 10px;
+    margin-left: auto;
+}
+
+.communityNotes{
+    margin-left: 10px;
+}

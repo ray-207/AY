@@ -1,0 +1,94 @@
+syntax = "proto3";
+package additionaluserinfo.v1;
+import "google/api/annotations.proto";
+option go_package = "AyBackend/gen/additionaluserinfo/v1;additionaluserinfov1";
+
+service AdditionalUserInfoService {
+  rpc GetUserAdditionalInfo(GetUserAdditionalInfoRequest) returns (GetUserAdditionalInfoResponse) {
+    option (google.api.http) = { get: "/additionaluser/info/{user_id}" };
+  }
+  rpc CreateImageUploadUrl(CreateImageUploadUrlRequest) returns (CreateImageUploadUrlResponse) {
+    option (google.api.http) = { post: "/additionaluser/upload-url" body: "*" };
+  }
+  rpc UploadProfile(UploadProfileRequest) returns (UploadProfileResponse) {
+    option (google.api.http) = { post: "/additionaluser/profile" body: "*" };
+  }
+  rpc UploadBanner(UploadBannerRequest) returns (UploadBannerResponse) {
+    option (google.api.http) = { post: "/additionaluser/banner" body: "*" };
+  }
+  rpc RemoveProfile(RemoveProfileRequest) returns (RemoveProfileResponse) {
+    option (google.api.http) = { delete: "/additionaluser/profile" };
+  }
+  rpc RemoveBanner(RemoveBannerRequest) returns (RemoveBannerResponse) {
+    option (google.api.http) = { delete: "/additionaluser/banner" };
+  }
+  rpc InsertUserHistory(InsertUserHistoryRequest) returns (InsertUserHistoryResponse) {
+    option (google.api.http) = { post: "/additionaluser/history" body: "*" };
+  }
+  rpc GetUserHistory(GetUserHistoryRequest) returns (GetUserHistoryResponse) {
+    option (google.api.http) = { get: "/additionaluser/history" };   
+  }
+}
+
+enum ImageKind {
+  IMAGE_KIND_UNSPECIFIED = 0;
+  IMAGE_KIND_PROFILE     = 1;
+  IMAGE_KIND_BANNER      = 2;
+}
+
+message GetUserAdditionalInfoRequest  { 
+    int64 user_id = 1;
+}
+message GetUserAdditionalInfoResponse {
+  int64  user_id      = 1;
+  string user_profile = 2;   
+  string user_banner  = 3;  
+}
+message CreateImageUploadUrlRequest {
+  ImageKind kind      = 1;
+  string    mime_type = 2;
+}
+message CreateImageUploadUrlResponse {
+  string upload_url   = 1;
+  string storage_path = 2;
+}
+message UploadProfileRequest  {
+    string storage_path = 1;
+}
+message UploadProfileResponse {
+    string user_profile = 1;
+}
+message UploadBannerRequest   {
+    string storage_path = 1;
+}
+message UploadBannerResponse  {
+    string user_banner  = 1;
+}
+
+message RemoveProfileRequest  {}
+message RemoveProfileResponse {
+    bool removed = 1;
+}
+
+message RemoveBannerRequest   {}
+message RemoveBannerResponse  {
+    bool removed = 1;
+}
+
+message InsertUserHistoryRequest  {
+    string search_query = 1;
+}
+message InsertUserHistoryResponse {
+    int64 search_id = 1; string searched_at = 2;
+}
+message SearchHistoryItem {
+  int64  search_id    = 1;
+  string search_query = 2;
+  string searched_at  = 3;
+}
+message GetUserHistoryRequest  {
+    int32 limit = 1;
+}
+message GetUserHistoryResponse {
+    repeated SearchHistoryItem history = 1;
+}
