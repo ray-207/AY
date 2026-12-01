@@ -52,7 +52,17 @@ service ThreadService {
     }
     rpc GetComments(GetCommentsRequest) returns (GetCommentsResponse) {
         option (google.api.http) = { 
-            post: "/thread/comment/list" body: "*" 
+            post: "/thread/comment/list" body: "*"
+        };
+    }
+    rpc SeeAmountOfLike(SeeAmountRequest) returns (SeeAmountResponse) {
+        option (google.api.http) = {
+            post: "/thread/like/amount" body: "*"
+        };
+    }
+    rpc SeeAmountOfComment(SeeAmountRequest) returns (SeeAmountResponse) {
+        option (google.api.http) = {
+            post: "/thread/comment/amount" body: "*"
         };
     }
 }
@@ -116,6 +126,14 @@ message GetLikeCountResponse {
 
 message IsThreadLikedResponse {
     bool liked = 1;
+}
+
+message SeeAmountRequest {
+    repeated int64 thread_ids = 1;
+}
+
+message SeeAmountResponse {
+    map<int64, int64> amounts = 1;
 }
 
 message Comment {

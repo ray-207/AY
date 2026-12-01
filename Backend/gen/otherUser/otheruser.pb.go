@@ -345,7 +345,7 @@ func (x *SendMessageRequest) GetMedia() []*MessageMedia {
 type SendMessageResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	MessageId     int64                  `protobuf:"varint,1,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
-	MessageTime   string                 `protobuf:"bytes,2,opt,name=message_time,json=messageTime,proto3" json:"message_time,omitempty"`
+	CreatedAtUnix int64                  `protobuf:"varint,2,opt,name=created_at_unix,json=createdAtUnix,proto3" json:"created_at_unix,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -387,11 +387,11 @@ func (x *SendMessageResponse) GetMessageId() int64 {
 	return 0
 }
 
-func (x *SendMessageResponse) GetMessageTime() string {
+func (x *SendMessageResponse) GetCreatedAtUnix() int64 {
 	if x != nil {
-		return x.MessageTime
+		return x.CreatedAtUnix
 	}
-	return ""
+	return 0
 }
 
 type CreateMessageMediaUploadUrlRequest struct {
@@ -783,11 +783,11 @@ const file_otherUser_otheruser_proto_rawDesc = "" +
 	"\x12SendMessageRequest\x12(\n" +
 	"\x10receiver_user_id\x18\x01 \x01(\x03R\x0ereceiverUserId\x12'\n" +
 	"\x0fmessage_content\x18\x02 \x01(\tR\x0emessageContent\x120\n" +
-	"\x05media\x18\x03 \x03(\v2\x1a.otheruser.v1.MessageMediaR\x05media\"W\n" +
+	"\x05media\x18\x03 \x03(\v2\x1a.otheruser.v1.MessageMediaR\x05media\"\\\n" +
 	"\x13SendMessageResponse\x12\x1d\n" +
 	"\n" +
-	"message_id\x18\x01 \x01(\x03R\tmessageId\x12!\n" +
-	"\fmessage_time\x18\x02 \x01(\tR\vmessageTime\"A\n" +
+	"message_id\x18\x01 \x01(\x03R\tmessageId\x12&\n" +
+	"\x0fcreated_at_unix\x18\x02 \x01(\x03R\rcreatedAtUnix\"A\n" +
 	"\"CreateMessageMediaUploadUrlRequest\x12\x1b\n" +
 	"\tmime_type\x18\x01 \x01(\tR\bmimeType\"g\n" +
 	"#CreateMessageMediaUploadUrlResponse\x12\x1d\n" +

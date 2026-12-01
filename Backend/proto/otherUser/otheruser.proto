@@ -43,7 +43,7 @@ message SendMessageRequest {
 }
 message SendMessageResponse {
   int64  message_id      = 1;
-  string message_time    = 2;
+  int64 created_at_unix  = 2;
 }
 
 message CreateMessageMediaUploadUrlRequest {

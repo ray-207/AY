@@ -1,15 +1,15 @@
 import { apiFetch } from "../api/apiFetch"
 
-export async function getLikeCount(threadId: number): Promise<number>{
+export async function getLikeCount(threadIds: number[]): Promise<Record<number, number>>{
     const response = await apiFetch(
-        "/api/thread/like/count",
+        "/api/thread/like/amount",
         {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                threadId: threadId
+                threadIds: threadIds
             })
         }
     )
@@ -17,8 +17,12 @@ export async function getLikeCount(threadId: number): Promise<number>{
         const errorMessage = (await response.text()).trim();
         throw new Error(errorMessage || "failed to get like count");
     }
-    const data: { likeCount: string } = await response.json();
-    return Number(data.likeCount);
+    const data: { amounts: Record<string, string> } = await response.json();
+    const counts: Record<number, number> = {};
+    for(const id of threadIds){
+        counts[id] = Number(data.amounts?.[id] ?? 0);
+    }
+    return counts;
 }
 export async function isThreadLiked(threadId: number): Promise<boolean>{
     const response = await apiFetch(

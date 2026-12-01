@@ -28,6 +28,8 @@ const (
 	ThreadService_IsThreadLiked_FullMethodName        = "/thread.v1.ThreadService/IsThreadLiked"
 	ThreadService_CreateComment_FullMethodName        = "/thread.v1.ThreadService/CreateComment"
 	ThreadService_GetComments_FullMethodName          = "/thread.v1.ThreadService/GetComments"
+	ThreadService_SeeAmountOfLike_FullMethodName      = "/thread.v1.ThreadService/SeeAmountOfLike"
+	ThreadService_SeeAmountOfComment_FullMethodName   = "/thread.v1.ThreadService/SeeAmountOfComment"
 )
 
 // ThreadServiceClient is the client API for ThreadService service.
@@ -43,6 +45,8 @@ type ThreadServiceClient interface {
 	IsThreadLiked(ctx context.Context, in *LikeThreadRequest, opts ...grpc.CallOption) (*IsThreadLikedResponse, error)
 	CreateComment(ctx context.Context, in *CreateCommentRequest, opts ...grpc.CallOption) (*CreateCommentResponse, error)
 	GetComments(ctx context.Context, in *GetCommentsRequest, opts ...grpc.CallOption) (*GetCommentsResponse, error)
+	SeeAmountOfLike(ctx context.Context, in *SeeAmountRequest, opts ...grpc.CallOption) (*SeeAmountResponse, error)
+	SeeAmountOfComment(ctx context.Context, in *SeeAmountRequest, opts ...grpc.CallOption) (*SeeAmountResponse, error)
 }
 
 type threadServiceClient struct {
@@ -143,6 +147,26 @@ func (c *threadServiceClient) GetComments(ctx context.Context, in *GetCommentsRe
 	return out, nil
 }
 
+func (c *threadServiceClient) SeeAmountOfLike(ctx context.Context, in *SeeAmountRequest, opts ...grpc.CallOption) (*SeeAmountResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SeeAmountResponse)
+	err := c.cc.Invoke(ctx, ThreadService_SeeAmountOfLike_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *threadServiceClient) SeeAmountOfComment(ctx context.Context, in *SeeAmountRequest, opts ...grpc.CallOption) (*SeeAmountResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SeeAmountResponse)
+	err := c.cc.Invoke(ctx, ThreadService_SeeAmountOfComment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ThreadServiceServer is the server API for ThreadService service.
 // All implementations must embed UnimplementedThreadServiceServer
 // for forward compatibility.
@@ -156,6 +180,8 @@ type ThreadServiceServer interface {
 	IsThreadLiked(context.Context, *LikeThreadRequest) (*IsThreadLikedResponse, error)
 	CreateComment(context.Context, *CreateCommentRequest) (*CreateCommentResponse, error)
 	GetComments(context.Context, *GetCommentsRequest) (*GetCommentsResponse, error)
+	SeeAmountOfLike(context.Context, *SeeAmountRequest) (*SeeAmountResponse, error)
+	SeeAmountOfComment(context.Context, *SeeAmountRequest) (*SeeAmountResponse, error)
 	mustEmbedUnimplementedThreadServiceServer()
 }
 
@@ -192,6 +218,12 @@ func (UnimplementedThreadServiceServer) CreateComment(context.Context, *CreateCo
 }
 func (UnimplementedThreadServiceServer) GetComments(context.Context, *GetCommentsRequest) (*GetCommentsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetComments not implemented")
+}
+func (UnimplementedThreadServiceServer) SeeAmountOfLike(context.Context, *SeeAmountRequest) (*SeeAmountResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SeeAmountOfLike not implemented")
+}
+func (UnimplementedThreadServiceServer) SeeAmountOfComment(context.Context, *SeeAmountRequest) (*SeeAmountResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SeeAmountOfComment not implemented")
 }
 func (UnimplementedThreadServiceServer) mustEmbedUnimplementedThreadServiceServer() {}
 func (UnimplementedThreadServiceServer) testEmbeddedByValue()                       {}
@@ -376,6 +408,42 @@ func _ThreadService_GetComments_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ThreadService_SeeAmountOfLike_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SeeAmountRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ThreadServiceServer).SeeAmountOfLike(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ThreadService_SeeAmountOfLike_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ThreadServiceServer).SeeAmountOfLike(ctx, req.(*SeeAmountRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ThreadService_SeeAmountOfComment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SeeAmountRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ThreadServiceServer).SeeAmountOfComment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ThreadService_SeeAmountOfComment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ThreadServiceServer).SeeAmountOfComment(ctx, req.(*SeeAmountRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ThreadService_ServiceDesc is the grpc.ServiceDesc for ThreadService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -418,6 +486,14 @@ var ThreadService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetComments",
 			Handler:    _ThreadService_GetComments_Handler,
+		},
+		{
+			MethodName: "SeeAmountOfLike",
+			Handler:    _ThreadService_SeeAmountOfLike_Handler,
+		},
+		{
+			MethodName: "SeeAmountOfComment",
+			Handler:    _ThreadService_SeeAmountOfComment_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

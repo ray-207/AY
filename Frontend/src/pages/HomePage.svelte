@@ -6,7 +6,9 @@
     import LightColors from "../styles/lightColors/HomePage.css?url"
     import DarkColors from "../styles/darkColors/HomePage.css?url"
     import DefaultProfile from "../assets/defaultUserProfile.png"
-
+    
+    import { getLikeCount } from "../lib/getLikes";
+    import { getCommentAmount } from "../lib/getCommentAmount";
     import { apiFetch } from "../api/apiFetch";
     import { onMount } from "svelte";
     import type { ThreadMedia, SeeThreadResponse } from "../types/thread";
