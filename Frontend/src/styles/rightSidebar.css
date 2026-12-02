@@ -13,6 +13,24 @@
     gap:15px;
 }
 
+.searchBarContainer{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.clearSearchBtn{
+    height: 32px;
+    width: 32px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    border: 1px solid rgb(220, 40, 40);
+    background-color: rgb(220, 40, 40);
+    color: white;
+    cursor: pointer;
+}
+
 .searchInput{
     width: 100%;
     height: 32px;
@@ -160,4 +178,11 @@
     margin: 2px;
     margin-right: 5px;
     margin-left: auto;
+}
+
+.followBtn.followed,
+.followBtn.followed:hover{
+    background-color: rgb(158, 157, 157);
+    border-color: rgb(158, 157, 157);
+    color: black;
 }
