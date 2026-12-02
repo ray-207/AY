@@ -27,6 +27,13 @@ func (h *OtherUserHandler) GetPopularUsers(ctx context.Context, req *otheruserv1
 	if err != nil {
 		me = 0
 	}
+	if me > 0 {
+		if _, err := h.DB.ExecContext(ctx,
+			`INSERT INTO userFollower (user_id) VALUES ($1) ON CONFLICT DO NOTHING`, me,
+		); err != nil {
+			log.Println(err)
+		}
+	}
 
 	rows, err := h.DB.QueryContext(ctx,
 		`SELECT f.user_id,

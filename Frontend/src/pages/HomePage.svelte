@@ -82,6 +82,7 @@
             nextOffset = Number(data.nextOffset);
 
             loadLikeCounts(data.feeds.map(t => t.threadId));
+            loadCommentCounts(data.feeds.map(t => t.threadId));
             loadLikeStatus(data.feeds.map(t => t.threadId));
             await loadUserInformation(data.feeds.map(t => Number(t.threadUserId)));
         }catch(err){
@@ -124,6 +125,18 @@
 
     let likedThreads = $state<Record<string, boolean>>({});
     let likeCounts = $state<Record<string, number>>({});
+    let commentCounts = $state<Record<string, number>>({});
+
+    async function loadCommentCounts(threadIds: string[]){
+        try{
+            const counts = await getCommentAmount(threadIds.map(Number));
+            for(const id of threadIds){
+                commentCounts[id] = counts[Number(id)] ?? 0;
+            }
+        }catch(err){
+            console.error(err);
+        }
+    }
 
     async function loadLikeCounts(threadIds: string[]){
         try{
@@ -340,6 +353,7 @@
                         {/each}
                         <div class = "buttonsContainer">
                             <button class = "communityNotes buttonUnderThread" class:activeButton={activeButtons[thread.threadId + "-comment"]} onclick={() => toggleButton(thread.threadId + "-comment")}>&#x1F5E8;</button>
+                            <span class = "commentCount">{commentCounts[thread.threadId] ?? 0}</span>
                             <button class = "likeSymbol buttonUnderThread" style:color={likedThreads[thread.threadId] ? "rgb(24, 149, 222)" : "whitesmoke"} onclick={() => toggleLike(thread.threadId)}>&#9825;</button>
                             <span class = "likeCount">{likeCounts[thread.threadId] ?? 0}</span>
                             <button class = "repostSymbol buttonUnderThread" class:activeButton={activeButtons[thread.threadId + "-repost"]} onclick={() => toggleButton(thread.threadId + "-repost")}>&#8644;</button>
