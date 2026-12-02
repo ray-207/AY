@@ -25,6 +25,7 @@ import (
 	userv1 "AyBackend/gen/user/v1"
 	threadv1 "AyBackend/gen/thread/v1"
 	otheruserv1 "AyBackend/gen/otherUser"
+	additionaluserinfov1 "AyBackend/gen/additionalUserInfo"
 )
 
 var JwtSecret []byte
@@ -211,7 +212,17 @@ func newGatewayMux(ctx context.Context)(*runtime.ServeMux, []*grpc.ClientConn){
 		log.Fatal(err)
 	}
 
-	return gw, []*grpc.ClientConn{userConn, threadConn, otherUserConn}
+	additionalUserConn, err := grpc.NewClient("localhost:9084",
+	grpc.WithTransportCredentials(insecure.NewCredentials()))
+
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := additionaluserinfov1.RegisterAdditionalUserInfoServiceHandler(ctx, gw, additionalUserConn); err != nil {
+		log.Fatal(err)
+	}
+
+	return gw, []*grpc.ClientConn{userConn, threadConn, otherUserConn, additionalUserConn}
 }
 
 func main(){

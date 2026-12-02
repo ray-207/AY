@@ -7,7 +7,7 @@
     import DarkColors from "../styles/darkColors/HomePage.css?url"
     import DefaultProfile from "../assets/defaultUserProfile.png"
     
-    import { getLikeCount } from "../lib/getLikes";
+    import { getLikeCount, isThreadLiked, setThreadLike } from "../lib/getLikes";
     import { getCommentAmount } from "../lib/getCommentAmount";
     import { apiFetch } from "../api/apiFetch";
     import { onMount } from "svelte";
@@ -81,6 +81,8 @@
             threads =  [...threads, ...data.feeds];
             nextOffset = Number(data.nextOffset);
 
+            loadLikeCounts(data.feeds.map(t => t.threadId));
+            loadLikeStatus(data.feeds.map(t => t.threadId));
             await loadUserInformation(data.feeds.map(t => Number(t.threadUserId)));
         }catch(err){
             console.error(err);
@@ -118,6 +120,41 @@
         const months = Math.floor(days / 30);
         if(months < 12) return `${months}mo`;
         return `${Math.floor(months / 12)}y`;
+    }
+
+    let likedThreads = $state<Record<string, boolean>>({});
+    let likeCounts = $state<Record<string, number>>({});
+
+    async function loadLikeCounts(threadIds: string[]){
+        try{
+            const counts = await getLikeCount(threadIds.map(Number));
+            for(const id of threadIds){
+                likeCounts[id] = counts[Number(id)] ?? 0;
+            }
+        }catch(err){
+            console.error(err);
+        }
+    }
+
+    async function loadLikeStatus(threadIds: string[]){
+        await Promise.all(threadIds.map(async (id) => {
+            try{
+                likedThreads[id] = await isThreadLiked(Number(id));
+            }catch(err){
+                console.error(err);
+            }
+        }));
+    }
+
+    async function toggleLike(threadId: string){
+        const like = !likedThreads[threadId];
+        likedThreads[threadId] = like;
+        likeCounts[threadId] = Math.max(0, (likeCounts[threadId] ?? 0) + (like ? 1 : -1));
+        try{
+            await setThreadLike(Number(threadId), like);
+        }catch(err){
+            console.error(err);
+        }
     }
 
     let activeButtons = $state<Record<string, boolean>>({});
@@ -303,7 +340,8 @@
                         {/each}
                         <div class = "buttonsContainer">
                             <button class = "communityNotes buttonUnderThread" class:activeButton={activeButtons[thread.threadId + "-comment"]} onclick={() => toggleButton(thread.threadId + "-comment")}>&#x1F5E8;</button>
-                            <button class = "likeSymbol buttonUnderThread" class:activeButton={activeButtons[thread.threadId + "-like"]} onclick={() => toggleButton(thread.threadId + "-like")}>&#9825;</button>
+                            <button class = "likeSymbol buttonUnderThread" style:color={likedThreads[thread.threadId] ? "rgb(24, 149, 222)" : "whitesmoke"} onclick={() => toggleLike(thread.threadId)}>&#9825;</button>
+                            <span class = "likeCount">{likeCounts[thread.threadId] ?? 0}</span>
                             <button class = "repostSymbol buttonUnderThread" class:activeButton={activeButtons[thread.threadId + "-repost"]} onclick={() => toggleButton(thread.threadId + "-repost")}>&#8644;</button>
                             <button class = "saveSymbol buttonUnderThread" class:activeButton={activeButtons[thread.threadId + "-save"]} onclick={() => toggleButton(thread.threadId + "-save")}>&#9929;</button>
                         </div>

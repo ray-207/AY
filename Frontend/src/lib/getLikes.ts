@@ -46,3 +46,21 @@ export async function isThreadLiked(threadId: number): Promise<boolean>{
 
     return data.liked;
 }
+export async function setThreadLike(threadId: number, like: boolean): Promise<void>{
+    const response = await apiFetch(
+        like ? "/api/thread/like" : "/api/thread/unlike",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                threadId: threadId
+            })
+        }
+    )
+    if(!response.ok){
+        const errorMessage = (await response.text()).trim();
+        throw new Error(errorMessage || "failed to update like");
+    }
+}
